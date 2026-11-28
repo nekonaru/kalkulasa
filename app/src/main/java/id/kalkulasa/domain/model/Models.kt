@@ -268,6 +268,8 @@ data class StockTransfer(val id: String, val dariLokasi: String, val keLokasi: S
 
 data class WorkShift(val id: String, val nama: String, val mulai: Int, val selesai: Int, val aktif: Boolean)
 
+data class CashAccount(val id: String, val nama: String, val saldoAwal: Long)
+
 data class RecurringExpense(val kategori: String, val nominal: Long, val hariPerBulan: Int, val aktif: Boolean)
 
 data class ProfitShare(val nama: String, val persentase: Int, val aktif: Boolean)

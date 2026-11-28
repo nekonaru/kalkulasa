@@ -625,4 +625,11 @@
     <string name="transfer_from">Source location</string>
     <string name="transfer_to">Destination location</string>
     <string name="transfer_save">Save transfer</string>
+    <string name="multikas_title">Multi Cash and Yearly Budget</string>
+    <string name="multikas_open">Multi Cash and Budget</string>
+    <string name="multikas_accounts">Cash Accounts</string>
+    <string name="multikas_name">Account name</string>
+    <string name="multikas_initial">Opening balance</string>
+    <string name="multikas_add">Add account</string>
+    <string name="budget_yearly_title">Yearly Budget Summary</string>
 </resources>

@@ -208,6 +208,11 @@ interface ShiftRepository {
     suspend fun addOvertime(employeeId: String, menit: Int, upahHarian: Long): Result<Unit>
 }
 
+interface CashAccountRepository {
+    fun observeActive(): Flow<List<id.kalkulasa.domain.model.CashAccount>>
+    suspend fun add(nama: String, saldoAwal: Long): Result<Unit>
+}
+
 interface VoucherRepository {
     fun observeAll(): Flow<List<Voucher>>
     suspend fun findByCode(kode: String): Voucher?

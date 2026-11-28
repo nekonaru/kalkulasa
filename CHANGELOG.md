@@ -1,5 +1,20 @@
 # Changelog
 
+## v5.5.0
+
+Tambahan keuangan: multi-kas dan ringkasan budget tahunan.
+
+### Fitur baru
+
+- **Multi-kas.** Buat beberapa akun kas dengan nama dan saldo awal masing-masing, lalu lihat daftarnya.
+- **Ringkasan budget tahunan.** Agregat budget bulanan per tahun untuk melihat total anggaran yang ditetapkan.
+
+### Peningkatan
+
+- **Aturan budget tahunan teruji.** `BudgetTahunanUseCase` mengelompokkan anggaran per tahun dan menghitung sisa sebagai Kotlin murni dengan tes unit.
+- **Backup format v20** mencakup akun kas. Backup lama tetap bisa dipulihkan.
+- **Migrasi database otomatis v19 ke v20** tanpa menghapus data lama.
+
 ## v5.4.0
 
 Tambahan gudang: saran restok lead time, konversi satuan, dan transfer antar lokasi.

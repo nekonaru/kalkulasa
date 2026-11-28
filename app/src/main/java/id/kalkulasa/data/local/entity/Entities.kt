@@ -240,6 +240,18 @@ data class PayrollEntity(
     val syncStatus: String = SyncStatus.PENDING,
 )
 
+@Entity(tableName = "cash_account", indices = [Index("aktif")])
+data class CashAccountEntity(
+    @PrimaryKey val id: String,
+    val nama: String,
+    val saldoAwal: Long,
+    val aktif: Boolean,
+    val updatedAt: Long,
+    val deletedAt: Long? = null,
+    val deviceId: String,
+    val syncStatus: String = SyncStatus.PENDING,
+)
+
 @Entity(tableName = "employee_pin", indices = [Index("employeeId")])
 data class EmployeePinEntity(
     @PrimaryKey val id: String,

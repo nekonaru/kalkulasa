@@ -52,6 +52,8 @@ import id.kalkulasa.data.repository.ChecklistRepositoryImpl
 import id.kalkulasa.domain.repository.ChecklistRepository
 import id.kalkulasa.data.repository.ShiftRepositoryImpl
 import id.kalkulasa.domain.repository.ShiftRepository
+import id.kalkulasa.data.repository.CashAccountRepositoryImpl
+import id.kalkulasa.domain.repository.CashAccountRepository
 import id.kalkulasa.data.repository.BudgetRepositoryImpl
 import id.kalkulasa.domain.repository.BudgetRepository
 import id.kalkulasa.data.repository.CashAuditRepositoryImpl
@@ -233,6 +235,11 @@ object AppModule {
     @Singleton
     fun provideShiftRepository(db: KalkulasaDatabase, deviceId: String): ShiftRepository =
         ShiftRepositoryImpl(db, deviceId)
+
+    @Provides
+    @Singleton
+    fun provideCashAccountRepository(db: KalkulasaDatabase, deviceId: String): CashAccountRepository =
+        CashAccountRepositoryImpl(db, deviceId)
 
     @Provides
     @Singleton

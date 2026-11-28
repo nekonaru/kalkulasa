@@ -54,6 +54,7 @@ import id.kalkulasa.presentation.broadcast.BroadcastScreen
 import id.kalkulasa.presentation.shiftpro.ShiftProScreen
 import id.kalkulasa.presentation.keuanganakhir.KeuanganAkhirScreen
 import id.kalkulasa.presentation.gudanglengkap.GudangLengkapScreen
+import id.kalkulasa.presentation.multikas.MultiKasScreen
 import id.kalkulasa.presentation.cashier.CashierScreen
 import id.kalkulasa.presentation.customer.CustomersScreen
 import id.kalkulasa.presentation.finance.FinanceScreen
@@ -200,6 +201,7 @@ fun KalkulasaNavHost(startDestination: String) {
                     onOpenShiftPro = { navController.navigate(Routes.SHIFT_PRO) },
                     onOpenKeuanganAkhir = { navController.navigate(Routes.KEUANGAN_AKHIR) },
                     onOpenGudangLengkap = { navController.navigate(Routes.GUDANG_LENGKAP) },
+                    onOpenMultikas = { navController.navigate(Routes.MULTIKAS) },
                 )
             }
             composable(Routes.ACTIVITY) { ActivityScreen(onBack = { navController.popBackStack() }) }
@@ -223,6 +225,7 @@ fun KalkulasaNavHost(startDestination: String) {
             composable(Routes.SHIFT_PRO) { ShiftProScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.KEUANGAN_AKHIR) { KeuanganAkhirScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.GUDANG_LENGKAP) { GudangLengkapScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.MULTIKAS) { MultiKasScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.TARGET) {
                 TargetScreen(onBack = { navController.popBackStack() })
             }

@@ -86,6 +86,7 @@ fun FinanceScreen(
     onOpenShiftPro: () -> Unit,
     onOpenKeuanganAkhir: () -> Unit,
     onOpenGudangLengkap: () -> Unit,
+    onOpenMultikas: () -> Unit,
     viewModel: FinanceViewModel = hiltViewModel(),
 ) {
     val balance by viewModel.cashBalance.collectAsStateWithLifecycle()
@@ -165,6 +166,7 @@ fun FinanceScreen(
                     TextButton(onClick = onOpenShiftPro) { Text(context.getString(R.string.shift_pro_open)) }
                     TextButton(onClick = onOpenKeuanganAkhir) { Text(context.getString(R.string.keuangan_akhir_open)) }
                     TextButton(onClick = onOpenGudangLengkap) { Text(context.getString(R.string.gudang_lengkap_open)) }
+                    TextButton(onClick = onOpenMultikas) { Text(context.getString(R.string.multikas_open)) }
                 }
             }
 

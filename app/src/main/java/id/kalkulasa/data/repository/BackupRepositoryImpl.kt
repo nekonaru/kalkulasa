@@ -70,6 +70,7 @@ class BackupRepositoryImpl @Inject constructor(
         json.put("employee_pin", JSONArray().also { arr -> db.employeePinDao().getAll().forEach { arr.put(it.toJson()) } })
         json.put("work_shift", JSONArray().also { arr -> db.workShiftDao().getAll().forEach { arr.put(it.toJson()) } })
         json.put("overtime", JSONArray().also { arr -> db.overtimeDao().getAll().forEach { arr.put(it.toJson()) } })
+        json.put("cash_account", JSONArray().also { arr -> db.cashAccountDao().getAll().forEach { arr.put(it.toJson()) } })
         json.toString()
     }
 
@@ -125,6 +126,7 @@ class BackupRepositoryImpl @Inject constructor(
         val employeePins = root.optJSONArray("employee_pin")?.toList { it.toEmployeePin() } ?: emptyList()
         val workShifts = root.optJSONArray("work_shift")?.toList { it.toWorkShift() } ?: emptyList()
         val overtimes = root.optJSONArray("overtime")?.toList { it.toOvertime() } ?: emptyList()
+        val cashAccounts = root.optJSONArray("cash_account")?.toList { it.toCashAccount() } ?: emptyList()
 
         db.withTransaction {
             db.clearAllTables()
@@ -166,6 +168,7 @@ class BackupRepositoryImpl @Inject constructor(
             employeePins.forEach { db.employeePinDao().upsert(it) }
             workShifts.forEach { db.workShiftDao().upsert(it) }
             overtimes.forEach { db.overtimeDao().upsert(it) }
+            cashAccounts.forEach { db.cashAccountDao().upsert(it) }
         }
     }
 
@@ -632,6 +635,19 @@ class BackupRepositoryImpl @Inject constructor(
         deviceId = getString("deviceId"), syncStatus = optString("syncStatus", "PENDING"),
     )
 
+    private fun id.kalkulasa.data.local.entity.CashAccountEntity.toJson() = JSONObject().apply {
+        put("id", id); put("nama", nama); put("saldoAwal", saldoAwal); put("aktif", aktif)
+        put("updatedAt", updatedAt); jPut(this, "deletedAt", deletedAt)
+        put("deviceId", deviceId); put("syncStatus", syncStatus)
+    }
+
+    private fun JSONObject.toCashAccount() = id.kalkulasa.data.local.entity.CashAccountEntity(
+        id = getString("id"), nama = getString("nama"), saldoAwal = getLong("saldoAwal"),
+        aktif = getBoolean("aktif"), updatedAt = getLong("updatedAt"),
+        deletedAt = optLongOrNull("deletedAt"), deviceId = getString("deviceId"),
+        syncStatus = optString("syncStatus", "PENDING"),
+    )
+
     private fun JSONObject.toBudget() = id.kalkulasa.data.local.entity.BudgetEntity(
         id = getString("id"), kategoriNama = getString("kategoriNama"),
         nominal = getLong("nominal"), bulan = getString("bulan"),
@@ -737,6 +753,6 @@ class BackupRepositoryImpl @Inject constructor(
     )
 
     private companion object {
-        const val BACKUP_VERSION = 19
+        const val BACKUP_VERSION = 20
     }
 }

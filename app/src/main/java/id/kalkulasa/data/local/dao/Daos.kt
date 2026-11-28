@@ -17,6 +17,7 @@ import id.kalkulasa.data.local.entity.PayrollEntity
 import id.kalkulasa.data.local.entity.PayableEntity
 import id.kalkulasa.data.local.entity.PayablePaymentEntity
 import id.kalkulasa.data.local.entity.SupplierEntity
+import id.kalkulasa.data.local.entity.CashAccountEntity
 import id.kalkulasa.data.local.entity.EmployeePinEntity
 import id.kalkulasa.data.local.entity.WorkShiftEntity
 import id.kalkulasa.data.local.entity.OvertimeEntity
@@ -626,6 +627,18 @@ interface BundleDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertItems(items: List<BundleItemEntity>)
+}
+
+@Dao
+interface CashAccountDao {
+    @Query("SELECT * FROM cash_account WHERE aktif = 1 ORDER BY nama")
+    fun observeActive(): Flow<List<CashAccountEntity>>
+
+    @Query("SELECT * FROM cash_account")
+    suspend fun getAll(): List<CashAccountEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(row: CashAccountEntity)
 }
 
 @Dao

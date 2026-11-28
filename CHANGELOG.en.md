@@ -1,5 +1,20 @@
 # Changelog
 
+## v5.5.0
+
+Finance additions: multiple cash accounts and a yearly budget summary.
+
+### New features
+
+- **Multiple cash accounts.** Create several cash accounts with their own names and opening balances and view the list.
+- **Yearly budget summary.** Monthly budgets aggregated per year to see the total budget set.
+
+### Improvements
+
+- **Tested yearly budget rules.** `BudgetTahunanUseCase` groups budgets by year and computes remainders as pure Kotlin with unit tests.
+- **Backup format v20** includes cash accounts. Older backups still restore.
+- **Automatic v19 to v20 database migration** with no data loss.
+
 ## v5.4.0
 
 Warehouse additions: lead-time restock, unit conversion and location transfers.

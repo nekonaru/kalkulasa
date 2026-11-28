@@ -35,6 +35,7 @@ import id.kalkulasa.data.local.entity.BundleEntity
 import id.kalkulasa.data.local.entity.BundleItemEntity
 import id.kalkulasa.data.local.entity.VoucherUsageEntity
 import id.kalkulasa.data.local.entity.SupplierEntity
+import id.kalkulasa.data.local.entity.CashAccountEntity
 import id.kalkulasa.data.local.entity.EmployeePinEntity
 import id.kalkulasa.data.local.entity.WorkShiftEntity
 import id.kalkulasa.data.local.entity.OvertimeEntity
@@ -86,6 +87,7 @@ import java.util.UUID
         BundleItemEntity::class,
         VoucherUsageEntity::class,
         SupplierEntity::class,
+        CashAccountEntity::class,
         EmployeePinEntity::class,
         WorkShiftEntity::class,
         OvertimeEntity::class,
@@ -99,7 +101,7 @@ import java.util.UUID
         CashAuditEntity::class,
         SalesTargetEntity::class,
     ],
-    version = 19,
+    version = 20,
     exportSchema = true,
 )
 abstract class KalkulasaDatabase : RoomDatabase() {
@@ -134,11 +136,25 @@ abstract class KalkulasaDatabase : RoomDatabase() {
     abstract fun employeePinDao(): id.kalkulasa.data.local.dao.EmployeePinDao
     abstract fun workShiftDao(): id.kalkulasa.data.local.dao.WorkShiftDao
     abstract fun overtimeDao(): id.kalkulasa.data.local.dao.OvertimeDao
+    abstract fun cashAccountDao(): id.kalkulasa.data.local.dao.CashAccountDao
     abstract fun budgetDao(): id.kalkulasa.data.local.dao.BudgetDao
     abstract fun cashAuditDao(): id.kalkulasa.data.local.dao.CashAuditDao
 
     companion object {
         const val NAME = "kalkulasa.db"
+
+        /** Migration 19 -> 20: cash accounts for multi-cash. */
+        val MIGRATION_19_20 = androidx.room.migration.Migration(19, 20) { db ->
+            db.execSQL(
+                """CREATE TABLE IF NOT EXISTS `cash_account` (
+                    `id` TEXT NOT NULL PRIMARY KEY, `nama` TEXT NOT NULL,
+                    `saldoAwal` INTEGER NOT NULL, `aktif` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL, `deletedAt` INTEGER,
+                    `deviceId` TEXT NOT NULL, `syncStatus` TEXT NOT NULL
+                )""".trimIndent(),
+            )
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_cash_account_aktif` ON `cash_account` (`aktif`)")
+        }
 
         /** Migration 18 -> 19: employee roles, PINs, shifts and overtime. */
         val MIGRATION_18_19 = androidx.room.migration.Migration(18, 19) { db ->
@@ -549,7 +565,7 @@ abstract class KalkulasaDatabase : RoomDatabase() {
         fun build(context: Context, deviceId: String, passphrase: ByteArray): KalkulasaDatabase =
             Room.databaseBuilder(context, KalkulasaDatabase::class.java, NAME)
                 .openHelperFactory(SupportOpenHelperFactory(passphrase))
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20)
                 .addCallback(SeedCallback(deviceId))
                 .build()
     }

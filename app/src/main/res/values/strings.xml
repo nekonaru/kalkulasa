@@ -625,4 +625,11 @@
     <string name="transfer_from">Lokasi asal</string>
     <string name="transfer_to">Lokasi tujuan</string>
     <string name="transfer_save">Simpan transfer</string>
+    <string name="multikas_title">Multi Kas dan Budget Tahunan</string>
+    <string name="multikas_open">Multi Kas dan Budget</string>
+    <string name="multikas_accounts">Daftar Kas</string>
+    <string name="multikas_name">Nama kas</string>
+    <string name="multikas_initial">Saldo awal</string>
+    <string name="multikas_add">Tambah kas</string>
+    <string name="budget_yearly_title">Ringkasan Budget Tahunan</string>
 </resources>
