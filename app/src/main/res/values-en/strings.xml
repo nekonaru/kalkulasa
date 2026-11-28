@@ -632,4 +632,8 @@
     <string name="multikas_initial">Opening balance</string>
     <string name="multikas_add">Add account</string>
     <string name="budget_yearly_title">Yearly Budget Summary</string>
+    <string name="payroll_batch_title">Batch Payroll</string>
+    <string name="payroll_batch_open">Batch Payroll</string>
+    <string name="payroll_batch_empty">No active employees with attendance this month.</string>
+    <string name="payroll_batch_pay">Pay all salaries</string>
 </resources>

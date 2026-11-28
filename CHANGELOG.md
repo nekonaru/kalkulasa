@@ -1,5 +1,18 @@
 # Changelog
 
+## v5.6.0
+
+Tambahan karyawan: potongan kasbon bercicilan dan penggajian batch.
+
+### Fitur baru
+
+- **Potongan kasbon terkendali.** Potongan kasbon tidak pernah melebihi sisa upah yang belum dibayar pada periode berjalan.
+- **Penggajian batch.** Lihat upah, potongan kasbon, dan gaji bersih semua karyawan aktif dalam satu layar, lalu bayar semuanya sekaligus.
+
+### Peningkatan
+
+- **Aturan kasbon dan payroll teruji.** `KasbonPayrollUseCase` memuat perhitungan potongan dan total gaji sebagai Kotlin murni dengan tes unit.
+
 ## v5.5.0
 
 Tambahan keuangan: multi-kas dan ringkasan budget tahunan.

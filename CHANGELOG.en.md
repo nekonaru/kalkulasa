@@ -1,5 +1,18 @@
 # Changelog
 
+## v5.6.0
+
+Employee additions: capped advance deductions and batch payroll.
+
+### New features
+
+- **Controlled advance deductions.** An advance deduction never exceeds the unpaid wage remaining in the current period.
+- **Batch payroll.** See wages, advance deductions and net pay for all active employees on one screen and pay them all at once.
+
+### Improvements
+
+- **Tested advance and payroll rules.** `KasbonPayrollUseCase` holds deduction and total pay calculations as pure Kotlin with unit tests.
+
 ## v5.5.0
 
 Finance additions: multiple cash accounts and a yearly budget summary.

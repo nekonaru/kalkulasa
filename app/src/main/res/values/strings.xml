@@ -632,4 +632,8 @@
     <string name="multikas_initial">Saldo awal</string>
     <string name="multikas_add">Tambah kas</string>
     <string name="budget_yearly_title">Ringkasan Budget Tahunan</string>
+    <string name="payroll_batch_title">Penggajian Batch</string>
+    <string name="payroll_batch_open">Penggajian Batch</string>
+    <string name="payroll_batch_empty">Belum ada karyawan aktif dengan absensi bulan ini.</string>
+    <string name="payroll_batch_pay">Bayar semua gaji</string>
 </resources>

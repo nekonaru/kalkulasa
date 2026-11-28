@@ -43,5 +43,6 @@ object Routes {
     const val KEUANGAN_AKHIR = "keuangan-akhir"
     const val GUDANG_LENGKAP = "gudang-lengkap"
     const val MULTIKAS = "multikas"
+    const val PAYROLL_BATCH = "payroll-batch"
     const val NO_SUPPLIER = "__no_supplier__"
 }
