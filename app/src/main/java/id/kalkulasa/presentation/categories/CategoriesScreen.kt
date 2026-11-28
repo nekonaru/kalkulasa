@@ -93,10 +93,10 @@ fun CategoriesScreen(
                                 Text(category.nama, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                                 Row {
                                     IconButton(onClick = { editTarget = category }) {
-                                        Icon(Icons.Rounded.Edit, contentDescription = null)
+                                        Icon(Icons.Rounded.Edit, contentDescription = context.getString(R.string.edit_employee))
                                     }
                                     IconButton(onClick = { deleteTarget = category }) {
-                                        Icon(Icons.Rounded.Delete, contentDescription = null)
+                                        Icon(Icons.Rounded.Delete, contentDescription = context.getString(R.string.button_cancel))
                                     }
                                 }
                             }

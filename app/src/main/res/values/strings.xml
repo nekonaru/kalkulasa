@@ -632,6 +632,9 @@
     <string name="multikas_initial">Saldo awal</string>
     <string name="multikas_add">Tambah kas</string>
     <string name="budget_yearly_title">Ringkasan Budget Tahunan</string>
+    <string name="widget_description">Buka Kalkulasa dari layar utama</string>
+    <string name="widget_label">Kalkulasa</string>
+    <string name="widget_hint">Ketuk untuk membuka kasir</string>
     <string name="payroll_batch_title">Penggajian Batch</string>
     <string name="payroll_batch_open">Penggajian Batch</string>
     <string name="payroll_batch_empty">Belum ada karyawan aktif dengan absensi bulan ini.</string>

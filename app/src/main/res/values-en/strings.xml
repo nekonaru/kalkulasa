@@ -632,6 +632,9 @@
     <string name="multikas_initial">Opening balance</string>
     <string name="multikas_add">Add account</string>
     <string name="budget_yearly_title">Yearly Budget Summary</string>
+    <string name="widget_description">Open Kalkulasa from the home screen</string>
+    <string name="widget_label">Kalkulasa</string>
+    <string name="widget_hint">Tap to open the cashier</string>
     <string name="payroll_batch_title">Batch Payroll</string>
     <string name="payroll_batch_open">Batch Payroll</string>
     <string name="payroll_batch_empty">No active employees with attendance this month.</string>

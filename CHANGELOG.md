@@ -1,5 +1,22 @@
 # Changelog
 
+## v5.7.0
+
+Rilis penutup utang teknis: widget, dashboard yang bisa diatur, dan perbaikan aksesibilitas.
+
+### Fitur baru
+
+- **Widget layar utama.** Pintasan Kalkulasa di home screen yang membuka aplikasi dengan satu ketuk.
+- **Dashboard customizable.** Pilih widget mana yang tampil di Beranda: statistik, skor kesehatan, tren, produk terlaris, atau target.
+
+### Peningkatan
+
+- **Aksesibilitas.** Tombol ikon pada keranjang dan kategori kini memiliki content description yang dibaca TalkBack.
+
+### Catatan
+
+Pencarian FTS penuh belum masuk. Pencarian global yang ada masih memakai pencarian LIKE pada tabel yang sudah diindeks, dan tetap berfungsi untuk katalog warung.
+
 ## v5.6.0
 
 Tambahan karyawan: potongan kasbon bercicilan dan penggajian batch.

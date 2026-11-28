@@ -21,6 +21,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -61,7 +62,9 @@ fun HomeScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val warungMode by viewModel.warungMode.collectAsStateWithLifecycle()
+    val widgets by viewModel.homeWidgets.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val activeWidgets = widgets.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
     OnLifecycleResume { viewModel.refresh() }
 
     LazyColumn(
@@ -93,6 +96,18 @@ fun HomeScreen(
                 )
             }
         }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+                listOf("stats", "health", "trend", "best", "target").forEach { key ->
+                    FilterChip(
+                        selected = key in activeWidgets,
+                        onClick = { viewModel.toggleWidget(key, key !in activeWidgets) },
+                        label = { Text(key.take(6)) },
+                    )
+                }
+            }
+        }
+        if ("stats" in activeWidgets) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StatCard(
@@ -126,7 +141,8 @@ fun HomeScreen(
                 )
             }
         }
-        if (state.targetHarian > 0 || state.targetBulanan > 0) {
+        }
+        if ("target" in activeWidgets && (state.targetHarian > 0 || state.targetBulanan > 0)) {
             item { TargetCard(state) }
         }
         if (warungMode) {

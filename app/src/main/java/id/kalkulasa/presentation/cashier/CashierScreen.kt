@@ -634,7 +634,7 @@ private fun CartRow(
         IconButton(onClick = onDecrement) { Icon(Icons.Rounded.Remove, contentDescription = context.getString(R.string.decrease)) }
         Text(DateFormatter.formatQty(qty), style = MaterialTheme.typography.titleMedium)
         IconButton(onClick = onIncrement) { Icon(Icons.Rounded.Add, contentDescription = context.getString(R.string.increase)) }
-        IconButton(onClick = onRemove) { Icon(Icons.Rounded.Delete, contentDescription = null) }
+        IconButton(onClick = onRemove) { Icon(Icons.Rounded.Delete, contentDescription = context.getString(R.string.button_cancel)) }
     }
 }
 

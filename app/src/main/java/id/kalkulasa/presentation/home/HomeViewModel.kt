@@ -60,6 +60,16 @@ class HomeViewModel @Inject constructor(
     val warungMode: StateFlow<Boolean> = settings.warungMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    val homeWidgets: StateFlow<Set<String>> = settings.homeWidgets
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    fun toggleWidget(key: String, enabled: Boolean) {
+        viewModelScope.launch {
+            val current = homeWidgets.value.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
+            settings.setHomeWidgets(if (enabled) current + key else current - key)
+        }
+    }
+
     fun refresh() {
         viewModelScope.launch {
             try {

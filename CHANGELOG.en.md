@@ -1,5 +1,22 @@
 # Changelog
 
+## v5.7.0
+
+The closing technical debt release: widget, a customizable dashboard and accessibility fixes.
+
+### New features
+
+- **Home screen widget.** A Kalkulasa shortcut on the home screen that opens the app with one tap.
+- **Customizable dashboard.** Choose which widgets appear on Home: statistics, health score, trend, best sellers or targets.
+
+### Improvements
+
+- **Accessibility.** Icon buttons in the cart and categories now carry content descriptions for TalkBack.
+
+### Note
+
+Full FTS search is not included. The existing global search still uses LIKE on indexed tables and works for shop-sized catalogs.
+
 ## v5.6.0
 
 Employee additions: capped advance deductions and batch payroll.

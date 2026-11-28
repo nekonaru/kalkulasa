@@ -3,6 +3,7 @@ package id.kalkulasa.core.datastore
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,6 +34,7 @@ class SettingsDataStore @Inject constructor(
         val warungMode = booleanPreferencesKey("warung_mode")
         val ppnEnabled = booleanPreferencesKey("ppn_enabled")
         val lastBackupDay = stringPreferencesKey("last_backup_day")
+        val homeWidgets = stringSetPreferencesKey("home_widgets")
     }
 
     val themeMode: Flow<ThemeMode> = context.dataStore.data.map { prefs ->
@@ -100,6 +102,14 @@ class SettingsDataStore @Inject constructor(
 
     suspend fun markBackedUp(day: String) {
         context.dataStore.edit { it[Keys.lastBackupDay] = day }
+    }
+
+    val homeWidgets: Flow<Set<String>> = context.dataStore.data.map {
+        it[Keys.homeWidgets] ?: setOf("stats", "health", "trend", "best", "target")
+    }
+
+    suspend fun setHomeWidgets(widgets: Set<String>) {
+        context.dataStore.edit { it[Keys.homeWidgets] = widgets }
     }
 
     private fun derive(pin: String, salt: ByteArray): String {
