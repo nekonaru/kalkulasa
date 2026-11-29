@@ -1,5 +1,17 @@
 # Changelog
 
+## v6.4.0
+
+Fase 5 dari Kalkulasa Stabilitas: pendalaman fitur yang sudah ada.
+
+### Perbaikan
+
+- **Pembatalan transaksi kini memulihkan kuota voucher.** Pemakaian voucher yang terkait transaksi ditandai hapus dan jumlah terpakai dikurangi, sehingga kuota tidak hilang.
+- **Pembatalan kini mengembalikan deposit.** Deposit yang terpakai pada transaksi dikreditkan kembali ke pelanggan bersangkutan.
+- **Validasi pembayaran terpisah.** Nominal pembayaran kedua wajib lebih dari nol dan tidak melebihi total transaksi. Pesan kesalahan khusus ditampilkan di kasir.
+- **Validasi deposit di kasir.** Deposit hanya dapat dipakai untuk transaksi bertanda pelanggan dan tidak boleh melebihi total.
+- **Daftar kedaluwarsa tidak lagi menampilkan batch habis.** Batch dengan stok nol disembunyikan dan jumlah yang ditampilkan dibatasi oleh stok produk saat ini.
+
 ## v6.3.0
 
 Fase 4 dari Kalkulasa Stabilitas: penguatan keamanan.

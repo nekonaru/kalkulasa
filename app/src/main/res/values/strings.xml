@@ -403,6 +403,7 @@
     <string name="target_monthly_progress">Bulanan: %1$s dari %2$s</string>
     <string name="target_none">Belum ada target</string>
     <string name="insufficient_payment">Uang bayar kurang dari total</string>
+    <string name="split_payment_invalid">Nominal pembayaran kedua tidak valid</string>
     <!-- Scan barcode dan opname massal -->
     <string name="scan_barcode">Scan barcode</string>
     <string name="scan_barcode_hint">Ketik atau scan kode produk</string>

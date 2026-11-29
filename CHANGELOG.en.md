@@ -1,5 +1,17 @@
 # Changelog
 
+## v6.4.0
+
+Phase 5 of Kalkulasa Stability: depth for existing features.
+
+### Bug fixes
+
+- **Cancelling a sale now restores voucher quota.** The related voucher usage is retired and the used count is decremented, so quota is not lost.
+- **Cancelling a sale now refunds deposit.** Deposit consumed by the sale is credited back to the named customer.
+- **Split payment validation.** The second payment amount must be greater than zero and must not exceed the sale total. A dedicated error message is shown at the cashier.
+- **Deposit validation at the cashier.** Deposit can only be used on sales with a named customer and cannot exceed the sale total.
+- **Expiry list no longer shows depleted batches.** Batches with zero stock are hidden and the reported amount is capped at the product's current stock.
+
 ## v6.3.0
 
 Phase 4 of Kalkulasa Stability: security hardening.

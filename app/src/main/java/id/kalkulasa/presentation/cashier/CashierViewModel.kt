@@ -356,9 +356,19 @@ class CashierViewModel @Inject constructor(
             viewModelScope.launch { _events.send(CashierEvent.Message("CUSTOMER_NAME_REQUIRED")) }
             return
         }
-        if (_paymentMethod.value == PaymentMethod.TUNAI && RupiahFormatter.parseOrZero(_tendered.value) < total.value) {
-            viewModelScope.launch { _events.send(CashierEvent.Message("INSUFFICIENT_PAYMENT")) }
+        val splitMethod = _metodeBayar2.value.ifBlank { null }
+        val splitAmount = RupiahFormatter.parseOrZero(_nominalBayar2.value)
+        if (splitMethod != null && (splitAmount <= 0L || splitAmount > total.value)) {
+            viewModelScope.launch { _events.send(CashierEvent.Message("SPLIT_PAYMENT_INVALID")) }
             return
+        }
+        if (_paymentMethod.value == PaymentMethod.TUNAI) {
+            val covered = RupiahFormatter.parseOrZero(_tendered.value) +
+                (if (splitMethod != null) splitAmount else 0L)
+            if (covered < total.value) {
+                viewModelScope.launch { _events.send(CashierEvent.Message("INSUFFICIENT_PAYMENT")) }
+                return
+            }
         }
         val poin = if (_poinDitukar.value.isNotBlank()) effectivePoints.value else 0
         if (poin > 0) {

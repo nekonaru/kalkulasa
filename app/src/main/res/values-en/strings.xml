@@ -403,6 +403,7 @@
     <string name="target_monthly_progress">Monthly: %1$s of %2$s</string>
     <string name="target_none">No target set</string>
     <string name="insufficient_payment">Tendered amount is less than the total</string>
+    <string name="split_payment_invalid">Second payment amount is invalid</string>
     <!-- Barcode scan and bulk stock take -->
     <string name="scan_barcode">Scan barcode</string>
     <string name="scan_barcode_hint">Type or scan a product code</string>

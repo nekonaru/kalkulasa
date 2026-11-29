@@ -777,6 +777,12 @@ interface VoucherUsageDao {
     @Query("SELECT * FROM voucher_usage WHERE deletedAt IS NULL")
     suspend fun getAll(): List<VoucherUsageEntity>
 
+    @Query("SELECT * FROM voucher_usage WHERE saleId = :saleId AND deletedAt IS NULL")
+    suspend fun getForSale(saleId: String): List<VoucherUsageEntity>
+
+    @Query("UPDATE voucher_usage SET deletedAt = :now, updatedAt = :now WHERE saleId = :saleId AND deletedAt IS NULL")
+    suspend fun softDeleteBySale(saleId: String, now: Long)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(usage: VoucherUsageEntity)
 }
@@ -791,6 +797,9 @@ interface VoucherDao {
 
     @Query("SELECT * FROM voucher WHERE deletedAt IS NULL")
     suspend fun getAll(): List<VoucherEntity>
+
+    @Query("SELECT * FROM voucher WHERE id = :id AND deletedAt IS NULL")
+    suspend fun getById(id: String): VoucherEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(voucher: VoucherEntity)

@@ -74,6 +74,16 @@ class SaleRepositoryImpl @Inject constructor(
                     fresh to qty
                 }
                 val total = (subtotal - diskon + ppn.coerceAtLeast(0L)).coerceAtLeast(0)
+                if (metodeBayar2 != null) {
+                    require(nominalBayar2 > 0L) { "Nominal pembayaran kedua harus lebih dari 0" }
+                    require(nominalBayar2 <= total) { "Nominal pembayaran kedua melebihi total transaksi" }
+                }
+                if (depositTerpakai > 0L && namaPelanggan?.trim().isNullOrBlank()) {
+                    throw IllegalArgumentException("Nama pelanggan wajib untuk memakai deposit")
+                }
+                if (depositTerpakai > total) {
+                    throw IllegalArgumentException("Deposit yang dipakai melebihi total transaksi")
+                }
                 val now = RepositorySupport.now()
                 val saleId = RepositorySupport.newId()
 
@@ -250,6 +260,27 @@ class SaleRepositoryImpl @Inject constructor(
                         ),
                     )
                     RepositorySupport.log(changeLogDao, "customer", customerId, "UPDATE")
+                }
+            }
+            // Return voucher quota and retire the usage rows recorded for this sale.
+            db.voucherUsageDao().getForSale(saleId).forEach { usage ->
+                db.voucherDao().getById(usage.voucherId)?.let { voucher ->
+                    db.voucherDao().upsert(
+                        voucher.copy(terpakai = (voucher.terpakai - 1).coerceAtLeast(0), updatedAt = now0),
+                    )
+                    RepositorySupport.log(changeLogDao, "voucher", voucher.id, "UPDATE")
+                }
+            }
+            db.voucherUsageDao().softDeleteBySale(saleId, now0)
+            // Credit back any deposit consumed by this sale so the customer keeps its balance.
+            if (sale.depositTerpakai > 0L) {
+                val customerName = sale.customerId?.let { db.customerDao().getById(it)?.nama }
+                if (!customerName.isNullOrBlank()) {
+                    depositRepository.add(
+                        customerName,
+                        sale.depositTerpakai,
+                        "Pembatalan transaksi ${sale.id.take(8)}",
+                    ).getOrThrow()
                 }
             }
             val items = saleDao.getItems(saleId)

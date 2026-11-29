@@ -172,7 +172,11 @@ class StockRepositoryImpl @Inject constructor(
         val to = System.currentTimeMillis() + 7L * 24 * 60 * 60 * 1000
         return db.stockMovementDao().expiringBefore(to, 100).mapNotNull { movement ->
             val product = db.productDao().getById(movement.produkId) ?: return@mapNotNull null
-            Triple(product.nama, movement.expiry ?: return@mapNotNull null, movement.jumlah)
+            val expiry = movement.expiry ?: return@mapNotNull null
+            // A batch with no stock left cannot actually expire. Cap the reported
+            // amount at the product's current stock so depleted batches are hidden.
+            if (product.stok <= 0.0) return@mapNotNull null
+            Triple(product.nama, expiry, minOf(movement.jumlah, product.stok))
         }
     }
 

@@ -95,6 +95,7 @@ fun CashierScreen(
                         event.text == "SALE_CANCELLED" -> context.getString(R.string.sale_cancelled)
                         event.text == "CUSTOMER_NAME_REQUIRED" -> context.getString(R.string.customer_name_required)
                         event.text == "INSUFFICIENT_PAYMENT" -> context.getString(R.string.insufficient_payment)
+                        event.text == "SPLIT_PAYMENT_INVALID" -> context.getString(R.string.split_payment_invalid)
                         event.text == "POINTS_INSUFFICIENT" -> context.getString(R.string.points_insufficient)
                         event.text == "VOUCHER_INVALID" -> context.getString(R.string.voucher_invalid)
                         event.text == "SCAN_NOT_FOUND" -> context.getString(R.string.scan_not_found)
