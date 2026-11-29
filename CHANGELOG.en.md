@@ -1,5 +1,19 @@
 # Changelog
 
+## v6.5.0
+
+Phase 6 and the final phase of Kalkulasa Stability: UX and bilingual.
+
+### Improvements
+
+- **Report PDF labels now follow the app language.** Every title, profit and loss row, top product line and footer uses string resources, so exported PDF follows Bahasa Indonesia or English from the setting.
+- **The last two UI labels now use string resources.** The remaining label on batch payment and the present label on employee ranking are translated.
+- **PDF number format follows the device locale.** The margin percentage uses the current locale instead of a fixed one.
+
+### Note
+
+With this release, all Kalkulasa Stability phases are complete. FTS search, instrumented tests, security hardening, feature depth and bilingual coverage now run together.
+
 ## v6.4.0
 
 Phase 5 of Kalkulasa Stability: depth for existing features.

@@ -1,5 +1,19 @@
 # Changelog
 
+## v6.5.0
+
+Fase 6 sekaligus fase terakhir dari Kalkulasa Stabilitas: UX dan bilingual.
+
+### Peningkatan
+
+- **Label PDF laporan kini mengikuti bahasa aplikasi.** Seluruh judul, baris laba rugi, produk terlaris, dan catatan kaki memakai string resource, sehingga ekspor PDF berganti Bahasa Indonesia atau English sesuai pengaturan.
+- **Dua label UI terakhir kini memakai string resource.** Label sisa pada pembayaran batch dan label hadir pada peringkat karyawan kini diterjemahkan.
+- **Format angka PDF mengikuti locale perangkat.** Persentase margin memakai locale saat ini, bukan locale tetap.
+
+### Catatan
+
+Dengan rilis ini, seluruh fase Kalkulasa Stabilitas selesai. Fitur pencarian FTS, test instrumented, penguatan keamanan, pendalaman fitur, dan dukungan dua bahasa kini aktif bersamaan.
+
 ## v6.4.0
 
 Fase 5 dari Kalkulasa Stabilitas: pendalaman fitur yang sudah ada.

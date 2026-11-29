@@ -268,8 +268,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideReportRepository(db: KalkulasaDatabase): ReportRepository =
-        ReportRepositoryImpl(db)
+    fun provideReportRepository(db: KalkulasaDatabase, @ApplicationContext context: android.content.Context): ReportRepository =
+        ReportRepositoryImpl(db, context)
 
     @Provides
     @Singleton

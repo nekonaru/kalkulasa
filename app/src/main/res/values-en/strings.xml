@@ -640,4 +640,22 @@
     <string name="payroll_batch_open">Batch Payroll</string>
     <string name="payroll_batch_empty">No active employees with attendance this month.</string>
     <string name="payroll_batch_pay">Pay all salaries</string>
+    <!-- Report PDF labels -->
+    <string name="report_business_fallback">Business</string>
+    <string name="report_period">Period %1$s - %2$s</string>
+    <string name="report_profit_heading">Simple profit and loss</string>
+    <string name="report_omzet">Revenue</string>
+    <string name="report_cogs">Cost of goods sold</string>
+    <string name="report_gross_profit">Gross profit</string>
+    <string name="report_operational_expense">Operating expenses</string>
+    <string name="report_net_profit">Net profit</string>
+    <string name="report_margin">Margin</string>
+    <string name="report_transaction_count">Transaction count</string>
+    <string name="report_inventory_value">Inventory value</string>
+    <string name="report_top_products">Top products</string>
+    <string name="report_no_sales">No sales in this period.</string>
+    <string name="report_sold_suffix">%1$s sold</string>
+    <string name="report_footer">Made with Kalkulasa - small business, everything in order.</string>
+    <string name="label_remaining_amount">Remaining %1$s</string>
+    <string name="label_present_wage">Present %1$d · %2$s</string>
 </resources>

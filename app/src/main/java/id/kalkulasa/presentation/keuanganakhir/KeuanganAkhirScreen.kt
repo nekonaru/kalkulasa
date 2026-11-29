@@ -66,7 +66,7 @@ fun KeuanganAkhirScreen(
                             Checkbox(checked = p.id in selected, onCheckedChange = { viewModel.toggle(p.id) })
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(p.pemasok)
-                                Text("Sisa ${RupiahFormatter.format(p.sisa)}", style = MaterialTheme.typography.bodySmall)
+                                Text(context.getString(R.string.label_remaining_amount, RupiahFormatter.format(p.sisa)), style = MaterialTheme.typography.bodySmall)
                             }
                             OutlinedTextField(
                                 value = nominalPer[p.id]?.toString() ?: "",

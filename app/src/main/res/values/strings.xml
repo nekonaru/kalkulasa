@@ -640,4 +640,22 @@
     <string name="payroll_batch_open">Penggajian Batch</string>
     <string name="payroll_batch_empty">Belum ada karyawan aktif dengan absensi bulan ini.</string>
     <string name="payroll_batch_pay">Bayar semua gaji</string>
+    <!-- Report PDF labels -->
+    <string name="report_business_fallback">Usaha</string>
+    <string name="report_period">Periode %1$s - %2$s</string>
+    <string name="report_profit_heading">Laba rugi sederhana</string>
+    <string name="report_omzet">Omzet</string>
+    <string name="report_cogs">Modal per barang terjual</string>
+    <string name="report_gross_profit">Laba kotor</string>
+    <string name="report_operational_expense">Pengeluaran operasional</string>
+    <string name="report_net_profit">Untung bersih</string>
+    <string name="report_margin">Margin</string>
+    <string name="report_transaction_count">Jumlah transaksi</string>
+    <string name="report_inventory_value">Nilai persediaan</string>
+    <string name="report_top_products">Produk terlaris</string>
+    <string name="report_no_sales">Belum ada penjualan pada periode ini.</string>
+    <string name="report_sold_suffix">%1$s terjual</string>
+    <string name="report_footer">Dibuat dengan Kalkulasa - usaha kecil, semua urusan beres.</string>
+    <string name="label_remaining_amount">Sisa %1$s</string>
+    <string name="label_present_wage">Hadir %1$d · %2$s</string>
 </resources>

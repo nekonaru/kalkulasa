@@ -1,7 +1,10 @@
 ﻿package id.kalkulasa.data.repository
 
+import android.content.Context
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import dagger.hilt.android.qualifiers.ApplicationContext
+import id.kalkulasa.R
 import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.data.local.KalkulasaDatabase
@@ -9,10 +12,12 @@ import id.kalkulasa.domain.model.PeriodReport
 import id.kalkulasa.domain.repository.ReportRepository
 import id.kalkulasa.domain.usecase.HitungHppUseCase
 import java.io.ByteArrayOutputStream
+import java.util.Locale
 import javax.inject.Inject
 
 class ReportRepositoryImpl @Inject constructor(
     private val db: KalkulasaDatabase,
+    @ApplicationContext private val context: Context,
 ) : ReportRepository {
 
     override suspend fun reportBetween(from: Long, to: Long): PeriodReport {
@@ -65,26 +70,30 @@ class ReportRepositoryImpl @Inject constructor(
         val muted = Paint().apply { textSize = 10f; color = 0xFF5A6B70.toInt() }
 
         var y = 60f
-        canvas.drawText("Kalkulasa", 40f, y, title)
+        canvas.drawText(context.getString(R.string.app_name), 40f, y, title)
         y += 24f
-        canvas.drawText(profile?.namaUsaha ?: "Usaha", 40f, y, body)
+        canvas.drawText(profile?.namaUsaha ?: context.getString(R.string.report_business_fallback), 40f, y, body)
         y += 18f
         canvas.drawText(
-            "Periode ${DateFormatter.formatDayMonthYear(from)} - ${DateFormatter.formatDayMonthYear(to)}",
+            context.getString(
+                R.string.report_period,
+                DateFormatter.formatDayMonthYear(from),
+                DateFormatter.formatDayMonthYear(to),
+            ),
             40f, y, muted,
         )
         y += 34f
-        canvas.drawText("Laba rugi sederhana", 40f, y, heading)
+        canvas.drawText(context.getString(R.string.report_profit_heading), 40f, y, heading)
         y += 24f
         val rows = listOf(
-            "Omzet" to RupiahFormatter.format(report.omzet),
-            "Modal per barang terjual" to RupiahFormatter.format(report.hpp),
-            "Laba kotor" to RupiahFormatter.format(report.labaKotor),
-            "Pengeluaran operasional" to RupiahFormatter.format(report.pengeluaran),
-            "Untung bersih" to RupiahFormatter.format(report.labaBersih),
-            "Margin" to String.format(java.util.Locale.forLanguageTag("id-ID"), "%.1f%%", report.marginPersen),
-            "Jumlah transaksi" to report.jumlahTransaksi.toString(),
-            "Nilai persediaan" to RupiahFormatter.format(report.nilaiPersediaan),
+            context.getString(R.string.report_omzet) to RupiahFormatter.format(report.omzet),
+            context.getString(R.string.report_cogs) to RupiahFormatter.format(report.hpp),
+            context.getString(R.string.report_gross_profit) to RupiahFormatter.format(report.labaKotor),
+            context.getString(R.string.report_operational_expense) to RupiahFormatter.format(report.pengeluaran),
+            context.getString(R.string.report_net_profit) to RupiahFormatter.format(report.labaBersih),
+            context.getString(R.string.report_margin) to String.format(Locale.getDefault(), "%.1f%%", report.marginPersen),
+            context.getString(R.string.report_transaction_count) to report.jumlahTransaksi.toString(),
+            context.getString(R.string.report_inventory_value) to RupiahFormatter.format(report.nilaiPersediaan),
         )
         rows.forEach { (label, value) ->
             canvas.drawText(label, 40f, y, body)
@@ -92,21 +101,24 @@ class ReportRepositoryImpl @Inject constructor(
             y += 22f
         }
         y += 14f
-        canvas.drawText("Produk terlaris", 40f, y, heading)
+        canvas.drawText(context.getString(R.string.report_top_products), 40f, y, heading)
         y += 22f
         if (topProducts.isEmpty()) {
-            canvas.drawText("Belum ada penjualan pada periode ini.", 40f, y, body)
+            canvas.drawText(context.getString(R.string.report_no_sales), 40f, y, body)
         } else {
             topProducts.forEach { product ->
                 canvas.drawText(
-                    "${product.namaProduk} - ${DateFormatter.formatQty(product.qty)} terjual",
+                    context.getString(
+                        R.string.report_sold_suffix,
+                        "${product.namaProduk} - ${DateFormatter.formatQty(product.qty)}",
+                    ),
                     40f, y, body,
                 )
                 y += 20f
             }
         }
         y = 800f
-        canvas.drawText("Dibuat dengan Kalkulasa - usaha kecil, semua urusan beres.", 40f, y, muted)
+        canvas.drawText(context.getString(R.string.report_footer), 40f, y, muted)
         document.finishPage(page)
         val out = ByteArrayOutputStream()
         document.writeTo(out)

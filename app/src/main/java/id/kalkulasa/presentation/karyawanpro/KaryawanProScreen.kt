@@ -58,7 +58,7 @@ fun KaryawanProScreen(
                         Row(modifier = Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                             Column {
                                 Text(row.nama, style = MaterialTheme.typography.titleMedium)
-                                Text("Hadir ${row.hadir} · ${RupiahFormatter.format(row.upah)}")
+                                Text(context.getString(R.string.label_present_wage, row.hadir, RupiahFormatter.format(row.upah)))
                             }
                             Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
                                 Text(String.format(java.util.Locale.getDefault(), "%.0f", row.skor))
