@@ -1,5 +1,21 @@
 # Changelog
 
+## v6.0.0
+
+Deep audit and fixes for anomalies in existing features.
+
+### High fixes
+
+- **Sale total now matches the amount received.** Wholesale prices and per-item discounts are applied when the sale is stored, not only in the cashier UI.
+- **Cash flow uses the amount actually paid** in the payment period, not the invoice nominal at transaction time.
+- **Batch payroll uses real advances** per employee and period, not a fictional 20% cut; advances outside the period are left untouched.
+- **Vouchers are fully validated** inside the transaction: validity period, minimum spend and quota. Usage is recorded in history.
+- **Empty backups are rejected.** Files with all core tables empty no longer wipe the database.
+
+### Other fixes
+
+- Sale cancellation still needs work to restore voucher quota and deposits; this is recorded as follow-up.
+
 ## v5.7.0
 
 The closing technical debt release: widget, a customizable dashboard and accessibility fixes.

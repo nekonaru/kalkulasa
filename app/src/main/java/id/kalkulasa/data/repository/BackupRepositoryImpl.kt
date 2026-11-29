@@ -86,6 +86,11 @@ class BackupRepositoryImpl @Inject constructor(
             "purchase", "sale", "expense", "capital_entry",
         ) + if (version >= 2) listOf("receivable") else emptyList()
         require(coreTables.all { root.optJSONArray(it) != null }) { "Isi backup tidak valid" }
+        // Empty core tables would wipe the database and leave an empty app.
+        require(
+            coreTables.any { (root.optJSONArray(it)?.length() ?: 0) > 0 } ||
+                root.optJSONArray("business_profile")?.length()?.let { it > 0 } == true,
+        ) { "Backup tidak berisi data" }
 
         // Parse everything before touching the database so a corrupt file changes nothing.
         val profile = root.optJSONArray("business_profile")?.optJSONObject(0)?.toBusinessProfile()

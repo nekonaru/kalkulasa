@@ -49,6 +49,7 @@ class SaleRepositoryImpl @Inject constructor(
         nominalBayar2: Long,
         depositTerpakai: Long,
         diskonItem: Map<String, Long>,
+        hargaEfektif: Map<String, Long>,
     ): Result<Sale> {
         if (items.isEmpty()) return Result.failure(IllegalArgumentException("Keranjang kosong"))
         if (diskon < 0) return Result.failure(IllegalArgumentException("Diskon tidak boleh negatif"))
@@ -67,7 +68,9 @@ class SaleRepositoryImpl @Inject constructor(
                     if (fresh.stok < qty) {
                         throw IllegalStateException("Stok ${fresh.nama} tidak cukup (sisa ${fresh.stok})")
                     }
-                    subtotal += kotlin.math.round(fresh.hargaJual * qty).toLong()
+                    val efektif = hargaEfektif[p.id]?.takeIf { it > 0L } ?: fresh.hargaJual
+                    val lineDiskon = diskonItem[p.id]?.coerceAtLeast(0L) ?: 0L
+                    subtotal += (kotlin.math.round(efektif * qty).toLong() - lineDiskon).coerceAtLeast(0L)
                     fresh to qty
                 }
                 val total = (subtotal - diskon + ppn.coerceAtLeast(0L)).coerceAtLeast(0)
@@ -169,8 +172,28 @@ class SaleRepositoryImpl @Inject constructor(
                 voucherKode?.let { code ->
                     val voucher = db.voucherDao().findByCode(code)
                         ?: throw IllegalStateException("Voucher tidak ditemukan")
-                    require(voucher.terpakai < voucher.kuota) { "Kuota voucher habis" }
+                    id.kalkulasa.domain.usecase.PromosiLanjutanUseCase.validasiVoucher(
+                        kuota = voucher.kuota,
+                        terpakai = voucher.terpakai,
+                        minimalBelanja = voucher.minimalBelanja,
+                        subtotal = subtotal,
+                        berlakuMulai = voucher.berlakuMulai,
+                        berlakuSampai = voucher.berlakuSampai,
+                        now = now,
+                    ).getOrThrow()
                     db.voucherDao().upsert(voucher.copy(terpakai = voucher.terpakai + 1, updatedAt = now))
+                    db.voucherUsageDao().insert(
+                        id.kalkulasa.data.local.entity.VoucherUsageEntity(
+                            id = RepositorySupport.newId(),
+                            voucherId = voucher.id,
+                            voucherKode = code,
+                            namaPelanggan = customerName.ifBlank { "Umum" },
+                            saleId = saleId,
+                            waktu = now,
+                            updatedAt = now,
+                            deviceId = deviceId,
+                        ),
+                    )
                     RepositorySupport.log(changeLogDao, "voucher", voucher.id, "UPDATE")
                 }
                 if (depositTerpakai > 0L && customerName.isNotBlank()) {

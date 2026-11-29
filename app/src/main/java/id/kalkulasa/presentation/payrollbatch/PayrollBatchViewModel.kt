@@ -7,6 +7,7 @@ import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.domain.model.Employee
 import id.kalkulasa.domain.repository.AttendanceRepository
 import id.kalkulasa.domain.repository.EmployeeRepository
+import id.kalkulasa.domain.repository.KasbonRepository
 import id.kalkulasa.domain.repository.PayrollRepository
 import id.kalkulasa.domain.usecase.HitungGajiUseCase
 import id.kalkulasa.domain.usecase.KasbonPayrollUseCase
@@ -26,6 +27,7 @@ class PayrollBatchViewModel @Inject constructor(
     private val employeeRepository: EmployeeRepository,
     private val attendanceRepository: AttendanceRepository,
     private val payrollRepository: PayrollRepository,
+    private val kasbonRepository: KasbonRepository,
 ) : ViewModel() {
 
     val employees: StateFlow<List<Employee>> = employeeRepository.observeAll()
@@ -42,7 +44,9 @@ class PayrollBatchViewModel @Inject constructor(
             _rows.value = employees.value.filter { it.aktif }.map { e ->
                 val own = attendance.filter { it.karyawanId == e.id }
                 val upah = own.sumOf { it.upahDibayar.coerceAtLeast(0L) }
-                val kasbon = KasbonPayrollUseCase.potonganKasbon(upah, upah / 5, 0L)
+                val kasbonTotal = kasbonRepository.getForEmployee(e.id, from, to)
+                    .sumOf { it.nominal.coerceAtLeast(0L) }
+                val kasbon = KasbonPayrollUseCase.potonganKasbon(upah, kasbonTotal, 0L)
                 PayrollRow(e, upah, kasbon, (upah - kasbon).coerceAtLeast(0L))
             }
         }

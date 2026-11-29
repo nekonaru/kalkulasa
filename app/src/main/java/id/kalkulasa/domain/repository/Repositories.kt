@@ -259,6 +259,7 @@ interface SaleRepository {
         nominalBayar2: Long = 0L,
         depositTerpakai: Long = 0L,
         diskonItem: Map<String, Long> = emptyMap(),
+        hargaEfektif: Map<String, Long> = emptyMap(),
     ): Result<Sale>
     suspend fun cancelSale(saleId: String): Result<Unit>
     suspend fun salesBetween(from: Long, to: Long): List<Sale>

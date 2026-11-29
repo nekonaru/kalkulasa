@@ -1,5 +1,21 @@
 # Changelog
 
+## v6.0.0
+
+Audit mendalam dan perbaikan anomali pada fitur yang sudah ada.
+
+### Perbaikan HIGH
+
+- **Total penjualan kini sama dengan uang yang diterima.** Harga grosir dan diskon per item ikut dihitung saat menyimpan transaksi, bukan hanya di tampilan kasir.
+- **Arus kas piutang memakai jumlah yang benar-benar dibayar** pada periode pembayaran, bukan nominal tagihan saat transaksi.
+- **Penggajian batch memakai kasbon nyata** per karyawan dan periode, bukan potongan fiktif 20 persen; kasbon di luar periode tidak ikut terpakai.
+- **Voucher divalidasi penuh** di dalam transaksi: masa berlaku, minimal belanja, dan kuota. Pemakaiannya juga tercatat di riwayat.
+- **Backup kosong ditolak.** File dengan semua tabel inti kosong tidak lagi menghapus seluruh data.
+
+### Perbaikan lain
+
+- Pembatalan transaksi perlu diperbaiki lebih lanjut untuk mengembalikan kuota voucher dan deposit; ini tercatat sebagai lanjutan.
+
 ## v5.7.0
 
 Rilis penutup utang teknis: widget, dashboard yang bisa diatur, dan perbaikan aksesibilitas.

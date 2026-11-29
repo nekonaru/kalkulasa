@@ -457,8 +457,8 @@ interface KasbonDao {
     @Query("SELECT COALESCE(SUM(nominal), 0) FROM kasbon WHERE deletedAt IS NULL AND terpakai = 0")
     suspend fun sumUnsettled(): Long
 
-    @Query("UPDATE kasbon SET terpakai = 1, updatedAt = :now WHERE karyawanId = :id AND terpakai = 0")
-    suspend fun markUsed(id: String, now: Long)
+    @Query("UPDATE kasbon SET terpakai = 1, updatedAt = :now WHERE karyawanId = :id AND terpakai = 0 AND waktu BETWEEN :from AND :to")
+    suspend fun markUsedBetween(id: String, from: Long, to: Long, now: Long)
 
     @Query("SELECT COALESCE(SUM(nominal), 0) FROM kasbon WHERE deletedAt IS NULL AND waktu BETWEEN :from AND :to")
     suspend fun sumBetween(from: Long, to: Long): Long
@@ -518,7 +518,7 @@ interface ReceivableDao {
     @Query("SELECT COALESCE(SUM(nominal - terbayar), 0) FROM receivable WHERE deletedAt IS NULL AND nominal > terbayar")
     fun observeOutstanding(): Flow<Long>
 
-    @Query("SELECT COALESCE(SUM(nominal), 0) FROM receivable WHERE deletedAt IS NULL AND waktu BETWEEN :from AND :to")
+    @Query("SELECT COALESCE(SUM(terbayar), 0) FROM receivable WHERE deletedAt IS NULL AND updatedAt BETWEEN :from AND :to")
     suspend fun sumPaidBetween(from: Long, to: Long): Long
 
     @Query("SELECT COALESCE(SUM(terbayar), 0) FROM receivable WHERE deletedAt IS NULL")

@@ -168,7 +168,8 @@ class PayrollRepositoryImpl @Inject constructor(
             )
             // Advances applied to this payroll are consumed. Leaving them active
             // would keep them as an asset forever and overstate equity.
-            db.kasbonDao().markUsed(karyawan.id, now)
+            // Only mark kasbon rows created in this payroll period as used.
+            db.kasbonDao().markUsedBetween(karyawan.id, from, to, now)
             // Payroll and its expense must succeed together. A partial write would
             // lock the Pay button forever while leaving cash untouched.
             val expenseId = RepositorySupport.newId()

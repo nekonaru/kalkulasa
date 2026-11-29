@@ -41,7 +41,7 @@ import javax.inject.Inject
 enum class DiscountMode { RUPIAH, PERCENT }
 
 data class CartEntry(val product: Product, val qty: Double, val diskon: Long = 0L) {
-    private val effectivePrice: Long
+    val effectivePrice: Long
         get() = PromosiLanjutanUseCase.hargaEfektif(
             product.hargaJual, product.hargaGrosir, qty, product.qtyGrosir,
         )
@@ -384,6 +384,7 @@ class CashierViewModel @Inject constructor(
                 nominalBayar2 = RupiahFormatter.parseOrZero(_nominalBayar2.value),
                 depositTerpakai = if (_depositDipakai.value) minOf(total.value, depositBalance.value) else 0L,
                 diskonItem = _lineDiskon.value,
+                hargaEfektif = entries.associate { it.product.id to it.effectivePrice },
             )
             _saving.value = false
             result.onSuccess { sale ->
