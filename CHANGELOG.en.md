@@ -1,5 +1,18 @@
 # Changelog
 
+## v6.2.0
+
+Phase 3 of Kalkulasa Stability: instrumented tests and error resilience.
+
+### New features
+
+- **First instrumented test.** An Android test verifies database schema version 21 and the presence of every table, including FTS tables.
+- **Instrumented test dependencies** added: JUnit4 ext, runner, Room testing and Espresso.
+
+### Improvements
+
+- CI now also compiles the androidTest APK, so schema and migration regressions are caught earlier.
+
 ## v6.1.0
 
 Phase 2 of Kalkulasa Stability: full FTS search and a performance foundation.

@@ -1,5 +1,18 @@
 # Changelog
 
+## v6.2.0
+
+Fase 3 dari Kalkulasa Stabilitas: instrumented test dan ketahanan error.
+
+### Fitur baru
+
+- **Instrumented test pertama.** Tes Android untuk memverifikasi skema database versi 21 dan keberadaan seluruh tabel termasuk tabel FTS setelah migrasi.
+- **Dependency test instrumented** ditambahkan: JUnit4_ext, runner, Room testing, dan Espresso.
+
+### Peningkatan
+
+- Build CI kini juga mengompilasi APK androidTest, sehingga perubahan skema dan migrasi lebih awal terdeteksi.
+
 ## v6.1.0
 
 Fase 2 dari Kalkulasa Stabilitas: pencarian FTS dan fondasi performa.
