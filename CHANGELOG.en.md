@@ -1,5 +1,19 @@
 # Changelog
 
+## v6.3.0
+
+Phase 4 of Kalkulasa Stability: security hardening.
+
+### Improvements
+
+- **Employee PINs use salted PBKDF2** with 120,000 iterations, replacing unsalted SHA-256. Legacy hashes are still verified as a fallback.
+- **FileProvider is restricted** to the `cache/exports` folder instead of the whole internal directory.
+- PIN verification still runs on the CPU dispatcher so it never blocks the UI.
+
+### Note
+
+Optional backup encryption is not part of this release because it would change the backup format and cross-device restore flow. Backups remain plaintext and should be stored privately.
+
 ## v6.2.0
 
 Phase 3 of Kalkulasa Stability: instrumented tests and error resilience.

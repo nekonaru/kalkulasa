@@ -1,5 +1,19 @@
 # Changelog
 
+## v6.3.0
+
+Fase 4 dari Kalkulasa Stabilitas: penguatan keamanan.
+
+### Peningkatan
+
+- **PIN karyawan memakai PBKDF2 salted** dengan 120.000 iterasi, menggantikan SHA-256 tanpa salt. PIN lama masih diverifikasi sebagai fallback.
+- **FileProvider dibatasi** hanya ke folder `cache/exports`, bukan seluruh direktori internal aplikasi.
+- Verifikasi PIN tetap berjalan di dispatcher CPU agar tidak mem-blok UI.
+
+### Catatan
+
+Opsi enkripsi backup tidak masuk rilis ini karena akan mengubah format backup dan alur restore lintas perangkat. Backup tetap plaintext dan sebaiknya disimpan di tempat privat.
+
 ## v6.2.0
 
 Fase 3 dari Kalkulasa Stabilitas: instrumented test dan ketahanan error.
