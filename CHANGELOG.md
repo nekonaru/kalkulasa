@@ -1,5 +1,18 @@
 # Changelog
 
+## v6.1.0
+
+Fase 2 dari Kalkulasa Stabilitas: pencarian FTS dan fondasi performa.
+
+### Fitur baru
+
+- **Pencarian FTS penuh.** Tabel virtual `product_fts` dan `customer_fts` dengan trigger otomatis saat data ditambah, diubah, atau dihapus. Pencarian global memakai indeks FTS dengan fallback ke pencarian lama.
+
+### Peningkatan
+
+- Query FTS dilewati dari verifikasi skema Room karena tabel virtual dibuat melalui migrasi SQL.
+- Migrasi database otomatis v20 ke v21 tanpa menghapus data lama.
+
 ## v6.0.0
 
 Audit mendalam dan perbaikan anomali pada fitur yang sudah ada.

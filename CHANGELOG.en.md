@@ -1,5 +1,18 @@
 # Changelog
 
+## v6.1.0
+
+Phase 2 of Kalkulasa Stability: full FTS search and a performance foundation.
+
+### New features
+
+- **Full FTS search.** Virtual tables `product_fts` and `customer_fts` with automatic triggers on insert, update and delete. Global search uses the FTS index with a fallback to the previous search.
+
+### Improvements
+
+- FTS queries skip Room schema verification because virtual tables are created through migration SQL.
+- Automatic v20 to v21 database migration with no data loss.
+
 ## v6.0.0
 
 Deep audit and fixes for anomalies in existing features.

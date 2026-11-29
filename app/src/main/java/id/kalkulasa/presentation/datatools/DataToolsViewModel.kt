@@ -11,6 +11,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import id.kalkulasa.domain.repository.CustomerRepository
 import id.kalkulasa.domain.repository.PayableRepository
 import id.kalkulasa.domain.repository.ProductRepository
+import id.kalkulasa.domain.repository.SearchRepository
 import id.kalkulasa.domain.repository.SaleRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +28,7 @@ class DataToolsViewModel @Inject constructor(
     private val customerRepository: CustomerRepository,
     private val payableRepository: PayableRepository,
     private val saleRepository: SaleRepository,
+    private val searchRepository: SearchRepository,
 ) : ViewModel() {
 
     private val _query = MutableStateFlow("")
@@ -75,14 +77,14 @@ class DataToolsViewModel @Inject constructor(
 
     suspend fun search(query: String): SearchResults {
         if (query.isBlank()) return SearchResults(emptyList(), emptyList())
-        val q = query.trim()
-        val products = productRepository.observeAll("").first().filter {
-            it.nama.contains(q, true) || (it.barcode?.contains(q, true) == true)
-        }.take(20)
+        val result = searchRepository.search(query.trim(), 20)
         val sales = saleRepository.observeRecentSales(500).first().filter { sale ->
-            sale.id.contains(q, true) || sale.metodeBayar.contains(q, true)
+            sale.id.contains(query.trim(), true) || sale.metodeBayar.contains(query.trim(), true)
         }.take(20)
-        return SearchResults(products.map { it.nama }, sales.map { "TRX ${it.id.take(8)} · ${it.total}" })
+        return SearchResults(
+            result.products + result.customers,
+            sales.map { "TRX ${it.id.take(8)} · ${it.total}" },
+        )
     }
 
     private fun csvCell(value: String): String = "\"${value.replace("\"", "\"\"")}\""

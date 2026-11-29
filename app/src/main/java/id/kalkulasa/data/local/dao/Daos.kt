@@ -119,6 +119,13 @@ interface ProductDao {
     @Query("SELECT * FROM product WHERE barcode = :barcode AND deletedAt IS NULL AND diarsipkan = 0 LIMIT 1")
     suspend fun getByBarcode(barcode: String): ProductEntity?
 
+    @Query("SELECT * FROM product WHERE deletedAt IS NULL AND diarsipkan = 0 AND (nama LIKE '%' || :query || '%' OR barcode = :query) ORDER BY nama LIMIT :limit")
+    suspend fun searchByLike(query: String, limit: Int): List<ProductEntity>
+
+    @androidx.room.SkipQueryVerification
+    @Query("SELECT product.* FROM product_fts JOIN product ON product.rowid = product_fts.rowid WHERE product_fts MATCH :query AND product.deletedAt IS NULL AND product.diarsipkan = 0 ORDER BY product.nama LIMIT :limit")
+    suspend fun searchProducts(query: String, limit: Int): List<ProductEntity>
+
     @Query("SELECT * FROM product WHERE id IN (:ids) AND deletedAt IS NULL")
     suspend fun getByIds(ids: List<String>): List<ProductEntity>
 
@@ -496,6 +503,13 @@ interface CustomerDao {
 
     @Query("SELECT * FROM customer WHERE deletedAt IS NULL ORDER BY totalBelanja DESC")
     suspend fun getAll(): List<CustomerEntity>
+
+    @Query("SELECT * FROM customer WHERE deletedAt IS NULL AND nama LIKE '%' || :query || '%' ORDER BY nama LIMIT :limit")
+    suspend fun searchByLike(query: String, limit: Int): List<CustomerEntity>
+
+    @androidx.room.SkipQueryVerification
+    @Query("SELECT customer.* FROM customer_fts JOIN customer ON customer.rowid = customer_fts.rowid WHERE customer_fts MATCH :query AND customer.deletedAt IS NULL ORDER BY customer.nama LIMIT :limit")
+    suspend fun searchCustomers(query: String, limit: Int): List<CustomerEntity>
 
     @Query("""SELECT * FROM customer WHERE deletedAt IS NULL AND LOWER(nama) = LOWER(:name)
               ORDER BY totalBelanja DESC LIMIT 1""")

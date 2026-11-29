@@ -41,6 +41,9 @@ class ProductRepositoryImpl @Inject constructor(
 
     override suspend fun getAll(): List<Product> = dao.getAllActive().map { it.toDomain() }
 
+    override suspend fun searchFts(query: String, limit: Int): List<Product> =
+        dao.searchProducts(query.trim(), limit).map { it.toDomain() }
+
     override suspend fun save(product: Product) {
         val existing = dao.getById(product.id)
         val now = RepositorySupport.now()

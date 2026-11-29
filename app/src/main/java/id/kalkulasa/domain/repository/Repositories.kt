@@ -64,6 +64,13 @@ interface ProductRepository {
     suspend fun importProducts(products: List<ImportProdukUseCase.ImportedProduct>): Int
     suspend fun setPinned(id: String, pinned: Boolean)
     suspend fun setFavorite(id: String, favorite: Boolean)
+    suspend fun searchFts(query: String, limit: Int = 50): List<Product>
+}
+
+data class SearchResult(val products: List<String>, val customers: List<String>)
+
+interface SearchRepository {
+    suspend fun search(query: String, limit: Int = 50): SearchResult
 }
 
 interface EmployeeRepository {

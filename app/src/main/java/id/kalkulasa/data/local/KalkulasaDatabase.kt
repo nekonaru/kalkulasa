@@ -101,7 +101,7 @@ import java.util.UUID
         CashAuditEntity::class,
         SalesTargetEntity::class,
     ],
-    version = 20,
+    version = 21,
     exportSchema = true,
 )
 abstract class KalkulasaDatabase : RoomDatabase() {
@@ -142,6 +142,52 @@ abstract class KalkulasaDatabase : RoomDatabase() {
 
     companion object {
         const val NAME = "kalkulasa.db"
+
+        /** Migration 20 -> 21: full-text search virtual tables. */
+        val MIGRATION_20_21 = androidx.room.migration.Migration(20, 21) { db ->
+            db.execSQL(
+                "CREATE VIRTUAL TABLE IF NOT EXISTS `product_fts` USING fts4(" +
+                    "`nama`, `barcode`, content=`product`, tokenize=unicode61)",
+            )
+            db.execSQL(
+                "CREATE TRIGGER IF NOT EXISTS `product_fts_ai` AFTER INSERT ON `product` BEGIN " +
+                    "INSERT INTO `product_fts`(rowid, `nama`, `barcode`) VALUES (new.rowid, new.`nama`, new.`barcode`); END",
+            )
+            db.execSQL(
+                "CREATE TRIGGER IF NOT EXISTS `product_fts_ad` AFTER DELETE ON `product` BEGIN " +
+                    "DELETE FROM `product_fts` WHERE rowid = old.rowid; END",
+            )
+            db.execSQL(
+                "CREATE TRIGGER IF NOT EXISTS `product_fts_au` AFTER UPDATE ON `product` BEGIN " +
+                    "DELETE FROM `product_fts` WHERE rowid = old.rowid; " +
+                    "INSERT INTO `product_fts`(rowid, `nama`, `barcode`) VALUES (new.rowid, new.`nama`, new.`barcode`); END",
+            )
+            db.execSQL(
+                "INSERT INTO `product_fts`(rowid, `nama`, `barcode`) " +
+                    "SELECT rowid, `nama`, `barcode` FROM `product`",
+            )
+            db.execSQL(
+                "CREATE VIRTUAL TABLE IF NOT EXISTS `customer_fts` USING fts4(" +
+                    "`nama`, `tag`, content=`customer`, tokenize=unicode61)",
+            )
+            db.execSQL(
+                "CREATE TRIGGER IF NOT EXISTS `customer_fts_ai` AFTER INSERT ON `customer` BEGIN " +
+                    "INSERT INTO `customer_fts`(rowid, `nama`, `tag`) VALUES (new.rowid, new.`nama`, new.`tag`); END",
+            )
+            db.execSQL(
+                "CREATE TRIGGER IF NOT EXISTS `customer_fts_ad` AFTER DELETE ON `customer` BEGIN " +
+                    "DELETE FROM `customer_fts` WHERE rowid = old.rowid; END",
+            )
+            db.execSQL(
+                "CREATE TRIGGER IF NOT EXISTS `customer_fts_au` AFTER UPDATE ON `customer` BEGIN " +
+                    "DELETE FROM `customer_fts` WHERE rowid = old.rowid; " +
+                    "INSERT INTO `customer_fts`(rowid, `nama`, `tag`) VALUES (new.rowid, new.`nama`, new.`tag`); END",
+            )
+            db.execSQL(
+                "INSERT INTO `customer_fts`(rowid, `nama`, `tag`) " +
+                    "SELECT rowid, `nama`, `tag` FROM `customer`",
+            )
+        }
 
         /** Migration 19 -> 20: cash accounts for multi-cash. */
         val MIGRATION_19_20 = androidx.room.migration.Migration(19, 20) { db ->
@@ -565,7 +611,7 @@ abstract class KalkulasaDatabase : RoomDatabase() {
         fun build(context: Context, deviceId: String, passphrase: ByteArray): KalkulasaDatabase =
             Room.databaseBuilder(context, KalkulasaDatabase::class.java, NAME)
                 .openHelperFactory(SupportOpenHelperFactory(passphrase))
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21)
                 .addCallback(SeedCallback(deviceId))
                 .build()
     }
