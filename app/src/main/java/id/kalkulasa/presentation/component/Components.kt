@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material3.Card
@@ -44,9 +42,10 @@ fun KalkulasaEmptyState(
             modifier = Modifier.size(88.dp),
             contentAlignment = Alignment.Center,
         ) {
+            val halo = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
             Canvas(modifier = Modifier.size(88.dp)) {
                 drawCircle(
-                    color = androidx.compose.ui.graphics.Color(0x140F4C5C),
+                    color = halo,
                     radius = size.minDimension / 2,
                 )
             }
@@ -74,7 +73,7 @@ fun StatCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
@@ -84,7 +83,7 @@ fun StatCard(
                     Box(
                         modifier = Modifier
                             .size(32.dp)
-                            .clip(RoundedCornerShape(10.dp)),
+                            .clip(MaterialTheme.shapes.small),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(

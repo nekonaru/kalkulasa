@@ -1,5 +1,18 @@
 # Changelog
 
+## v7.0.0
+
+Fase 1 dari Kalkulasa Halus: design system.
+
+### Peningkatan
+
+- **Warna semantik kini sadar tema gelap.** Sukses, rugi, dan amber dibaca dari extended color scheme, sehingga 15 layar otomatis menyesuaikan mode gelap tanpa nilai warna mentah.
+- **Skala bentuk terpusat.** Kartu, chip, dan sheet memakai `KalkulasaShapes` lewat `MaterialTheme.shapes`.
+- **Skala spasasi tersedia.** Token `KalkulasaSpacing` untuk padding dan jarak yang konsisten.
+- **Tipografi lengkap.** Seluruh gaya Material 3 kini didefinisikan, bukan hanya tujuh.
+- **Layar loading mengikuti tema.** Latar teal statis diganti warna tema sehingga tidak menyilaukan di mode gelap.
+- **Halo ikon empty state memakai warna primer tema** dengan alfa, bukan hex hardcode.
+
 ## v6.5.0
 
 Fase 6 sekaligus fase terakhir dari Kalkulasa Stabilitas: UX dan bilingual.

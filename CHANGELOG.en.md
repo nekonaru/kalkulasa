@@ -1,5 +1,18 @@
 # Changelog
 
+## v7.0.0
+
+Phase 1 of Kalkulasa Smooth: design system.
+
+### Improvements
+
+- **Semantic colors now respect dark theme.** Success, danger and amber are read from an extended color scheme, so 15 screens adapt to dark mode automatically without raw color values.
+- **Central shape scale.** Cards, chips and sheets use `KalkulasaShapes` through `MaterialTheme.shapes`.
+- **Spacing scale available.** `KalkulasaSpacing` tokens for consistent padding and gaps.
+- **Complete typography.** Every Material 3 style is now defined, not just seven.
+- **Loading screen follows the theme.** The static teal background is replaced by the theme color so it does not glare in dark mode.
+- **Empty state icon halo uses the theme primary** with alpha instead of a hardcoded hex.
+
 ## v6.5.0
 
 Phase 6 and the final phase of Kalkulasa Stability: UX and bilingual.

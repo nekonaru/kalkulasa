@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -20,11 +21,9 @@ import id.kalkulasa.presentation.MainViewModel
 import id.kalkulasa.presentation.RootState
 import id.kalkulasa.presentation.navigation.KalkulasaNavHost
 import id.kalkulasa.presentation.theme.KalkulasaTheme
-import id.kalkulasa.presentation.theme.TealLumbung
 import javax.inject.Inject
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.isSystemInDarkTheme
 
 @AndroidEntryPoint
@@ -58,9 +57,9 @@ class MainActivity : ComponentActivity() {
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 when (val current = state) {
                     is RootState.Loading -> Box(
-                        Modifier.fillMaxSize().background(TealLumbung),
+                        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
                         contentAlignment = Alignment.Center,
-                    ) { CircularProgressIndicator(color = Color.White) }
+                    ) { CircularProgressIndicator(color = MaterialTheme.colorScheme.primary) }
                     is RootState.Locked -> id.kalkulasa.presentation.lock.PinLockScreen(
                         onUnlock = viewModel::unlock,
                     )

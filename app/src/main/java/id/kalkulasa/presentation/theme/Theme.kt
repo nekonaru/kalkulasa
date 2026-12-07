@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 
 private val LightColors = lightColorScheme(
@@ -11,7 +12,7 @@ private val LightColors = lightColorScheme(
     onPrimary = KremKasa,
     primaryContainer = Color(0xFFD5E5E9),
     onPrimaryContainer = TintaMalam,
-    secondary = AmberCuan,
+    secondary = AmberCuanRaw,
     onSecondary = TintaMalam,
     secondaryContainer = Color(0xFFFFE3A8),
     onSecondaryContainer = Color(0xFF4A3100),
@@ -21,7 +22,7 @@ private val LightColors = lightColorScheme(
     onSurface = TintaMalam,
     surfaceVariant = Color(0xFFF1ECDD),
     onSurfaceVariant = Color(0xFF3E4A50),
-    error = Rugi,
+    error = RugiRaw,
     onError = Color.White,
     outline = Color(0xFF8A979C),
 )
@@ -31,7 +32,7 @@ private val DarkColors = darkColorScheme(
     onPrimary = TintaMalam,
     primaryContainer = TealLumbung,
     onPrimaryContainer = KremKasa,
-    secondary = AmberCuan,
+    secondary = AmberCuanRaw,
     onSecondary = TintaMalam,
     secondaryContainer = Color(0xFF5A4205),
     onSecondaryContainer = Color(0xFFFFE3A8),
@@ -51,9 +52,13 @@ fun KalkulasaTheme(
     darkTheme: Boolean,
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = KalkulasaTypography,
-        content = content,
-    )
+    val extended = if (darkTheme) DarkExtendedColors else LightExtendedColors
+    CompositionLocalProvider(LocalExtendedColors provides extended) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkColors else LightColors,
+            typography = KalkulasaTypography,
+            shapes = KalkulasaShapes,
+            content = content,
+        )
+    }
 }
