@@ -1,5 +1,12 @@
 ﻿package id.kalkulasa.presentation.navigation
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -83,11 +90,26 @@ private val tabs = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KalkulasaNavHost(startDestination: String) {
+fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
     val navController = rememberNavController()
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
     val showChrome = currentRoute in tabs.map { it.route }
+
+    // Open the requested tab when the app is launched from a shortcut, widget
+    // action or external kalkulasa:// link. Runs after unlock too, because the
+    // NavHost only enters composition once the root state is Ready.
+    androidx.compose.runtime.LaunchedEffect(deepLink) {
+        val route = when (deepLink) {
+            "kalkulasa://cashier" -> Routes.CASHIER
+            "kalkulasa://stock" -> Routes.STOCK
+            "kalkulasa://reports" -> Routes.REPORTS
+            else -> null
+        }
+        if (route != null) {
+            navController.navigate(route) { launchSingleTop = true }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -123,10 +145,35 @@ fun KalkulasaNavHost(startDestination: String) {
             }
         },
     ) { padding ->
+        val animate = !id.kalkulasa.presentation.theme.rememberReducedMotion()
         NavHost(
             navController = navController,
             startDestination = startDestination,
             modifier = Modifier.padding(padding),
+            enterTransition = {
+                if (!animate) EnterTransition.None else
+                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
+                        slideInHorizontally(
+                            initialOffsetX = { it / 16 },
+                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
+                        )
+            },
+            exitTransition = {
+                if (!animate) ExitTransition.None else
+                    fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short))
+            },
+            popEnterTransition = {
+                if (!animate) EnterTransition.None else
+                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium))
+            },
+            popExitTransition = {
+                if (!animate) ExitTransition.None else
+                    fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short)) +
+                        slideOutHorizontally(
+                            targetOffsetX = { it / 16 },
+                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short),
+                        )
+            },
         ) {
             composable(Routes.ONBOARDING) {
                 OnboardingScreen(
@@ -141,6 +188,7 @@ fun KalkulasaNavHost(startDestination: String) {
                 HomeScreen(
                     onOpenCashier = { navController.navigateSingleTopTo(Routes.CASHIER) },
                     onOpenPiutang = { navController.navigate(Routes.PIUTANG) },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
             composable(Routes.CASHIER) {

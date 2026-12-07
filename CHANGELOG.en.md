@@ -1,5 +1,32 @@
 # Changelog
 
+## v7.1.0
+
+Next phases of Kalkulasa Smooth: motion, performance, flows, native and accessibility.
+
+### New features
+
+- **Central motion.** Duration and easing tokens in `KalkulasaMotion`, slide and fade transitions between screens, animated stat values, animated change display in the cashier, and press feedback on product cards.
+- **Reduced motion respected.** Every animation is skipped when the user turns system animations off.
+- **App shortcuts.** Cashier, Stock and Reports shortcuts from the launcher.
+- **`kalkulasa://` deep links.** Open the cashier, stock or reports tab directly, including after the PIN lock is unlocked.
+- **Widget quick actions.** Cashier and Stock buttons right on the home widget.
+- **Home backup reminder.** Appears when data was never backed up or the last backup is older than seven days.
+- **Predictive back.** Back navigation follows the system gesture on Android 13 and above.
+
+### Improvements
+
+- **Home refresh no longer stacks.** Only one refresh runs at a time, and only visible widgets are loaded.
+- **Lighter trend chart.** Text measurement and the maximum value are cached per data set.
+- **Widget chips fully work.** Health, trend and best sellers now really follow the chip selection.
+- **Standard back arrow on 25 screens**, replacing the text "Kembali" button.
+- **Splash without a second loading screen.** Splash waits until the root state is resolved.
+
+### Accessibility
+
+- Kasbon icon and employee date arrows now have spoken labels.
+- Edit and delete category labels fixed.
+
 ## v7.0.0
 
 Phase 1 of Kalkulasa Smooth: design system.

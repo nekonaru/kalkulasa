@@ -1,5 +1,32 @@
 # Changelog
 
+## v7.1.0
+
+Fase lanjutan Kalkulasa Halus: motion, performa, alur, native, dan aksesibilitas.
+
+### Fitur baru
+
+- **Motion terpusat.** Token durasi dan easing di `KalkulasaMotion`, transisi slide dan fade antar layar, animasi nilai pada kartu statistik, animasi kembalian di kasir, dan umpan balik tekan pada kartu produk.
+- **Hormati reduced motion.** Semua animasi dilewati saat pengguna mematikan animasi sistem.
+- **App shortcut.** Pintasan Kasir, Stok, dan Laporan dari launcher.
+- **Deep link `kalkulasa://`.** Membuka tab kasir, stok, atau laporan langsung, termasuk setelah kunci PIN dibuka.
+- **Widget aksi cepat.** Tombol Kasir dan Stok langsung di widget beranda.
+- **Pengingat backup di beranda.** Muncul saat data belum pernah di-backup atau sudah lebih dari tujuh hari.
+- **Predictive back.** Navigasi back mengikuti gestur sistem di Android 13 ke atas.
+
+### Peningkatan
+
+- **Refresh beranda tidak lagi menumpuk.** Hanya satu refresh aktif, dan hanya widget yang tampil yang dimuat.
+- **Grafik tren lebih ringan.** Pengukuran teks dan nilai maksimum di-cache per data.
+- **Chip widget berfungsi penuh.** Health, tren, dan produk terlaris kini benar-benar mengikuti pilihan chip.
+- **Panah back standar di 25 layar**, menggantikan tombol teks "Kembali".
+- **Splash tanpa layar loading kedua.** Splash menunggu status akar selesai dibaca.
+
+### Aksesibilitas
+
+- Label ikon kasbon dan panah tanggal karyawan kini dibacakan.
+- Label ubah dan hapus kategori diperbaiki.
+
 ## v7.0.0
 
 Fase 1 dari Kalkulasa Halus: design system.

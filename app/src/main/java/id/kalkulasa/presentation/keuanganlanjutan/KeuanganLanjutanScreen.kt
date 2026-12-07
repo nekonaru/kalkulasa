@@ -30,6 +30,7 @@ import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.reports.ReportPeriod
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun KeuanganLanjutanScreen(
@@ -46,7 +47,7 @@ fun KeuanganLanjutanScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.keuangan_lanjutan_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

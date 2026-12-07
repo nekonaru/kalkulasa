@@ -31,6 +31,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun SistemScreen(
@@ -46,7 +47,7 @@ fun SistemScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.sistem_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

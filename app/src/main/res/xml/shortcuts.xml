@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="cashier"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_cashier"
+        android:shortcutLongLabel="@string/shortcut_cashier">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="id.kalkulasa"
+            android:targetClass="id.kalkulasa.MainActivity"
+            android:data="kalkulasa://cashier" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="stock"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_stock"
+        android:shortcutLongLabel="@string/shortcut_stock">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="id.kalkulasa"
+            android:targetClass="id.kalkulasa.MainActivity"
+            android:data="kalkulasa://stock" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="reports"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_reports"
+        android:shortcutLongLabel="@string/shortcut_reports">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="id.kalkulasa"
+            android:targetClass="id.kalkulasa.MainActivity"
+            android:data="kalkulasa://reports" />
+    </shortcut>
+</shortcuts>

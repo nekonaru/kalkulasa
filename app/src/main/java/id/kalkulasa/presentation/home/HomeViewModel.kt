@@ -15,6 +15,7 @@ import id.kalkulasa.domain.repository.ReportRepository
 import id.kalkulasa.domain.repository.SaleRepository
 import id.kalkulasa.domain.repository.SalesTargetRepository
 import id.kalkulasa.domain.usecase.KesehatanUsahaUseCase
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -57,11 +58,18 @@ class HomeViewModel @Inject constructor(
     private val _state = MutableStateFlow(HomeUiState())
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
 
+    /** One refresh at a time. ON_RESUME must never stack overlapping query bursts. */
+    private var refreshJob: Job? = null
+
     val warungMode: StateFlow<Boolean> = settings.warungMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     val homeWidgets: StateFlow<Set<String>> = settings.homeWidgets
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    /** yyyyMMdd of the last backup, or null when the user never backed up. */
+    val lastBackupDay: StateFlow<String?> = settings.lastBackupDay
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun toggleWidget(key: String, enabled: Boolean) {
         viewModelScope.launch {
@@ -71,57 +79,71 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refresh() {
-        viewModelScope.launch {
+        if (refreshJob?.isActive == true) return
+        refreshJob = viewModelScope.launch {
             try {
-                val from = DateFormatter.startOfDay()
+            val from = DateFormatter.startOfDay()
             val to = DateFormatter.endOfDay()
             val monthStart = DateFormatter.startOfMonth(System.currentTimeMillis())
             val weekAgo = DateFormatter.startOfDayDaysAgo(6)
+            val compact = warungMode.value
+            val widgets = homeWidgets.value.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
+            val showStats = "stats" in widgets
+            val showHealth = !compact && "health" in widgets
+            val showTrend = !compact && "trend" in widgets
+            val showBest = !compact && "best" in widgets
+            val showTarget = "target" in widgets
 
-            // Run independent reads concurrently to keep the home screen snappy
+            // Run independent reads concurrently, and only for sections that are
+            // actually visible, to keep the home screen snappy.
             val profile = async { profileRepository.getProfile() }
-            val omzet = async { saleRepository.revenueBetween(from, to) }
-            val cogs = async { saleRepository.cogsBetween(from, to) }
-            val expenses = async { financeRepository.expensesBetween(from, to) }
-            val count = async { saleRepository.countBetween(from, to) }
-            val lowStock = async { productRepository.observeLowStockCount().first() }
-            val trend = async { saleRepository.dailyTrend(7) }
-            val best = async { saleRepository.topProductsBetween(weekAgo, to, 3) }
-            val piutang = async { receivableRepository.observeOutstanding().first() }
-            val monthReport = async { reportRepository.reportBetween(monthStart, to) }
-            val saldoKas = async { financeRepository.cashBalance() }
-            val targets = async { salesTargetRepository.observeAll().first() }
+            val omzet = if (showStats) async { saleRepository.revenueBetween(from, to) } else null
+            val cogs = if (showStats) async { saleRepository.cogsBetween(from, to) } else null
+            val expenses = if (showStats) async { financeRepository.expensesBetween(from, to) } else null
+            val count = if (showStats) async { saleRepository.countBetween(from, to) } else null
+            val lowStock = if (showStats) async { productRepository.observeLowStockCount().first() } else null
+            val trend = if (showTrend) async { saleRepository.dailyTrend(7) } else null
+            val best = if (showBest) async { saleRepository.topProductsBetween(weekAgo, to, 3) } else null
+            // Piutang card shows in pro mode, health needs it too.
+            val piutang = if (!compact) async { receivableRepository.observeOutstanding().first() } else null
+            val monthReport = if (showHealth) async { reportRepository.reportBetween(monthStart, to) } else null
+            val saldoKas = if (showHealth) async { financeRepository.cashBalance() } else null
+            val targets = if (showTarget) async { salesTargetRepository.observeAll().first() } else null
 
             val profileValue = profile.await()
-            val omzetValue = omzet.await()
-            val cogsValue = cogs.await()
-            val expensesValue = expenses.await()
-            val lowStockValue = lowStock.await()
-            val piutangValue = piutang.await()
-            val reportValue = monthReport.await()
-            val health = KesehatanUsahaUseCase.evaluate(
-                KesehatanUsahaUseCase.Input(
-                    marginPersen = reportValue.marginPersen,
-                    labaBersih = reportValue.labaBersih,
-                    omzet = reportValue.omzet,
-                    nilaiPersediaan = reportValue.nilaiPersediaan,
-                    piutangOutstanding = piutangValue,
-                    saldoKas = saldoKas.await(),
-                ),
-            )
-            val targetList = targets.await()
+            val omzetValue = omzet?.await() ?: 0L
+            val cogsValue = cogs?.await() ?: 0L
+            val expensesValue = expenses?.await() ?: 0L
+            val lowStockValue = lowStock?.await() ?: 0
+            val piutangValue = piutang?.await() ?: 0L
+            val reportValue = monthReport?.await()
+            val health = if (reportValue != null && saldoKas != null) {
+                KesehatanUsahaUseCase.evaluate(
+                    KesehatanUsahaUseCase.Input(
+                        marginPersen = reportValue.marginPersen,
+                        labaBersih = reportValue.labaBersih,
+                        omzet = reportValue.omzet,
+                        nilaiPersediaan = reportValue.nilaiPersediaan,
+                        piutangOutstanding = piutangValue,
+                        saldoKas = saldoKas.await(),
+                    ),
+                )
+            } else {
+                _state.value.health
+            }
+            val targetList = targets?.await().orEmpty()
             _state.value = HomeUiState(
                 namaUsaha = profileValue?.namaUsaha ?: "",
                 omzetToday = omzetValue,
                 netProfitToday = omzetValue - cogsValue - expensesValue,
-                transactionCount = count.await(),
+                transactionCount = count?.await() ?: 0,
                 lowStockCount = lowStockValue,
-                trend = trend.await(),
-                bestSellers = best.await(),
+                trend = trend?.await().orEmpty(),
+                bestSellers = best?.await().orEmpty(),
                 piutangOutstanding = piutangValue,
                 targetHarian = targetList.find { it.jenis == "HARIAN" }?.nominal ?: 0L,
                 targetBulanan = targetList.find { it.jenis == "BULANAN" }?.nominal ?: 0L,
-                omzetMonth = reportValue.omzet,
+                omzetMonth = reportValue?.omzet ?: 0L,
                 health = health,
                 loading = false,
             )

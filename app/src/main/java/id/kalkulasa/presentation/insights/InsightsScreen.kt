@@ -28,6 +28,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.theme.Sukses
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun InsightsScreen(
@@ -42,7 +43,7 @@ fun InsightsScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.insights_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

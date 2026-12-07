@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.presentation.component.OnLifecycleResume
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun MultiKasScreen(
@@ -48,7 +49,7 @@ fun MultiKasScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.multikas_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

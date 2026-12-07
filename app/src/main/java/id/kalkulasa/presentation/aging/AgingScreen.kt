@@ -27,6 +27,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.usecase.PiutangAgingUseCase
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun AgingScreen(
@@ -41,7 +42,7 @@ fun AgingScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.aging_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

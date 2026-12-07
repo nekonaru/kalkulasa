@@ -1,5 +1,10 @@
 package id.kalkulasa.presentation.component
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,10 +14,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +30,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import id.kalkulasa.R
+import id.kalkulasa.presentation.theme.KalkulasaMotion
+import id.kalkulasa.presentation.theme.rememberReducedMotion
+
+/** Standard back affordance for secondary screens: arrow icon, always aligned. */
+@Composable
+fun KalkulasaBackButton(onBack: () -> Unit) {
+    IconButton(onClick = onBack) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+            contentDescription = stringResource(R.string.button_back),
+        )
+    }
+}
 
 /** Friendly empty state with a call to action, per the product principle. */
 @Composable
@@ -96,12 +118,31 @@ fun StatCard(
                 }
                 Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text(
-                value,
-                style = MaterialTheme.typography.headlineMedium,
-                color = valueColor,
-                maxLines = 1,
-            )
+            val animate = !rememberReducedMotion()
+            if (animate) {
+                AnimatedContent(
+                    targetState = value,
+                    transitionSpec = {
+                        fadeIn(tween(KalkulasaMotion.medium)) togetherWith
+                            fadeOut(tween(KalkulasaMotion.short))
+                    },
+                    label = "statValue",
+                ) { current ->
+                    Text(
+                        current,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = valueColor,
+                        maxLines = 1,
+                    )
+                }
+            } else {
+                Text(
+                    value,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = valueColor,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }

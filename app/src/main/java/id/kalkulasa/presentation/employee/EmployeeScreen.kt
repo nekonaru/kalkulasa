@@ -15,7 +15,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -197,7 +202,11 @@ private fun EmployeeListTab(
                             }
                             Checkbox(checked = employee.aktif, onCheckedChange = { onToggleActive(employee.id, it) })
                             IconButton(onClick = { onKasbon(employee) }) {
-                                Text("+", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                                Icon(
+                                    Icons.Rounded.Add,
+                                    contentDescription = context.getString(R.string.kasbon_add),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
                             }
                         }
                     }
@@ -220,9 +229,13 @@ private fun AttendanceTab(
     val active = employees.filter { it.aktif }
     Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-            IconButton(onClick = { onDate(selectedDate - dayMillis) }) { Text("‹", style = MaterialTheme.typography.headlineMedium) }
+            IconButton(onClick = { onDate(selectedDate - dayMillis) }) {
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, contentDescription = context.getString(R.string.previous_day))
+            }
             Text(DateFormatter.formatDayMonthYear(selectedDate), style = MaterialTheme.typography.titleMedium)
-            IconButton(onClick = { onDate(selectedDate + dayMillis) }) { Text("›", style = MaterialTheme.typography.headlineMedium) }
+            IconButton(onClick = { onDate(selectedDate + dayMillis) }) {
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = context.getString(R.string.next_day))
+            }
         }
         if (active.isEmpty()) {
             KalkulasaEmptyState(title = context.getString(R.string.employees_empty), body = "")

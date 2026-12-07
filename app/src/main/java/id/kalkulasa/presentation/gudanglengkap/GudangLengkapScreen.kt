@@ -33,6 +33,7 @@ import id.kalkulasa.R
 import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.domain.usecase.KonversiSatuanUseCase
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun GudangLengkapScreen(
@@ -52,7 +53,7 @@ fun GudangLengkapScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.gudang_lengkap_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

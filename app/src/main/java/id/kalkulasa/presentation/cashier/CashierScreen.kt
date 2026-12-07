@@ -2,6 +2,11 @@ package id.kalkulasa.presentation.cashier
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +52,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -438,7 +444,11 @@ private fun CartSection(
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (change > 0) {
+            androidx.compose.animation.AnimatedVisibility(
+                visible = change > 0,
+                enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
+            ) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(context.getString(R.string.change_label), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     Text(RupiahFormatter.format(change), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -563,8 +573,18 @@ private fun CartSection(
 @Composable
 private fun ProductPickCard(product: Product, onClick: () -> Unit, onTogglePin: (Product) -> Unit) {
     val context = LocalContext.current
+    val animate = !id.kalkulasa.presentation.theme.rememberReducedMotion()
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (animate && pressed) 0.96f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "productPress",
+    )
     Card(
         onClick = onClick,
+        modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale },
+        interactionSource = interaction,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
         Column(modifier = Modifier.padding(12.dp).fillMaxWidth()) {

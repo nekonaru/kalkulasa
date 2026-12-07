@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.core.util.DateFormatter
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun StockOpnameScreen(
@@ -68,7 +69,7 @@ fun StockOpnameScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.opname_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

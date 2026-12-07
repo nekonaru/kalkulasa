@@ -40,6 +40,7 @@ import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun FinanceMoreScreen(
@@ -65,7 +66,7 @@ fun FinanceMoreScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.finance_more_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

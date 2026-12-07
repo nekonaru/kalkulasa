@@ -32,6 +32,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun KeuanganAkhirScreen(
@@ -50,7 +51,7 @@ fun KeuanganAkhirScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.keuangan_akhir_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

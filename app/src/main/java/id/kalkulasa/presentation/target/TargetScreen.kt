@@ -32,6 +32,7 @@ import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.SalesTarget
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun TargetScreen(
@@ -65,7 +66,7 @@ fun TargetScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.target_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
     ) { padding ->

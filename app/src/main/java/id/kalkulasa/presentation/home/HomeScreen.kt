@@ -58,11 +58,14 @@ import id.kalkulasa.presentation.theme.Sukses
 fun HomeScreen(
     onOpenCashier: () -> Unit,
     onOpenPiutang: () -> Unit,
+    onOpenSettings: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val warungMode by viewModel.warungMode.collectAsStateWithLifecycle()
     val widgets by viewModel.homeWidgets.collectAsStateWithLifecycle()
+    val lastBackup by viewModel.lastBackupDay.collectAsStateWithLifecycle()
+    val backupDays = remember(lastBackup) { daysSinceBackup(lastBackup) }
     val context = LocalContext.current
     val activeWidgets = widgets.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
     OnLifecycleResume { viewModel.refresh() }
@@ -94,6 +97,33 @@ fun HomeScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+        item {
+            val days = backupDays
+            val needsBackup = lastBackup == null || (days != null && days >= 7)
+            if (state.namaUsaha.isNotBlank() && needsBackup) {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = if (days == null) {
+                                context.getString(R.string.backup_reminder_never)
+                            } else {
+                                context.getString(R.string.backup_reminder_days, days)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = onOpenSettings) {
+                            Text(context.getString(R.string.backup_reminder_action))
+                        }
+                    }
+                }
             }
         }
         item {
@@ -157,20 +187,24 @@ fun HomeScreen(
             }
         }
         if (!warungMode) {
-            item {
-                HealthScoreCard(health = state.health)
+            if ("health" in activeWidgets) {
+                item {
+                    HealthScoreCard(health = state.health)
+                }
             }
             if (state.piutangOutstanding > 0) {
                 item {
                     PiutangCard(outstanding = state.piutangOutstanding, onOpenPiutang = onOpenPiutang)
                 }
             }
-            item {
-                SectionHeader(context.getString(R.string.trend_7_days))
-                TrendChart(points = state.trend, modifier = Modifier.fillMaxWidth().height(160.dp).padding(top = 8.dp))
+            if ("trend" in activeWidgets) {
+                item {
+                    SectionHeader(context.getString(R.string.trend_7_days))
+                    TrendChart(points = state.trend, modifier = Modifier.fillMaxWidth().height(160.dp).padding(top = 8.dp))
+                }
             }
         }
-        if (!warungMode) {
+        if (!warungMode && "best" in activeWidgets) {
             item { SectionHeader(context.getString(R.string.best_sellers)) }
             if (state.bestSellers.isEmpty()) {
                 item {
@@ -203,6 +237,17 @@ fun HomeScreen(
                 }
             }
         }
+    }
+}
+
+/** Age in days of a yyyyMMdd backup stamp, or null when it is missing or unreadable. */
+private fun daysSinceBackup(day: String?): Int? {
+    if (day == null) return null
+    return try {
+        val parsed = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).parse(day) ?: return null
+        ((System.currentTimeMillis() - parsed.time) / (24L * 60 * 60 * 1000)).toInt().coerceAtLeast(0)
+    } catch (_: Exception) {
+        null
     }
 }
 
@@ -342,7 +387,7 @@ private fun suggestionText(context: android.content.Context, suggestion: id.kalk
 @Composable
 private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modifier: Modifier = Modifier) {
     if (points.isEmpty()) return
-    val maxValue = points.maxOf { maxOf(it.omzet, 1L) }.toFloat()
+    val maxValue = remember(points) { points.maxOf { maxOf(it.omzet, 1L) }.toFloat() }
     val primary = MaterialTheme.colorScheme.primary
     val amber = AmberCuan
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
@@ -351,6 +396,10 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
         fontSize = 10.sp,
         color = muted,
     )
+    // Text measurement is the expensive part of this chart; cache it per data set.
+    val measuredLabels = remember(points, labelStyle, textMeasurer) {
+        points.map { textMeasurer.measure(it.label, labelStyle) }
+    }
     Canvas(modifier = modifier) {
         val slot = size.width / points.size
         points.forEachIndexed { index, point ->
@@ -366,7 +415,7 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
             val dotY = size.height - 28f - (point.laba.toFloat().coerceAtLeast(0f) / maxValue) * (size.height * 0.72f)
             drawCircle(color = amber, radius = 4f, center = Offset(left + barWidth / 2, dotY))
             val label = point.label
-            val measured = textMeasurer.measure(label, labelStyle)
+            val measured = measuredLabels[index]
             drawText(
                 textMeasurer = textMeasurer,
                 text = label,

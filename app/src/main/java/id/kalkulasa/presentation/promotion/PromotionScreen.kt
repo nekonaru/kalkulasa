@@ -45,6 +45,7 @@ import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun PromotionScreen(
@@ -75,7 +76,7 @@ fun PromotionScreen(
         topBar = {
             TopAppBar(
                 title = { Text(context.getString(R.string.promotion_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) } },
+                navigationIcon = { KalkulasaBackButton(onBack) },
             )
         },
         floatingActionButton = {

@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import id.kalkulasa.core.datastore.SettingsDataStore
@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var settings: SettingsDataStore
 
+    private val viewModel: MainViewModel by viewModels()
+
     override fun attachBaseContext(newBase: Context) {
         val lang = id.kalkulasa.core.localization.LanguagePreference.get(newBase)
         val locale = java.util.Locale.forLanguageTag(lang)
@@ -43,7 +45,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        installSplashScreen()
+        // Keep the splash on screen until the root state is resolved, so the
+        // app never flashes a second loading screen.
+        installSplashScreen().setKeepOnScreenCondition {
+            viewModel.state.value is RootState.Loading
+        }
         enableEdgeToEdge()
         setContent {
             val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
@@ -53,7 +59,6 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
             }
             KalkulasaTheme(darkTheme = darkTheme) {
-                val viewModel: MainViewModel = hiltViewModel()
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 when (val current = state) {
                     is RootState.Loading -> Box(
@@ -63,7 +68,10 @@ class MainActivity : ComponentActivity() {
                     is RootState.Locked -> id.kalkulasa.presentation.lock.PinLockScreen(
                         onUnlock = viewModel::unlock,
                     )
-                    is RootState.Ready -> KalkulasaNavHost(startDestination = current.startDestination)
+                    is RootState.Ready -> KalkulasaNavHost(
+                        startDestination = current.startDestination,
+                        deepLink = intent?.data?.toString(),
+                    )
                 }
             }
         }
