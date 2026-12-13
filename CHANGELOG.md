@@ -1,5 +1,21 @@
 # Changelog
 
+## v7.4.0
+
+Penyempurnaan arsitektur Kalkulasa Halus: navigasi bertipe, Baseline Profile, dan perbaikan FTS instalasi baru.
+
+### Fitur baru
+
+- **Navigasi type-safe untuk semua rute.** Seluruh 44 tujuan kini memakai objek dan kelas data `@Serializable` (`navigate(HomeRoute)`, `composable<CashierRoute>`), menggantikan konstanta string. Detail pemasok memakai `SupplierDetailRoute(supplier)`.
+- **Baseline Profile resmi.** Modul `:baselineprofile` dengan Macrobenchmark mengenerate profil startup dari perjalanan nyata (buka aplikasi, onboarding, Beranda, Kasir). Profil 1.810 KB kini terpasang di APK release sebagai `assets/dexopt/baseline.prof`.
+- **ProfileInstaller di aplikasi.** Profil terpasang otomatis pada perangkat pengguna tanpa pencarian manual.
+
+### Perbaikan
+
+- **FTS kini ada di instalasi baru.** Tabel virtual `product_fts` dan `customer_fts` sebelumnya hanya dibuat oleh migrasi 20 ke 21, sehingga instalasi baru v21 tidak memilikinya dan pencarian hanya berjalan lewat fallback. Callback `FTS_CALLBACK` kini memastikan tabel dan trigger ada pada setiap pembukaan database, termasuk memperbaiki database lama.
+- **Root state tanpa string rute.** `RootState.Ready` membawa `needsOnboarding` boolean; NavHost memilih start destination bertipe yang sesuai.
+- **Instrumented test migrasi kini benar-benar hijau di emulator**, termasuk pemeriksaan enam trigger FTS.
+
 ## v7.3.0
 
 Penyempurnaan lanjutan Kalkulasa Halus: hub keuangan, paging, widget live, dan locale.

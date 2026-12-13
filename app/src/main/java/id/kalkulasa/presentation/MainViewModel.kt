@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.kalkulasa.core.datastore.SettingsDataStore
 import id.kalkulasa.domain.repository.ProfileRepository
-import id.kalkulasa.presentation.navigation.Routes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,7 +15,7 @@ import javax.inject.Inject
 sealed interface RootState {
     data object Loading : RootState
     data object Locked : RootState
-    data class Ready(val startDestination: String) : RootState
+    data class Ready(val needsOnboarding: Boolean) : RootState
 }
 
 @HiltViewModel
@@ -44,8 +43,8 @@ class MainViewModel @Inject constructor(
         val hasPin = settings.hasPin.first()
         _state.value = when {
             hasPin && !sessionUnlocked -> RootState.Locked
-            profile == null -> RootState.Ready(Routes.ONBOARDING)
-            else -> RootState.Ready(Routes.HOME)
+            profile == null -> RootState.Ready(needsOnboarding = true)
+            else -> RootState.Ready(needsOnboarding = false)
         }
     }
 }

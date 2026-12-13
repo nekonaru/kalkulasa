@@ -80,7 +80,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                         onUnlock = viewModel::unlock,
                     )
                     is RootState.Ready -> KalkulasaNavHost(
-                        startDestination = current.startDestination,
+                        needsOnboarding = current.needsOnboarding,
                         deepLink = deepLinkUri,
                         deepLinkTick = deepLinkTick,
                     )

@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Kalkulasa"
 include(":app")
+include(":baselineprofile")

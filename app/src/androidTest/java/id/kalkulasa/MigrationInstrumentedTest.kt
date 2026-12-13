@@ -21,6 +21,9 @@ class MigrationInstrumentedTest {
         val db = Room.databaseBuilder(context, KalkulasaDatabase::class.java, "migration-test.db")
             .fallbackToDestructiveMigration()
             .allowMainThreadQueries()
+            // Mirror production: fresh installs at the latest schema never run
+            // migrations, so the FTS callback must create the virtual tables.
+            .addCallback(KalkulasaDatabase.FTS_CALLBACK)
             .addMigrations(
                 KalkulasaDatabase.MIGRATION_1_2,
                 KalkulasaDatabase.MIGRATION_2_3,
@@ -59,6 +62,19 @@ class MigrationInstrumentedTest {
             "voucher", "deposit", "cash_account", "checklist_item", "overtime",
             "product_fts", "customer_fts",
         ).forEach { assertEquals("missing table $it", true, tables.contains(it)) }
+
+        // FTS sync triggers must exist too, or the index would go stale.
+        val triggerCursor = db.openHelper.writableDatabase.query(
+            "SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name",
+        )
+        val triggers = mutableSetOf<String>()
+        triggerCursor.use {
+            while (it.moveToNext()) triggers += it.getString(0)
+        }
+        listOf(
+            "product_fts_ai", "product_fts_ad", "product_fts_au",
+            "customer_fts_ai", "customer_fts_ad", "customer_fts_au",
+        ).forEach { assertEquals("missing trigger $it", true, triggers.contains(it)) }
         db.close()
     }
 }

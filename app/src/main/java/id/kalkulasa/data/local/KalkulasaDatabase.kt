@@ -145,6 +145,17 @@ abstract class KalkulasaDatabase : RoomDatabase() {
 
         /** Migration 20 -> 21: full-text search virtual tables. */
         val MIGRATION_20_21 = androidx.room.migration.Migration(20, 21) { db ->
+            ensureFtsTables(db)
+        }
+
+        /**
+         * Creates FTS tables and sync triggers when missing. Fresh installs at
+         * schema 21 never run MIGRATION_20_21, so this also runs from
+         * [FTS_CALLBACK] on every open; it heals databases created before the
+         * callback existed and is a no-op afterwards.
+         */
+        private fun ensureFtsTables(db: SupportSQLiteDatabase) {
+            val productExisted = tableExists(db, "product_fts")
             db.execSQL(
                 "CREATE VIRTUAL TABLE IF NOT EXISTS `product_fts` USING fts4(" +
                     "`nama`, `barcode`, content=`product`, tokenize=unicode61)",
@@ -162,10 +173,14 @@ abstract class KalkulasaDatabase : RoomDatabase() {
                     "DELETE FROM `product_fts` WHERE rowid = old.rowid; " +
                     "INSERT INTO `product_fts`(rowid, `nama`, `barcode`) VALUES (new.rowid, new.`nama`, new.`barcode`); END",
             )
-            db.execSQL(
-                "INSERT INTO `product_fts`(rowid, `nama`, `barcode`) " +
-                    "SELECT rowid, `nama`, `barcode` FROM `product`",
-            )
+            if (!productExisted) {
+                db.execSQL(
+                    "INSERT INTO `product_fts`(rowid, `nama`, `barcode`) " +
+                        "SELECT rowid, `nama`, `barcode` FROM `product`",
+                )
+            }
+
+            val customerExisted = tableExists(db, "customer_fts")
             db.execSQL(
                 "CREATE VIRTUAL TABLE IF NOT EXISTS `customer_fts` USING fts4(" +
                     "`nama`, `tag`, content=`customer`, tokenize=unicode61)",
@@ -183,10 +198,26 @@ abstract class KalkulasaDatabase : RoomDatabase() {
                     "DELETE FROM `customer_fts` WHERE rowid = old.rowid; " +
                     "INSERT INTO `customer_fts`(rowid, `nama`, `tag`) VALUES (new.rowid, new.`nama`, new.`tag`); END",
             )
-            db.execSQL(
-                "INSERT INTO `customer_fts`(rowid, `nama`, `tag`) " +
-                    "SELECT rowid, `nama`, `tag` FROM `customer`",
-            )
+            if (!customerExisted) {
+                db.execSQL(
+                    "INSERT INTO `customer_fts`(rowid, `nama`, `tag`) " +
+                        "SELECT rowid, `nama`, `tag` FROM `customer`",
+                )
+            }
+        }
+
+        private fun tableExists(db: SupportSQLiteDatabase, name: String): Boolean =
+            db.query(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?",
+                arrayOf(name),
+            ).use { it.moveToFirst() && it.getInt(0) > 0 }
+
+        /** Ensures FTS tables exist on fresh installs and pre-callback databases. */
+        val FTS_CALLBACK = object : Callback() {
+            override fun onOpen(db: SupportSQLiteDatabase) {
+                super.onOpen(db)
+                ensureFtsTables(db)
+            }
         }
 
         /** Migration 19 -> 20: cash accounts for multi-cash. */
@@ -613,6 +644,7 @@ abstract class KalkulasaDatabase : RoomDatabase() {
                 .openHelperFactory(SupportOpenHelperFactory(passphrase))
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21)
                 .addCallback(SeedCallback(deviceId))
+                .addCallback(FTS_CALLBACK)
                 .build()
     }
 

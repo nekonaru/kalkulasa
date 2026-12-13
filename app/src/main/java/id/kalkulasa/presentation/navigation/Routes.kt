@@ -1,48 +1,136 @@
 package id.kalkulasa.presentation.navigation
 
+import kotlinx.serialization.Serializable
+
+@Serializable
+object OnboardingRoute
+
+@Serializable
+object HomeRoute
+
+@Serializable
+object CashierRoute
+
+@Serializable
+object StockRoute
+
+@Serializable
+object FinanceRoute
+
+@Serializable
+object ReportsRoute
+
+@Serializable
+object SettingsRoute
+
+@Serializable
+object PiutangRoute
+
+@Serializable
+object CustomersRoute
+
+@Serializable
+object RestockRoute
+
+@Serializable
+object CategoriesRoute
+
+@Serializable
+object SalesHistoryRoute
+
+@Serializable
+object ImportProductsRoute
+
+@Serializable
+object SuppliersRoute
+
+@Serializable
+data class SupplierDetailRoute(val supplier: String)
+
+@Serializable
+object EmployeesRoute
+
+@Serializable
+object PayableRoute
+
+@Serializable
+object StatementsRoute
+
+@Serializable
+object TargetRoute
+
+@Serializable
+object OpnameRoute
+
+@Serializable
+object ActivityRoute
+
+@Serializable
+object AgingRoute
+
+@Serializable
+object InsightsRoute
+
+@Serializable
+object PaymentHistoryRoute
+
+@Serializable
+object AttendanceReportRoute
+
+@Serializable
+object PromotionRoute
+
+@Serializable
+object FinanceMoreRoute
+
+@Serializable
+object CrmRoute
+
+@Serializable
+object DataToolsRoute
+
+@Serializable
+object KasirProRoute
+
+@Serializable
+object GudangProRoute
+
+@Serializable
+object KeuanganProRoute
+
+@Serializable
+object KaryawanProRoute
+
+@Serializable
+object CrmProRoute
+
+@Serializable
+object SistemRoute
+
+@Serializable
+object GudangLanjutanRoute
+
+@Serializable
+object KeuanganLanjutanRoute
+
+@Serializable
+object BroadcastRoute
+
+@Serializable
+object ShiftProRoute
+
+@Serializable
+object KeuanganAkhirRoute
+
+@Serializable
+object GudangLengkapRoute
+
+@Serializable
+object MultiKasRoute
+
+@Serializable
+object PayrollBatchRoute
+
 object Routes {
-    const val ONBOARDING = "onboarding"
-    const val HOME = "home"
-    const val CASHIER = "cashier"
-    const val STOCK = "stock"
-    const val FINANCE = "finance"
-    const val REPORTS = "reports"
-    const val SETTINGS = "settings"
-    const val PIUTANG = "piutang"
-    const val CUSTOMERS = "customers"
-    const val RESTOCK = "restock"
-    const val CATEGORIES = "categories"
-    const val SALES_HISTORY = "sales-history"
-    const val IMPORT_PRODUCTS = "import-products"
-    const val SUPPLIERS = "suppliers"
-    const val SUPPLIER_DETAIL = "supplier-detail"
-    const val EMPLOYEES = "employees"
-    const val PAYABLE = "payable"
-    const val STATEMENTS = "statements"
-    const val TARGET = "target"
-    const val OPNAME = "opname"
-    const val ACTIVITY = "activity"
-    const val AGING = "aging"
-    const val INSIGHTS = "insights"
-    const val PAYMENT_HISTORY = "payment-history"
-    const val ATTENDANCE_REPORT = "attendance-report"
-    const val PROMOTION = "promotion"
-    const val FINANCE_MORE = "finance-more"
-    const val CRM = "crm"
-    const val DATA_TOOLS = "data-tools"
-    const val KASIR_PRO = "kasir-pro"
-    const val GUDANG_PRO = "gudang-pro"
-    const val KEUANGAN_PRO = "keuangan-pro"
-    const val KARYAWAN_PRO = "karyawan-pro"
-    const val CRM_PRO = "crm-pro"
-    const val SISTEM = "sistem"
-    const val GUDANG_LANJUTAN = "gudang-lanjutan"
-    const val KEUANGAN_LANJUTAN = "keuangan-lanjutan"
-    const val BROADCAST = "broadcast"
-    const val SHIFT_PRO = "shift-pro"
-    const val KEUANGAN_AKHIR = "keuangan-akhir"
-    const val GUDANG_LENGKAP = "gudang-lengkap"
-    const val MULTIKAS = "multikas"
-    const val PAYROLL_BATCH = "payroll-batch"
     const val NO_SUPPLIER = "__no_supplier__"
 }

@@ -1,5 +1,21 @@
 # Changelog
 
+## v7.4.0
+
+Kalkulasa Smooth architecture refinement: typed navigation, Baseline Profile, and a fresh-install FTS fix.
+
+### New features
+
+- **Type-safe navigation for every route.** All 44 destinations now use `@Serializable` objects and data classes (`navigate(HomeRoute)`, `composable<CashierRoute>`), replacing string constants. Supplier detail uses `SupplierDetailRoute(supplier)`.
+- **Official Baseline Profile.** The `:baselineprofile` module with Macrobenchmark generates a startup profile from real journeys (launch, onboarding, Home, Cashier). The 1,810 KB profile now ships in the release APK as `assets/dexopt/baseline.prof`.
+- **ProfileInstaller in the app.** The profile installs automatically on user devices.
+
+### Bug fixes
+
+- **FTS now exists on fresh installs.** The `product_fts` and `customer_fts` virtual tables were previously created only by the 20 to 21 migration, so fresh v21 installs did not have them and search only ran through the fallback. `FTS_CALLBACK` now ensures the tables and triggers exist on every database open, including healing older databases.
+- **Root state without route strings.** `RootState.Ready` carries a `needsOnboarding` boolean; the NavHost picks the matching typed start destination.
+- **The migration instrumented test is now genuinely green on an emulator**, including checks for all six FTS triggers.
+
 ## v7.3.0
 
 Further Kalkulasa Smooth refinement: finance hub, paging, live widget, and locale.
