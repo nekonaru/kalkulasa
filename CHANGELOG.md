@@ -1,5 +1,19 @@
 # Changelog
 
+## v7.6.0
+
+Penyempurnaan pencarian kasir dan pengujian UI Kalkulasa Halus.
+
+### Peningkatan
+
+- **Pencarian produk kasir memakai FTS.** Query yang diketik kini melewati indeks FTS `product_fts` dengan debounce 150ms, bukan menyaring seluruh katalog aktif di memori pada setiap ketikan. Hasil tetap mengutamakan produk tersemat, dan bila FTS kosong pencarian substring lama menjadi fallback.
+- **Smoke test UI pertama.** Test instrumented Compose meluncurkan MainActivity dan membuktikan aplikasi mencapai onboarding atau beranda, lalu tab Kasir terbuka. Test kedua katalog kini hijau di emulator.
+- **Baseline Profile digenerate ulang.** Profil terbaru 2.481 KB mencakup perubahan pencarian kasir dan terpasang di APK release.
+
+### Catatan pengujian
+
+Smoke test menerima dua keadaan awal emulator: onboarding baru (tombol Mulai ada di bawah lipatan form) atau beranda yang sudah berisi profil. Keduanya kini lulus di dua emulator API 35.
+
 ## v7.5.0
 
 Penyempurnaan pengukuran dan kontrol Kalkulasa Halus.

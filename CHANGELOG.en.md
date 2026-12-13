@@ -1,5 +1,19 @@
 # Changelog
 
+## v7.6.0
+
+Kalkulasa Smooth cashier search and UI testing refinement.
+
+### Improvements
+
+- **Cashier product search uses FTS.** Typed queries now go through the `product_fts` index with a 150ms debounce instead of filtering the whole active catalog in memory on every keystroke. Results stay pinned-first, and the old substring search remains as fallback when FTS returns nothing.
+- **First UI smoke test.** A Compose instrumented test launches MainActivity and proves the app reaches onboarding or home, then that the Cashier tab opens. Both catalog tests are now green on an emulator.
+- **Baseline Profile regenerated.** The latest 2,481 KB profile includes the cashier search changes and ships in the release APK.
+
+### Testing note
+
+The smoke test accepts both emulator starting states: fresh onboarding (the Start button sits below the fold of the form) or a home screen with an existing profile. Both pass on two API 35 emulators.
+
 ## v7.5.0
 
 Kalkulasa Smooth measurement and control refinement.

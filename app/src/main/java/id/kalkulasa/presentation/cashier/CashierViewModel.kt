@@ -31,7 +31,11 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -137,13 +141,42 @@ class CashierViewModel @Inject constructor(
         productRepository.observeActive("")
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    val products: StateFlow<List<Product>> = combine(allActiveProducts, _query) { all, q ->
-        if (q.isBlank()) {
-            all
-        } else {
-            all.filter { it.nama.contains(q, ignoreCase = true) || (it.barcode?.contains(q, ignoreCase = true) == true) }
+    /**
+     * Blank query shows the observed catalog (pinned first by the DAO). A typed
+     * query goes through the FTS index with a substring fallback, so large
+     * catalogs are not filtered in memory on every keystroke.
+     */
+    val products: StateFlow<List<Product>> = combine(
+        allActiveProducts,
+        _query.debounce(150).distinctUntilChanged(),
+    ) { all, q -> q to all }
+        .flatMapLatest { (q, all) ->
+            if (q.isBlank()) {
+                flowOf(all)
+            } else {
+                flow {
+                    val hits = runCatching {
+                        productRepository.searchFts(ftsQuery(q), 200)
+                    }.getOrDefault(emptyList())
+                    val result = if (hits.isNotEmpty()) {
+                        hits.sortedWith(
+                            compareByDescending<Product> { it.isPinned }.thenBy { it.nama.lowercase() },
+                        )
+                    } else {
+                        all.filter {
+                            it.nama.contains(q, ignoreCase = true) ||
+                                (it.barcode?.contains(q, ignoreCase = true) == true)
+                        }
+                    }
+                    emit(result)
+                }
+            }
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private fun ftsQuery(query: String): String =
+        query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+            .joinToString(" AND ") { token -> token.replace("\"", "") + "*" }
 
     val cartEntries: StateFlow<List<CartEntry>> = combine(_cart, allActiveProducts, _lineDiskon) { cart, all, diskon ->
         val byId = all.associateBy { it.id }
