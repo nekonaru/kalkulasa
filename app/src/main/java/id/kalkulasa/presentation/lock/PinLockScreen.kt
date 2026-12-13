@@ -1,5 +1,10 @@
 package id.kalkulasa.presentation.lock
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +19,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -42,6 +49,37 @@ fun PinLockScreen(
     var pin by remember { mutableStateOf("") }
     val error by viewModel.error.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    // Only offer biometrics when the device can actually authenticate; the PIN
+    // field below always remains as the fallback.
+    val biometricAvailable = remember(context) {
+        BiometricManager.from(context)
+            .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+            BiometricManager.BIOMETRIC_SUCCESS
+    }
+
+    fun promptBiometric() {
+        val activity = context.findActivity() as? androidx.fragment.app.FragmentActivity ?: return
+        val prompt = BiometricPrompt(
+            activity,
+            ContextCompat.getMainExecutor(activity),
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(
+                    result: BiometricPrompt.AuthenticationResult,
+                ) {
+                    onUnlock()
+                }
+                // Errors and cancellation are ignored on purpose: the user can
+                // still enter the PIN below.
+            },
+        )
+        val info = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(context.getString(R.string.biometric_title))
+            .setSubtitle(context.getString(R.string.biometric_subtitle))
+            .setNegativeButtonText(context.getString(R.string.biometric_use_pin))
+            .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+            .build()
+        prompt.authenticate(info)
+    }
 
     Column(
         modifier = Modifier
@@ -76,5 +114,22 @@ fun PinLockScreen(
         ) {
             Text(context.getString(R.string.button_confirm))
         }
+        if (biometricAvailable) {
+            OutlinedButton(
+                onClick = { promptBiometric() },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(context.getString(R.string.biometric_button))
+            }
+        }
     }
+}
+
+private fun Context.findActivity(): Activity? {
+    var current: Context = this
+    while (current is ContextWrapper) {
+        if (current is Activity) return current
+        current = current.baseContext
+    }
+    return current as? Activity
 }

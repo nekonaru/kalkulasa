@@ -73,7 +73,8 @@ class HomeViewModel @Inject constructor(
 
     fun toggleWidget(key: String, enabled: Boolean) {
         viewModelScope.launch {
-            val current = homeWidgets.value.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
+            val current = settings.homeWidgets.first()
+                .ifEmpty { setOf("stats", "health", "trend", "best", "target") }
             settings.setHomeWidgets(if (enabled) current + key else current - key)
         }
     }
@@ -86,8 +87,11 @@ class HomeViewModel @Inject constructor(
             val to = DateFormatter.endOfDay()
             val monthStart = DateFormatter.startOfMonth(System.currentTimeMillis())
             val weekAgo = DateFormatter.startOfDayDaysAgo(6)
-            val compact = warungMode.value
-            val widgets = homeWidgets.value.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
+            // Read settings directly so the first refresh on a cold start does
+            // not race the slower StateFlow collectors with stale defaults.
+            val compact = settings.warungMode.first()
+            val widgets = settings.homeWidgets.first()
+                .ifEmpty { setOf("stats", "health", "trend", "best", "target") }
             val showStats = "stats" in widgets
             val showHealth = !compact && "health" in widgets
             val showTrend = !compact && "trend" in widgets

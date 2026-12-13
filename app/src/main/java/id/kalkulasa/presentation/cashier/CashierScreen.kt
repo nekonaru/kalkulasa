@@ -596,12 +596,11 @@ private fun ProductPickCard(product: Product, onClick: () -> Unit, onTogglePin: 
                 Text(product.nama, style = MaterialTheme.typography.bodyLarge, maxLines = 2, modifier = Modifier.weight(1f))
                 IconButton(
                     onClick = { onTogglePin(product) },
-                    modifier = Modifier.size(32.dp),
                 ) {
                     Icon(
                         if (product.isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                         contentDescription = if (product.isPinned) context.getString(R.string.unpin_product) else context.getString(R.string.pin_product),
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(20.dp),
                         tint = if (product.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                     )
                 }

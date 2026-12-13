@@ -53,6 +53,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.Receivable
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -94,7 +95,7 @@ fun PiutangScreen(
             androidx.compose.material3.TopAppBar(
                 title = { Text(context.getString(R.string.piutang_title)) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
             )
         },

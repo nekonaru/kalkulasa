@@ -1,5 +1,25 @@
 # Changelog
 
+## v7.2.0
+
+Penyempurnaan Kalkulasa Halus: sisa konsistensi, adaptivitas, dan keamanan buka kunci.
+
+### Fitur baru
+
+- **Buka kunci biometrik.** Pada layar PIN, tombol biometrik muncul bila perangkat mendukung sidik jari atau wajah yang terdaftar. PIN tetap menjadi cadangan dan tidak berubah.
+- **Navigasi adaptif.** Layar selebar 600dp atau lebih memakai navigation rail di sisi kiri; ponsel tetap memakai navigation bar bawah.
+- **Logika pengingat backup teruji.** Perhitungan umur backup dipindah ke domain dan dicakup unit test.
+
+### Peningkatan
+
+- **Panah back standar di semua layar.** Dua belas layar tersisa yang sebelumnya memakai tombol teks kini memakai panah yang sama.
+- **Chip widget Beranda berlabel resmi.** Label ringkasan, kesehatan, tren, terlaris, dan target kini memakai string resource dan dapat digeser bila sempit.
+- **Data pengaturan dibaca langsung saat refresh Beranda.** Menghindari nilai awal yang basi pada cold start pertama.
+- **Daftar shift dan keuangan pro kini lazy.** Baris dimuat bergunci saat tampil, bukan dirender sekaligus.
+- **Argumen detail pemasok bertipe.** Navigasi memakai `navArgument` StringType, bukan encoding manual.
+- **Target sentuh tombol pin produk 48dp.** Mengikuti standar aksesibilitas.
+- **Komponen bersama memakai token spasasi.** Override bobot font yang berlebih dihapus.
+
 ## v7.1.0
 
 Fase lanjutan Kalkulasa Halus: motion, performa, alur, native, dan aksesibilitas.

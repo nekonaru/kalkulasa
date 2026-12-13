@@ -51,6 +51,7 @@ import id.kalkulasa.domain.model.Payable
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.theme.Rugi
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun PayableScreen(
@@ -94,7 +95,7 @@ fun PayableScreen(
             TopAppBar(
                 title = { Text(context.getString(R.string.payable_title)) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
                 actions = {
                     TextButton(onClick = onOpenHistory) { Text(context.getString(R.string.payment_history_open)) }

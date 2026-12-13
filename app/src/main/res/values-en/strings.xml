@@ -649,6 +649,15 @@
     <string name="backup_reminder_never">Your business data was never backed up. Keep a copy safe.</string>
     <string name="backup_reminder_days">%1$d days since the last backup. Save a fresh copy.</string>
     <string name="backup_reminder_action">Open settings</string>
+    <string name="home_widget_stats">Summary</string>
+    <string name="home_widget_health">Health</string>
+    <string name="home_widget_trend">Trend</string>
+    <string name="home_widget_best">Best sellers</string>
+    <string name="home_widget_target">Target</string>
+    <string name="biometric_title">Open Kalkulasa</string>
+    <string name="biometric_subtitle">Verify fingerprint or face to continue</string>
+    <string name="biometric_button">Use biometrics</string>
+    <string name="biometric_use_pin">Use PIN</string>
     <string name="payroll_batch_title">Batch Payroll</string>
     <string name="payroll_batch_open">Batch Payroll</string>
     <string name="payroll_batch_empty">No active employees with attendance this month.</string>

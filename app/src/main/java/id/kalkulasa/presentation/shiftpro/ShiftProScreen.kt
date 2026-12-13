@@ -68,10 +68,10 @@ fun ShiftProScreen(
                 Button(onClick = { viewModel.addShift(nama, mulai.toIntOrNull() ?: 0, selesai.toIntOrNull() ?: 0); nama = "" }, modifier = Modifier.fillMaxWidth()) {
                     Text(context.getString(R.string.shift_save))
                 }
-                shifts.forEach { s ->
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        Text("${s.nama} · ${s.mulai}-${s.selesai}", modifier = Modifier.fillMaxWidth().padding(12.dp))
-                    }
+            }
+            items(shifts, key = { it.id }) { s ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth()) {
+                    Text("${s.nama} · ${s.mulai}-${s.selesai}", modifier = Modifier.fillMaxWidth().padding(12.dp))
                 }
             }
             item {
@@ -89,10 +89,14 @@ fun ShiftProScreen(
                 Button(onClick = { if (employeeId.isNotBlank()) viewModel.addOvertime(employeeId, menit.toIntOrNull() ?: 0) }, modifier = Modifier.fillMaxWidth()) {
                     Text(context.getString(R.string.overtime_add))
                 }
-                if (employees.isEmpty()) {
+            }
+            if (employees.isEmpty()) {
+                item {
                     KalkulasaEmptyState(title = context.getString(R.string.employees_empty), body = "")
-                } else {
-                    employees.take(20).forEach { e -> Text(e.nama) }
+                }
+            } else {
+                items(employees.take(20), key = { it.id }) { e ->
+                    Text(e.nama)
                 }
             }
         }

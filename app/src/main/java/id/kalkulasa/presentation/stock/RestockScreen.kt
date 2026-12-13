@@ -34,6 +34,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.Product
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -50,7 +51,7 @@ fun RestockScreen(
             TopAppBar(
                 title = { Text(context.getString(R.string.restock_title)) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
             )
         },

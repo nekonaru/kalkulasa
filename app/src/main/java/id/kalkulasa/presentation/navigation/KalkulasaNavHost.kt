@@ -8,20 +8,26 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -95,6 +101,16 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
     val showChrome = currentRoute in tabs.map { it.route }
+    // Medium and expanded widths get a rail on the left; compact keeps the bar.
+    val useRail = LocalConfiguration.current.screenWidthDp >= 600
+
+    fun selectTab(route: String) {
+        navController.navigate(route) {
+            popUpTo(Routes.HOME) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
 
     // Open the requested tab when the app is launched from a shortcut, widget
     // action or external kalkulasa:// link. Runs after unlock too, because the
@@ -125,18 +141,12 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
             }
         },
         bottomBar = {
-            if (showChrome) {
+            if (showChrome && !useRail) {
                 NavigationBar {
                     tabs.forEach { tab ->
                         NavigationBarItem(
                             selected = currentRoute == tab.route,
-                            onClick = {
-                                navController.navigate(tab.route) {
-                                    popUpTo(Routes.HOME) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { selectTab(tab.route) },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(stringResource(tab.labelRes)) },
                         )
@@ -146,10 +156,23 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
         },
     ) { padding ->
         val animate = !id.kalkulasa.presentation.theme.rememberReducedMotion()
+        Row(modifier = Modifier.padding(padding)) {
+            if (showChrome && useRail) {
+                NavigationRail {
+                    tabs.forEach { tab ->
+                        NavigationRailItem(
+                            selected = currentRoute == tab.route,
+                            onClick = { selectTab(tab.route) },
+                            icon = { Icon(tab.icon, contentDescription = null) },
+                            label = { Text(stringResource(tab.labelRes)) },
+                        )
+                    }
+                }
+            }
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = Modifier.padding(padding),
+            modifier = Modifier.weight(1f),
             enterTransition = {
                 if (!animate) EnterTransition.None else
                     fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
@@ -302,11 +325,20 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
                     onBack = { navController.popBackStack() },
                     onOpenSupplier = { name ->
                         val key = name.ifBlank { Routes.NO_SUPPLIER }
-                        navController.navigate("${Routes.SUPPLIER_DETAIL}/${java.net.URLEncoder.encode(key, "UTF-8")}")
+                        navController.navigate("${Routes.SUPPLIER_DETAIL}/${android.net.Uri.encode(key)}")
                     },
                 )
             }
-            composable("${Routes.SUPPLIER_DETAIL}/{supplier}") {
+            composable(
+                route = "${Routes.SUPPLIER_DETAIL}/{supplier}",
+                arguments = listOf(
+                    navArgument("supplier") {
+                        type = NavType.StringType
+                        nullable = false
+                        defaultValue = Routes.NO_SUPPLIER
+                    },
+                ),
+            ) {
                 SupplierPurchasesScreen(
                     onBack = { navController.popBackStack() },
                 )
@@ -330,6 +362,7 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = { navController.popBackStack() })
             }
+        }
         }
     }
 }

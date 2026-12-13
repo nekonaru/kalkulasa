@@ -47,6 +47,7 @@ import id.kalkulasa.core.datastore.ThemeMode
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @Composable
 fun SettingsScreen(
@@ -101,7 +102,7 @@ fun SettingsScreen(
             TopAppBar(
                 title = { Text(context.getString(R.string.settings_title)) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
             )
         },

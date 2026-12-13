@@ -40,6 +40,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -78,7 +79,7 @@ fun ImportProductsScreen(
             TopAppBar(
                 title = { Text(context.getString(R.string.import_title)) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
             )
         },

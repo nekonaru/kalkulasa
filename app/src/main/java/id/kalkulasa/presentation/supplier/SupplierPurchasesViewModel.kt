@@ -18,7 +18,8 @@ class SupplierPurchasesViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val rawSupplier = java.net.URLDecoder.decode(savedStateHandle.get<String>("supplier").orEmpty(), "UTF-8")
+    // Navigation already URL-decodes the typed argument, so no manual decode here.
+    private val rawSupplier = savedStateHandle.get<String>("supplier").orEmpty()
     val supplier: String = if (rawSupplier == id.kalkulasa.presentation.navigation.Routes.NO_SUPPLIER) "" else rawSupplier
 
     private val _purchases = MutableStateFlow<List<PurchaseRecord>>(emptyList())

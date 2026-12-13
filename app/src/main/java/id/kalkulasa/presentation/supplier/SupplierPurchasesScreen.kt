@@ -31,6 +31,7 @@ import id.kalkulasa.R
 import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -49,7 +50,7 @@ fun SupplierPurchasesScreen(
             TopAppBar(
                 title = { Text(viewModel.supplier.ifBlank { context.getString(R.string.supplier_unknown) }) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
             )
         },

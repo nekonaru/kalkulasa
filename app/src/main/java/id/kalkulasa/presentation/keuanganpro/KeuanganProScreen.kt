@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -76,12 +77,12 @@ fun KeuanganProScreen(
                 Button(onClick = { viewModel.addRecurring(kategori, nominal, hari); kategori = "" }, modifier = Modifier.fillMaxWidth()) {
                     Text(context.getString(R.string.recurring_save))
                 }
-                recurring.forEach { r ->
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        Row(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("${r.kategori} · ${context.getString(R.string.recurring_day)} ${r.hariPerBulan}")
-                            Text(RupiahFormatter.format(r.nominal))
-                        }
+            }
+            items(recurring, key = { it.kategori + "|" + it.hariPerBulan }) { r ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth()) {
+                    Row(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("${r.kategori} · ${context.getString(R.string.recurring_day)} ${r.hariPerBulan}")
+                        Text(RupiahFormatter.format(r.nominal))
                     }
                 }
             }
@@ -92,12 +93,12 @@ fun KeuanganProScreen(
                 Button(onClick = { viewModel.addShare(nama, persen); nama = "" }, modifier = Modifier.fillMaxWidth()) {
                     Text(context.getString(R.string.profit_share_save))
                 }
-                shares.forEach { s ->
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        Row(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(s.nama)
-                            Text("${s.persentase}%")
-                        }
+            }
+            items(shares, key = { it.nama }) { s ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth()) {
+                    Row(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(s.nama)
+                        Text("${s.persentase}%")
                     }
                 }
             }

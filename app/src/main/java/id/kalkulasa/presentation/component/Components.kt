@@ -27,12 +27,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import id.kalkulasa.R
 import id.kalkulasa.presentation.theme.KalkulasaMotion
+import id.kalkulasa.presentation.theme.KalkulasaSpacing
 import id.kalkulasa.presentation.theme.rememberReducedMotion
 
 /** Standard back affordance for secondary screens: arrow icon, always aligned. */
@@ -56,9 +56,9 @@ fun KalkulasaEmptyState(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().padding(32.dp),
+        modifier = modifier.fillMaxWidth().padding(KalkulasaSpacing.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(KalkulasaSpacing.md),
     ) {
         Box(
             modifier = Modifier.size(88.dp),
@@ -73,7 +73,7 @@ fun KalkulasaEmptyState(
             }
             Icon(icon, contentDescription = null, modifier = Modifier.size(44.dp), tint = MaterialTheme.colorScheme.primary)
         }
-        Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
+        Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Text(
             body,
             style = MaterialTheme.typography.bodyMedium,
@@ -99,8 +99,8 @@ fun StatCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.padding(KalkulasaSpacing.lg), verticalArrangement = Arrangement.spacedBy(KalkulasaSpacing.sm)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KalkulasaSpacing.sm)) {
                 icon?.let {
                     Box(
                         modifier = Modifier
@@ -158,7 +158,6 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, trailing: (@Comp
             title,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Bold,
         )
         trailing?.invoke()
     }

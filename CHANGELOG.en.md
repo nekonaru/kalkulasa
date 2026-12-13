@@ -1,5 +1,25 @@
 # Changelog
 
+## v7.2.0
+
+Kalkulasa Smooth refinement: remaining consistency, adaptivity, and unlock security.
+
+### New features
+
+- **Biometric unlock.** On the PIN screen, a biometric button appears when the device supports enrolled fingerprint or face. The PIN remains the fallback and is unchanged.
+- **Adaptive navigation.** Screens 600dp wide or more use a navigation rail on the left; phones keep the bottom navigation bar.
+- **Unit-tested backup reminder logic.** Backup age calculation moved to the domain layer with unit test coverage.
+
+### Improvements
+
+- **Standard back arrow on every screen.** The last 12 screens that used a text button now use the same arrow.
+- **Official home widget chip labels.** Summary, health, trend, best sellers and target labels now use string resources and scroll when narrow.
+- **Settings read directly during home refresh.** Avoids stale initial values on the first cold start.
+- **Shift and pro finance lists are now lazy.** Rows load keyed on demand instead of all at once.
+- **Typed supplier detail argument.** Navigation uses a StringType `navArgument` instead of manual encoding.
+- **Product pin button touch target is 48dp.** Follows the accessibility standard.
+- **Shared components use spacing tokens.** Redundant font weight overrides removed.
+
 ## v7.1.0
 
 Next phases of Kalkulasa Smooth: motion, performance, flows, native and accessibility.

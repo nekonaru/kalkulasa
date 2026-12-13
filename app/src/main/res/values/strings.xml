@@ -649,6 +649,15 @@
     <string name="backup_reminder_never">Data usaha belum pernah di-backup. Simpan salinan agar aman.</string>
     <string name="backup_reminder_days">Sudah %1$d hari sejak backup terakhir. Simpan salinan terbaru.</string>
     <string name="backup_reminder_action">Buka pengaturan</string>
+    <string name="home_widget_stats">Ringkasan</string>
+    <string name="home_widget_health">Kesehatan</string>
+    <string name="home_widget_trend">Tren</string>
+    <string name="home_widget_best">Terlaris</string>
+    <string name="home_widget_target">Target</string>
+    <string name="biometric_title">Buka Kalkulasa</string>
+    <string name="biometric_subtitle">Verifikasi sidik jari atau wajah untuk melanjutkan</string>
+    <string name="biometric_button">Pakai biometrik</string>
+    <string name="biometric_use_pin">Pakai PIN</string>
     <string name="payroll_batch_title">Penggajian Batch</string>
     <string name="payroll_batch_open">Penggajian Batch</string>
     <string name="payroll_batch_empty">Belum ada karyawan aktif dengan absensi bulan ini.</string>

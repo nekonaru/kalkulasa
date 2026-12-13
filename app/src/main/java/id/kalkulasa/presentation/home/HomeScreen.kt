@@ -1,6 +1,7 @@
 ﻿package id.kalkulasa.presentation.home
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -45,6 +47,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
+import id.kalkulasa.domain.usecase.BackupReminderUseCase
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
@@ -65,7 +68,10 @@ fun HomeScreen(
     val warungMode by viewModel.warungMode.collectAsStateWithLifecycle()
     val widgets by viewModel.homeWidgets.collectAsStateWithLifecycle()
     val lastBackup by viewModel.lastBackupDay.collectAsStateWithLifecycle()
-    val backupDays = remember(lastBackup) { daysSinceBackup(lastBackup) }
+    val backupDays = remember(lastBackup) {
+        BackupReminderUseCase.daysSince(lastBackup, System.currentTimeMillis())
+    }
+    val needsBackup = BackupReminderUseCase.needsReminder(lastBackup, System.currentTimeMillis())
     val context = LocalContext.current
     val activeWidgets = widgets.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
     OnLifecycleResume { viewModel.refresh() }
@@ -101,7 +107,6 @@ fun HomeScreen(
         }
         item {
             val days = backupDays
-            val needsBackup = lastBackup == null || (days != null && days >= 7)
             if (state.namaUsaha.isNotBlank() && needsBackup) {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                     Row(
@@ -127,12 +132,21 @@ fun HomeScreen(
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
-                listOf("stats", "health", "trend", "best", "target").forEach { key ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            ) {
+                listOf(
+                    "stats" to R.string.home_widget_stats,
+                    "health" to R.string.home_widget_health,
+                    "trend" to R.string.home_widget_trend,
+                    "best" to R.string.home_widget_best,
+                    "target" to R.string.home_widget_target,
+                ).forEach { (key, labelRes) ->
                     FilterChip(
                         selected = key in activeWidgets,
                         onClick = { viewModel.toggleWidget(key, key !in activeWidgets) },
-                        label = { Text(key.take(6)) },
+                        label = { Text(context.getString(labelRes)) },
                     )
                 }
             }
@@ -237,17 +251,6 @@ fun HomeScreen(
                 }
             }
         }
-    }
-}
-
-/** Age in days of a yyyyMMdd backup stamp, or null when it is missing or unreadable. */
-private fun daysSinceBackup(day: String?): Int? {
-    if (day == null) return null
-    return try {
-        val parsed = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).parse(day) ?: return null
-        ((System.currentTimeMillis() - parsed.time) / (24L * 60 * 60 * 1000)).toInt().coerceAtLeast(0)
-    } catch (_: Exception) {
-        null
     }
 }
 

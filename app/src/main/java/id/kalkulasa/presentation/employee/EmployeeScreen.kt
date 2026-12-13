@@ -58,6 +58,7 @@ import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
 import kotlinx.coroutines.flow.collectLatest
+import id.kalkulasa.presentation.component.KalkulasaBackButton
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -104,7 +105,7 @@ fun EmployeeScreen(
             TopAppBar(
                 title = { Text(context.getString(R.string.employees_title)) },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text(context.getString(R.string.button_back)) }
+                    KalkulasaBackButton(onBack)
                 },
                 actions = {
                     TextButton(onClick = onOpenReport) { Text(context.getString(R.string.attendance_report_open)) }
