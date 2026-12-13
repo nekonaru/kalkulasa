@@ -523,7 +523,7 @@ private fun CartSection(
             enabled = viewModel.canSaveSale(),
             modifier = Modifier.fillMaxWidth().height(52.dp),
         ) {
-            Text(context.getString(R.string.button_pay), fontSize = 16.sp)
+            Text(context.getString(R.string.button_pay), style = MaterialTheme.typography.titleMedium)
         }
 
         if (todaySales.isNotEmpty()) {

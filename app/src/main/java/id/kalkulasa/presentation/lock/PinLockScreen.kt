@@ -43,6 +43,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun PinLockScreen(
     onUnlock: () -> Unit,
+    biometricEnabled: Boolean = true,
     viewModel: PinLockViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -51,9 +52,10 @@ fun PinLockScreen(
     val scope = rememberCoroutineScope()
     // Only offer biometrics when the device can actually authenticate; the PIN
     // field below always remains as the fallback.
-    val biometricAvailable = remember(context) {
-        BiometricManager.from(context)
-            .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+    val biometricAvailable = remember(context, biometricEnabled) {
+        biometricEnabled &&
+            BiometricManager.from(context)
+                .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
             BiometricManager.BIOMETRIC_SUCCESS
     }
 

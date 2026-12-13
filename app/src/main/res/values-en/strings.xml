@@ -661,6 +661,8 @@
     <string name="biometric_subtitle">Verify fingerprint or face to continue</string>
     <string name="biometric_button">Use biometrics</string>
     <string name="biometric_use_pin">Use PIN</string>
+    <string name="settings_biometric_unlock">Biometric unlock</string>
+    <string name="settings_biometric_unlock_desc">Offer fingerprint or face on the PIN screen</string>
     <string name="payroll_batch_title">Batch Payroll</string>
     <string name="payroll_batch_open">Batch Payroll</string>
     <string name="payroll_batch_empty">No active employees with attendance this month.</string>

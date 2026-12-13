@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
@@ -63,7 +64,13 @@ fun SalesHistoryScreen(
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     var saleToCancel by remember { mutableStateOf<String?>(null) }
+    val listState = rememberLazyListState()
     OnLifecycleResume { viewModel.load() }
+
+    // A new period starts at the top; a resume refresh keeps the scroll spot.
+    LaunchedEffect(selectedPeriod) {
+        listState.scrollToItem(0)
+    }
 
     LaunchedEffect(Unit) {
         viewModel.events.collectLatest { event ->
@@ -130,7 +137,10 @@ fun SalesHistoryScreen(
                     if (salesPaging.itemCount == 0) {
                         KalkulasaEmptyState(title = context.getString(R.string.sales_history_empty), body = "")
                     } else {
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LazyColumn(
+                            state = listState,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
                             // Paging Compose 3.3 exposes items by index; peek()
                             // gives a stable key without triggering extra loads.
                             items(

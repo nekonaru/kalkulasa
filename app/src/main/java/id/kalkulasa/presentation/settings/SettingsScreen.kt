@@ -26,6 +26,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TextButton
@@ -58,6 +59,7 @@ fun SettingsScreen(
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val hasPin by viewModel.hasPin.collectAsStateWithLifecycle()
     val warungMode by viewModel.warungMode.collectAsStateWithLifecycle()
+    val biometricEnabled by viewModel.biometricEnabled.collectAsStateWithLifecycle()
     val language by viewModel.language.collectAsStateWithLifecycle()
     OnLifecycleResume { viewModel.autoBackupIfNeeded() }
     val context = LocalContext.current
@@ -200,6 +202,26 @@ fun SettingsScreen(
                     ) { Text(context.getString(R.string.pin_remove)) }
                 } else {
                     Button(onClick = { pinDialog = true }) { Text(context.getString(R.string.pin_set)) }
+                }
+            }
+            if (hasPin) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(context.getString(R.string.settings_biometric_unlock), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            context.getString(R.string.settings_biometric_unlock_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = biometricEnabled,
+                        onCheckedChange = viewModel::setBiometricEnabled,
+                    )
                 }
             }
 

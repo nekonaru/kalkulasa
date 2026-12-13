@@ -1,5 +1,22 @@
 # Changelog
 
+## v7.5.0
+
+Kalkulasa Smooth measurement and control refinement.
+
+### New features
+
+- **Biometric unlock switch.** In Security settings, users can turn off the fingerprint/face offer on the PIN screen. The PIN stays the primary way in.
+- **Wider Baseline Profile journeys.** The generator now visits every tab (Cashier, Stock, Finance, Reports, Home), not just startup and Cashier.
+- **Measurable startup benchmark.** The `StartupBenchmarks` class (Macrobenchmark, cold start, 5 iterations) is now available for repeated measurement on physical devices.
+- **CI compiles the baselineprofile module.** Generator and benchmark changes are caught earlier.
+
+### Improvements
+
+- **Home fully drawn is reported.** `ReportDrawnWhen` marks Home ready after the initial load finishes, so profiles and startup metrics include that async path.
+- **History scroll position survives.** A resume refresh no longer resets the position; the top is only used when the period changes.
+- **Consistent screen typography.** The last inline font sizes on the cashier pay button and chart labels are replaced by theme styles.
+
 ## v7.4.0
 
 Kalkulasa Smooth architecture refinement: typed navigation, Baseline Profile, and a fresh-install FTS fix.

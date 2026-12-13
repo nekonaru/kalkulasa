@@ -12,6 +12,9 @@ android {
         minSdk = 28
         targetSdk = 35
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Allow measuring on an emulator for smoke-testing the harness. Numbers
+        // from an emulator are not representative; measure on a physical device.
+        testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
     }
 
     targetProjectPath = ":app"

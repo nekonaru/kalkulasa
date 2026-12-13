@@ -63,6 +63,13 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { settings.setWarungMode(enabled) }
     }
 
+    val biometricEnabled: StateFlow<Boolean> = settings.biometricEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    fun setBiometricEnabled(enabled: Boolean) {
+        viewModelScope.launch { settings.setBiometricEnabled(enabled) }
+    }
+
     private val _language = MutableStateFlow(id.kalkulasa.core.localization.LanguagePreference.get(context))
     val language: StateFlow<String> = _language.asStateFlow()
 

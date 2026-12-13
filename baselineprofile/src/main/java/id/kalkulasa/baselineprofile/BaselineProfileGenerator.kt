@@ -34,8 +34,17 @@ class BaselineProfileGenerator {
         device.findObject(By.text("Mulai pakai Kalkulasa"))?.click()
         device.waitForIdle()
 
-        // Visit the cashier tab, the most perf-sensitive daily journey.
+        // Visit every tab so all top-level destinations are in the profile.
+        // Kasir is the most perf-sensitive daily journey.
         device.findObject(By.text("Kasir"))?.click()
+        device.waitForIdle()
+        device.findObject(By.text("Stok"))?.click()
+        device.waitForIdle()
+        device.findObject(By.text("Keuangan"))?.click()
+        device.waitForIdle()
+        device.findObject(By.text("Laporan"))?.click()
+        device.waitForIdle()
+        device.findObject(By.text("Beranda"))?.click()
         device.waitForIdle()
     }
 

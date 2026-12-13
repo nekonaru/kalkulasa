@@ -661,6 +661,8 @@
     <string name="biometric_subtitle">Verifikasi sidik jari atau wajah untuk melanjutkan</string>
     <string name="biometric_button">Pakai biometrik</string>
     <string name="biometric_use_pin">Pakai PIN</string>
+    <string name="settings_biometric_unlock">Buka kunci biometrik</string>
+    <string name="settings_biometric_unlock_desc">Tawarkan sidik jari atau wajah di layar PIN</string>
     <string name="payroll_batch_title">Penggajian Batch</string>
     <string name="payroll_batch_open">Penggajian Batch</string>
     <string name="payroll_batch_empty">Belum ada karyawan aktif dengan absensi bulan ini.</string>

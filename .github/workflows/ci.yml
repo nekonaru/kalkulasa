@@ -30,6 +30,9 @@ jobs:
       - name: Build debug APK
         run: bash ./gradlew :app:assembleDebug
 
+      - name: Compile baseline profile module
+        run: bash ./gradlew :baselineprofile:compileBenchmarkReleaseKotlin
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

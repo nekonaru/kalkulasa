@@ -63,6 +63,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         deepLinkUri = intent.data?.toString()
         deepLinkTick = 1
         setContent {
+            val biometricEnabled by settings.biometricEnabled.collectAsStateWithLifecycle(initialValue = true)
             val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
             val darkTheme = when (themeMode) {
                 ThemeMode.LIGHT -> false
@@ -78,6 +79,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                     ) { CircularProgressIndicator(color = MaterialTheme.colorScheme.primary) }
                     is RootState.Locked -> id.kalkulasa.presentation.lock.PinLockScreen(
                         onUnlock = viewModel::unlock,
+                        biometricEnabled = biometricEnabled,
                     )
                     is RootState.Ready -> KalkulasaNavHost(
                         needsOnboarding = current.needsOnboarding,

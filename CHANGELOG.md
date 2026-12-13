@@ -1,5 +1,22 @@
 # Changelog
 
+## v7.5.0
+
+Penyempurnaan pengukuran dan kontrol Kalkulasa Halus.
+
+### Fitur baru
+
+- **Sakelar buka kunci biometrik.** Di Pengaturan Keamanan, pengguna dapat mematikan tawaran sidik jari/wajah di layar PIN. PIN tetap menjadi cara masuk utama.
+- **Journey Baseline Profile diperluas.** Generator kini mengunjungi semua tab (Kasir, Stok, Keuangan, Laporan, Beranda), bukan hanya startup dan Kasir.
+- **Benchmark startup terukur.** Kelas `StartupBenchmarks` (Macrobenchmark, cold start, 5 iterasi) kini tersedia untuk pengukuran berulang di perangkat fisik.
+- **CI mengompilasi modul baselineprofile.** Perubahan pada generator dan benchmark terdeteksi lebih awal.
+
+### Peningkatan
+
+- **Fully drawn Beranda dilaporkan.** `ReportDrawnWhen` menandai Beranda selesai dimuat setelah query awal selesai, sehingga profil dan metrik startup mencakup jalur async tersebut.
+- **Posisi gulir riwayat bertahan.** Refresh saat resume tidak lagi me-reset posisi; awal daftar hanya dipakai saat periode diganti.
+- **Tipografi layar kini konsisten.** FontSize inline terakhir pada tombol bayar kasir dan label grafik digantikan gaya tema.
+
 ## v7.4.0
 
 Penyempurnaan arsitektur Kalkulasa Halus: navigasi bertipe, Baseline Profile, dan perbaikan FTS instalasi baru.

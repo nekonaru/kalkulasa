@@ -1,5 +1,6 @@
 ﻿package id.kalkulasa.presentation.home
 
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -75,6 +76,11 @@ fun HomeScreen(
     val context = LocalContext.current
     val activeWidgets = widgets.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
     OnLifecycleResume { viewModel.refresh() }
+
+    // Report fully drawn only after the first home load finishes, so startup
+    // profiles include the asynchronous home queries instead of stopping at
+    // the first frame.
+    ReportDrawnWhen { !state.loading }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -395,10 +401,7 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
     val amber = AmberCuan
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val textMeasurer = rememberTextMeasurer()
-    val labelStyle = androidx.compose.ui.text.TextStyle(
-        fontSize = 10.sp,
-        color = muted,
-    )
+    val labelStyle = MaterialTheme.typography.labelSmall.copy(color = muted)
     // Text measurement is the expensive part of this chart; cache it per data set.
     val measuredLabels = remember(points, labelStyle, textMeasurer) {
         points.map { textMeasurer.measure(it.label, labelStyle) }

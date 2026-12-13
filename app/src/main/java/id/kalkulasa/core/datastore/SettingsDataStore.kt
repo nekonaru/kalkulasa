@@ -32,6 +32,7 @@ class SettingsDataStore @Inject constructor(
         val theme = stringPreferencesKey("theme_mode")
         val pinHash = stringPreferencesKey("pin_hash") // pbkdf2$salt$hash, empty = no PIN
         val warungMode = booleanPreferencesKey("warung_mode")
+        val biometricEnabled = booleanPreferencesKey("biometric_enabled")
         val ppnEnabled = booleanPreferencesKey("ppn_enabled")
         val lastBackupDay = stringPreferencesKey("last_backup_day")
         val homeWidgets = stringSetPreferencesKey("home_widgets")
@@ -90,6 +91,13 @@ class SettingsDataStore @Inject constructor(
 
     suspend fun setWarungMode(enabled: Boolean) {
         context.dataStore.edit { it[Keys.warungMode] = enabled }
+    }
+
+    /** Offer biometric unlock on the PIN screen. True by default. */
+    val biometricEnabled: Flow<Boolean> = context.dataStore.data.map { it[Keys.biometricEnabled] ?: true }
+
+    suspend fun setBiometricEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.biometricEnabled] = enabled }
     }
 
     val ppnEnabled: Flow<Boolean> = context.dataStore.data.map { it[Keys.ppnEnabled] ?: false }
