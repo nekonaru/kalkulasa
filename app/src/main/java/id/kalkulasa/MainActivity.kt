@@ -1,6 +1,7 @@
 package id.kalkulasa
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import id.kalkulasa.core.datastore.SettingsDataStore
@@ -35,6 +38,11 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
 
+    // Reactive deep link state so shortcuts tapped while the app is already
+    // running (or still locked) are handled, not only the cold-start intent.
+    private var deepLinkUri by mutableStateOf<String?>(null)
+    private var deepLinkTick by mutableStateOf(0)
+
     override fun attachBaseContext(newBase: Context) {
         val lang = id.kalkulasa.core.localization.LanguagePreference.get(newBase)
         val locale = java.util.Locale.forLanguageTag(lang)
@@ -52,6 +60,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
             viewModel.state.value is RootState.Loading
         }
         enableEdgeToEdge()
+        deepLinkUri = intent.data?.toString()
+        deepLinkTick = 1
         setContent {
             val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
             val darkTheme = when (themeMode) {
@@ -71,10 +81,18 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                     )
                     is RootState.Ready -> KalkulasaNavHost(
                         startDestination = current.startDestination,
-                        deepLink = intent?.data?.toString(),
+                        deepLink = deepLinkUri,
+                        deepLinkTick = deepLinkTick,
                     )
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        deepLinkUri = intent.data?.toString()
+        deepLinkTick++
     }
 }

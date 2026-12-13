@@ -8,11 +8,13 @@ import java.util.Locale
 /**
  * Date and quantity helpers shared across features.
  * SimpleDateFormat instances are created per call because they are not thread-safe.
+ * Month names and decimals follow the app language set as the default locale
+ * at startup; currency stays IDR in RupiahFormatter.
  */
 object DateFormatter {
-    private fun dayMonthFormat() = SimpleDateFormat("d MMM", Locale.forLanguageTag("id-ID"))
-    private fun dayMonthYearFormat() = SimpleDateFormat("d MMM yyyy", Locale.forLanguageTag("id-ID"))
-    private fun dateTimeFormat() = SimpleDateFormat("d MMM yyyy HH:mm", Locale.forLanguageTag("id-ID"))
+    private fun dayMonthFormat() = SimpleDateFormat("d MMM", Locale.getDefault())
+    private fun dayMonthYearFormat() = SimpleDateFormat("d MMM yyyy", Locale.getDefault())
+    private fun dateTimeFormat() = SimpleDateFormat("d MMM yyyy HH:mm", Locale.getDefault())
     private fun fileStampFormat() = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
 
     fun formatDayMonth(millis: Long): String = dayMonthFormat().format(Date(millis))
@@ -58,5 +60,5 @@ object DateFormatter {
     /** Quantity display: drops the decimal part when whole. */
     fun formatQty(qty: Double): String =
         if (qty == qty.toLong().toDouble()) qty.toLong().toString()
-        else String.format(Locale.forLanguageTag("id-ID"), "%.2f", qty)
+        else String.format(Locale.getDefault(), "%.2f", qty)
 }

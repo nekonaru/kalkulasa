@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import id.kalkulasa.core.util.DateFormatter
@@ -12,11 +14,14 @@ import id.kalkulasa.domain.model.Sale
 import id.kalkulasa.domain.repository.ProfileRepository
 import id.kalkulasa.domain.repository.SaleRepository
 import id.kalkulasa.domain.usecase.StrukUseCase
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -28,12 +33,7 @@ sealed interface SalesHistoryEvent {
     data class Message(val text: String) : SalesHistoryEvent
 }
 
-data class SalesHistoryUiState(
-    val period: SalesPeriod = SalesPeriod.DAYS_30,
-    val sales: List<Sale> = emptyList(),
-    val loading: Boolean = true,
-)
-
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class SalesHistoryViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -41,33 +41,57 @@ class SalesHistoryViewModel @Inject constructor(
     private val profileRepository: ProfileRepository,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(SalesHistoryUiState())
-    val state: StateFlow<SalesHistoryUiState> = _state.asStateFlow()
+    private val _period = MutableStateFlow(SalesPeriod.DAYS_30)
+    val period: StateFlow<SalesPeriod> = _period.asStateFlow()
+
+    private val _refreshTick = MutableStateFlow(0)
+
+    private val _totalRevenue = MutableStateFlow(0L)
+    val totalRevenue: StateFlow<Long> = _totalRevenue.asStateFlow()
 
     private val _events = Channel<SalesHistoryEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    /**
+     * Paged sales for the selected period. Changing the period or bumping the
+     * refresh tick recreates the pager, so only one page is in memory at once
+     * even for a 90-day history with thousands of rows.
+     */
+    val sales: StateFlow<PagingData<Sale>> = combine(_period, _refreshTick) { period, _ ->
+        period
+    }.flatMapLatest { period ->
+        val from = DateFormatter.startOfDayDaysAgo(daysAgo(period))
+        saleRepository.salesPaging(from, System.currentTimeMillis())
+    }.cachedIn(viewModelScope)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PagingData.empty())
+
+    init {
+        loadTotal()
+    }
+
     fun selectPeriod(period: SalesPeriod) {
-        _state.value = _state.value.copy(period = period, loading = true)
-        load()
+        _period.value = period
+        loadTotal()
     }
 
     fun load() {
-        val days = when (_state.value.period) {
-            SalesPeriod.DAYS_7 -> 6
-            SalesPeriod.DAYS_30 -> 29
-            SalesPeriod.DAYS_90 -> 89
-        }
-        val from = DateFormatter.startOfDayDaysAgo(days)
+        _refreshTick.value++
+        loadTotal()
+    }
+
+    private fun loadTotal() {
+        val from = DateFormatter.startOfDayDaysAgo(daysAgo(_period.value))
         viewModelScope.launch {
-            try {
-                val sales = saleRepository.salesBetween(from, System.currentTimeMillis())
-                    .sortedByDescending { it.waktu }
-                _state.value = _state.value.copy(sales = sales, loading = false)
-            } catch (e: Exception) {
-                _state.value = _state.value.copy(loading = false)
-            }
+            _totalRevenue.value = runCatching {
+                saleRepository.revenueBetween(from, System.currentTimeMillis())
+            }.getOrDefault(0L)
         }
+    }
+
+    private fun daysAgo(period: SalesPeriod): Int = when (period) {
+        SalesPeriod.DAYS_7 -> 6
+        SalesPeriod.DAYS_30 -> 29
+        SalesPeriod.DAYS_90 -> 89
     }
 
     fun cancelSale(saleId: String) {

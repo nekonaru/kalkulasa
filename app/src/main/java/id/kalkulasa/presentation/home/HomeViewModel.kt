@@ -1,8 +1,13 @@
 package id.kalkulasa.presentation.home
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.datastore.SettingsDataStore
 import id.kalkulasa.domain.model.DailyPoint
@@ -15,6 +20,7 @@ import id.kalkulasa.domain.repository.ReportRepository
 import id.kalkulasa.domain.repository.SaleRepository
 import id.kalkulasa.domain.repository.SalesTargetRepository
 import id.kalkulasa.domain.usecase.KesehatanUsahaUseCase
+import id.kalkulasa.presentation.widget.KalkulasaWidget
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.SharingStarted
@@ -45,6 +51,7 @@ data class HomeUiState(
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val profileRepository: ProfileRepository,
     private val saleRepository: SaleRepository,
     private val financeRepository: FinanceRepository,
@@ -151,8 +158,31 @@ class HomeViewModel @Inject constructor(
                 health = health,
                 loading = false,
             )
+            updateWidgetCache(omzetValue, lowStockValue)
             } catch (e: Exception) {
                 _state.value = _state.value.copy(loading = false, error = true)
+            }
+        }
+    }
+
+    /** Cache the two numbers the widget shows and ask placed widgets to redraw. */
+    private fun updateWidgetCache(revenueToday: Long, lowStockCount: Int) {
+        runCatching {
+            context.getSharedPreferences(KalkulasaWidget.WIDGET_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putLong(KalkulasaWidget.KEY_REVENUE, revenueToday)
+                .putInt(KalkulasaWidget.KEY_LOW_STOCK, lowStockCount)
+                .apply()
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(
+                ComponentName(context, KalkulasaWidget::class.java),
+            )
+            if (ids.isNotEmpty()) {
+                context.sendBroadcast(
+                    Intent(context, KalkulasaWidget::class.java)
+                        .setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids),
+                )
             }
         }
     }

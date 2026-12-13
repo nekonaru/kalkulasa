@@ -151,6 +151,7 @@
     <string name="amount">Amount (Rp)</string>
     <string name="note">Note</string>
     <string name="finance_history">Finance history</string>
+    <string name="finance_menu">Finance menu</string>
     <string name="finance_empty">No finance records yet. Add capital or your first expense.</string>
     <string name="entry_capital_add">Additional capital</string>
     <string name="entry_capital_initial">Starting capital</string>
@@ -636,6 +637,8 @@
     <string name="widget_description">Open Kalkulasa from the home screen</string>
     <string name="widget_label">Kalkulasa</string>
     <string name="widget_hint">Tap to open the cashier</string>
+    <string name="widget_revenue">Today revenue: %1$s</string>
+    <string name="widget_low_stock">Low stock: %1$d products</string>
     <string name="widget_open_cashier">Cashier</string>
     <string name="widget_open_stock">Stock</string>
     <string name="shortcut_cashier">Open cashier</string>

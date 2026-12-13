@@ -96,7 +96,7 @@ private val tabs = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
+fun KalkulasaNavHost(startDestination: String, deepLink: String? = null, deepLinkTick: Int = 0) {
     val navController = rememberNavController()
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
@@ -115,7 +115,7 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
     // Open the requested tab when the app is launched from a shortcut, widget
     // action or external kalkulasa:// link. Runs after unlock too, because the
     // NavHost only enters composition once the root state is Ready.
-    androidx.compose.runtime.LaunchedEffect(deepLink) {
+    androidx.compose.runtime.LaunchedEffect(deepLink, deepLinkTick) {
         val route = when (deepLink) {
             "kalkulasa://cashier" -> Routes.CASHIER
             "kalkulasa://stock" -> Routes.STOCK
@@ -123,7 +123,7 @@ fun KalkulasaNavHost(startDestination: String, deepLink: String? = null) {
             else -> null
         }
         if (route != null) {
-            navController.navigate(route) { launchSingleTop = true }
+            selectTab(route)
         }
     }
 

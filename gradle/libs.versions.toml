@@ -14,6 +14,7 @@ sqlcipher = "4.6.1"
 coreKtx = "1.15.0"
 coreSplashScreen = "1.0.1"
 biometric = "1.1.0"
+paging = "3.3.5"
 junit = "4.13.2"
 junit5 = "5.11.3"
 mockk = "1.13.13"
@@ -39,6 +40,9 @@ androidx-compose-material-icons-extended = { module = "androidx.compose.material
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
 hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version = "1.2.0" }
+androidx-paging-runtime-ktx = { module = "androidx.paging:paging-runtime-ktx", version.ref = "paging" }
+androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging" }
+room-paging = { module = "androidx.room:room-paging", version.ref = "room" }
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }

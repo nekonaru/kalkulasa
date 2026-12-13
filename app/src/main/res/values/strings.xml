@@ -151,6 +151,7 @@
     <string name="amount">Nominal (Rp)</string>
     <string name="note">Catatan</string>
     <string name="finance_history">Riwayat keuangan</string>
+    <string name="finance_menu">Menu keuangan</string>
     <string name="finance_empty">Belum ada catatan keuangan. Tambah modal atau catat pengeluaran pertama.</string>
     <string name="entry_capital_add">Tambahan modal</string>
     <string name="entry_capital_initial">Modal awal</string>
@@ -636,6 +637,8 @@
     <string name="widget_description">Buka Kalkulasa dari layar utama</string>
     <string name="widget_label">Kalkulasa</string>
     <string name="widget_hint">Ketuk untuk membuka kasir</string>
+    <string name="widget_revenue">Omzet hari ini: %1$s</string>
+    <string name="widget_low_stock">Stok menipis: %1$d produk</string>
     <string name="widget_open_cashier">Kasir</string>
     <string name="widget_open_stock">Stok</string>
     <string name="shortcut_cashier">Buka kasir</string>

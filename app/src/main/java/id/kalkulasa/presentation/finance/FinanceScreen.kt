@@ -3,19 +3,44 @@ package id.kalkulasa.presentation.finance
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Badge
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Campaign
+import androidx.compose.material.icons.rounded.ChatBubble
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.HourglassEmpty
+import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.LocalShipping
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Payments
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.PointOfSale
+import androidx.compose.material.icons.rounded.Savings
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Sell
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Timeline
+import androidx.compose.material.icons.rounded.Warehouse
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -43,7 +68,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,6 +81,7 @@ import id.kalkulasa.domain.model.CapitalEntryType
 import id.kalkulasa.domain.model.Category
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
+import id.kalkulasa.presentation.component.SectionHeader
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
 import kotlinx.coroutines.flow.collectLatest
@@ -110,6 +138,37 @@ fun FinanceScreen(
         }
     }
 
+    val menuEntries = listOf(
+        FinanceMenuEntry(R.string.piutang_open, Icons.Rounded.Payments, onOpenPiutang),
+        FinanceMenuEntry(R.string.customers_title, Icons.Rounded.Person, onOpenCustomers),
+        FinanceMenuEntry(R.string.suppliers_entry, Icons.Rounded.LocalShipping, onOpenSuppliers),
+        FinanceMenuEntry(R.string.employees_title, Icons.Rounded.Badge, onOpenEmployees),
+        FinanceMenuEntry(R.string.payable_open, Icons.Rounded.AccountBalanceWallet, onOpenPayable),
+        FinanceMenuEntry(R.string.statements_open, Icons.Rounded.Description, onOpenStatements),
+        FinanceMenuEntry(R.string.target_title, Icons.Rounded.Flag, onOpenTarget),
+        FinanceMenuEntry(R.string.insights_open, Icons.Rounded.Insights, onOpenInsights),
+        FinanceMenuEntry(R.string.activity_open, Icons.Rounded.Timeline, onOpenActivity),
+        FinanceMenuEntry(R.string.aging_open, Icons.Rounded.HourglassEmpty, onOpenAging),
+        FinanceMenuEntry(R.string.promotion_open, Icons.Rounded.Sell, onOpenPromotion),
+        FinanceMenuEntry(R.string.finance_more_open, Icons.Rounded.MoreHoriz, onOpenFinanceMore),
+        FinanceMenuEntry(R.string.crm_open, Icons.Rounded.ChatBubble, onOpenCrm),
+        FinanceMenuEntry(R.string.data_tools_open, Icons.Rounded.Build, onOpenDataTools),
+        FinanceMenuEntry(R.string.kasir_pro_open, Icons.Rounded.PointOfSale, onOpenKasirPro),
+        FinanceMenuEntry(R.string.gudang_pro_open, Icons.Rounded.Inventory2, onOpenGudangPro),
+        FinanceMenuEntry(R.string.keuangan_pro_open, Icons.Rounded.AccountBalance, onOpenKeuanganPro),
+        FinanceMenuEntry(R.string.karyawan_pro_open, Icons.Rounded.Badge, onOpenKaryawanPro),
+        FinanceMenuEntry(R.string.crm_pro_open, Icons.Rounded.ChatBubble, onOpenCrmPro),
+        FinanceMenuEntry(R.string.sistem_open, Icons.Rounded.Settings, onOpenSistem),
+        FinanceMenuEntry(R.string.gudang_lanjutan_open, Icons.Rounded.Warehouse, onOpenGudangLanjutan),
+        FinanceMenuEntry(R.string.keuangan_lanjutan_open, Icons.Rounded.AccountBalance, onOpenKeuanganLanjutan),
+        FinanceMenuEntry(R.string.broadcast_open, Icons.Rounded.Campaign, onOpenBroadcast),
+        FinanceMenuEntry(R.string.shift_pro_open, Icons.Rounded.Schedule, onOpenShiftPro),
+        FinanceMenuEntry(R.string.keuangan_akhir_open, Icons.Rounded.Archive, onOpenKeuanganAkhir),
+        FinanceMenuEntry(R.string.gudang_lengkap_open, Icons.Rounded.Inventory2, onOpenGudangLengkap),
+        FinanceMenuEntry(R.string.multikas_open, Icons.Rounded.Savings, onOpenMultikas),
+        FinanceMenuEntry(R.string.payroll_batch_open, Icons.Rounded.Groups, onOpenPayrollBatch),
+    )
+
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
@@ -120,10 +179,17 @@ fun FinanceScreen(
             )
         },
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding)) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
             // Balance card
             Card(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
             ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -141,57 +207,34 @@ fun FinanceScreen(
                         TextButton(onClick = { sheet = SheetMode.CAPITAL }) { Text(context.getString(R.string.add_capital)) }
                         TextButton(onClick = { sheet = SheetMode.PRIVATE_DRAW }) { Text(context.getString(R.string.add_private_draw)) }
                     }
-                    TextButton(onClick = onOpenPiutang) { Text(context.getString(R.string.piutang_open)) }
-                    TextButton(onClick = onOpenCustomers) { Text(context.getString(R.string.customers_title)) }
-                    TextButton(onClick = onOpenSuppliers) { Text(context.getString(R.string.suppliers_entry)) }
-                    TextButton(onClick = onOpenEmployees) { Text(context.getString(R.string.employees_title)) }
-                    TextButton(onClick = onOpenPayable) { Text(context.getString(R.string.payable_open)) }
-                    TextButton(onClick = onOpenStatements) { Text(context.getString(R.string.statements_open)) }
-                    TextButton(onClick = onOpenTarget) { Text(context.getString(R.string.target_title)) }
-                    TextButton(onClick = onOpenInsights) { Text(context.getString(R.string.insights_open)) }
-                    TextButton(onClick = onOpenActivity) { Text(context.getString(R.string.activity_open)) }
-                    TextButton(onClick = onOpenAging) { Text(context.getString(R.string.aging_open)) }
-                    TextButton(onClick = onOpenPromotion) { Text(context.getString(R.string.promotion_open)) }
-                    TextButton(onClick = onOpenFinanceMore) { Text(context.getString(R.string.finance_more_open)) }
-                    TextButton(onClick = onOpenCrm) { Text(context.getString(R.string.crm_open)) }
-                    TextButton(onClick = onOpenDataTools) { Text(context.getString(R.string.data_tools_open)) }
-                    TextButton(onClick = onOpenKasirPro) { Text(context.getString(R.string.kasir_pro_open)) }
-                    TextButton(onClick = onOpenGudangPro) { Text(context.getString(R.string.gudang_pro_open)) }
-                    TextButton(onClick = onOpenKeuanganPro) { Text(context.getString(R.string.keuangan_pro_open)) }
-                    TextButton(onClick = onOpenKaryawanPro) { Text(context.getString(R.string.karyawan_pro_open)) }
-                    TextButton(onClick = onOpenCrmPro) { Text(context.getString(R.string.crm_pro_open)) }
-                    TextButton(onClick = onOpenSistem) { Text(context.getString(R.string.sistem_open)) }
-                    TextButton(onClick = onOpenGudangLanjutan) { Text(context.getString(R.string.gudang_lanjutan_open)) }
-                    TextButton(onClick = onOpenKeuanganLanjutan) { Text(context.getString(R.string.keuangan_lanjutan_open)) }
-                    TextButton(onClick = onOpenBroadcast) { Text(context.getString(R.string.broadcast_open)) }
-                    TextButton(onClick = onOpenShiftPro) { Text(context.getString(R.string.shift_pro_open)) }
-                    TextButton(onClick = onOpenKeuanganAkhir) { Text(context.getString(R.string.keuangan_akhir_open)) }
-                    TextButton(onClick = onOpenGudangLengkap) { Text(context.getString(R.string.gudang_lengkap_open)) }
-                    TextButton(onClick = onOpenMultikas) { Text(context.getString(R.string.multikas_open)) }
-                    TextButton(onClick = onOpenPayrollBatch) { Text(context.getString(R.string.payroll_batch_open)) }
                 }
             }
+            }
 
-            Text(
-                context.getString(R.string.finance_history),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                SectionHeader(title = context.getString(R.string.finance_menu))
+            }
+            gridItems(menuEntries, key = { it.labelRes }) { entry ->
+                FinanceMenuTile(entry)
+            }
+
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                SectionHeader(title = context.getString(R.string.finance_history))
+            }
             if (items.isEmpty()) {
-                KalkulasaEmptyState(
-                    title = context.getString(R.string.finance_empty),
-                    body = "",
-                    modifier = Modifier.padding(16.dp),
-                )
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    KalkulasaEmptyState(
+                        title = context.getString(R.string.finance_empty),
+                        body = "",
+                    )
+                }
             } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    items(items, key = { when (it) { is FinanceItem.Capital -> "c-${it.entry.id}"; is FinanceItem.ExpenseItem -> "e-${it.expense.id}"; is FinanceItem.Purchase -> "p-${it.purchase.id}" } }) { item ->
-                        FinanceRow(item)
-                    }
+                gridItems(
+                    items = items,
+                    span = { GridItemSpan(maxLineSpan) },
+                    key = { when (it) { is FinanceItem.Capital -> "c-${it.entry.id}"; is FinanceItem.ExpenseItem -> "e-${it.expense.id}"; is FinanceItem.Purchase -> "p-${it.purchase.id}" } },
+                ) { item ->
+                    FinanceRow(item)
                 }
             }
         }
@@ -233,6 +276,33 @@ fun FinanceScreen(
 }
 
 private enum class SheetMode { CAPITAL, PRIVATE_DRAW, EXPENSE }
+
+private data class FinanceMenuEntry(
+    val labelRes: Int,
+    val icon: ImageVector,
+    val onClick: () -> Unit,
+)
+
+@Composable
+private fun FinanceMenuTile(entry: FinanceMenuEntry) {
+    Card(
+        onClick = entry.onClick,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(entry.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(entry.labelRes),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+            )
+        }
+    }
+}
 
 @Composable
 private fun FinanceRow(item: FinanceItem) {

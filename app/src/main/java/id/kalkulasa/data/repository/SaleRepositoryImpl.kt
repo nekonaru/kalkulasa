@@ -1,5 +1,8 @@
 ﻿package id.kalkulasa.data.repository
 
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.map
 import androidx.room.withTransaction
 import id.kalkulasa.data.local.KalkulasaDatabase
 import id.kalkulasa.data.local.dao.ChangeLogDao
@@ -339,6 +342,17 @@ class SaleRepositoryImpl @Inject constructor(
 
     override suspend fun salesBetween(from: Long, to: Long): List<Sale> =
         db.saleDao().getBetween(from, to).map { it.toDomain() }
+
+    override fun salesPaging(from: Long, to: Long, pageSize: Int): Flow<androidx.paging.PagingData<Sale>> =
+        Pager(
+            config = PagingConfig(
+                pageSize = pageSize,
+                initialLoadSize = pageSize,
+                enablePlaceholders = false,
+            ),
+        ) {
+            db.saleDao().pagingBetween(from, to)
+        }.flow.map { pagingData -> pagingData.map { it.toDomain() } }
 
     override suspend fun revenueBetween(from: Long, to: Long): Long =
         db.saleDao().sumRevenueBetween(from, to)

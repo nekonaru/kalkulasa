@@ -1,6 +1,7 @@
 package id.kalkulasa.presentation.sales
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,7 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,6 +38,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
 import id.kalkulasa.R
 import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
@@ -53,7 +57,9 @@ fun SalesHistoryScreen(
     onBack: () -> Unit,
     viewModel: SalesHistoryViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val selectedPeriod by viewModel.period.collectAsStateWithLifecycle()
+    val totalRevenue by viewModel.totalRevenue.collectAsStateWithLifecycle()
+    val salesPaging = viewModel.sales.collectAsLazyPagingItems()
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     var saleToCancel by remember { mutableStateOf<String?>(null) }
@@ -89,30 +95,77 @@ fun SalesHistoryScreen(
                     SalesPeriod.DAYS_7 to R.string.sales_history_period_7,
                     SalesPeriod.DAYS_30 to R.string.sales_history_period_30,
                     SalesPeriod.DAYS_90 to R.string.sales_history_period_90,
-                ).forEach { (period, label) ->
+                ).forEach { (periodOption, label) ->
                     FilterChip(
-                        selected = state.period == period,
-                        onClick = { viewModel.selectPeriod(period) },
+                        selected = selectedPeriod == periodOption,
+                        onClick = { viewModel.selectPeriod(periodOption) },
                         label = { Text(context.getString(label)) },
                     )
                 }
             }
-            if (state.sales.isEmpty() && !state.loading) {
-                KalkulasaEmptyState(title = context.getString(R.string.sales_history_empty), body = "")
-            } else {
-                val totalPeriod = state.sales.filter { it.status == SaleStatus.SELESAI }.sumOf { it.total }
-                Text(
-                    "${context.getString(R.string.revenue)} ${RupiahFormatter.format(totalPeriod)}",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(state.sales, key = { it.id }) { sale ->
-                        SaleRow(
-                            sale = sale,
-                            onShare = { viewModel.shareReceipt(sale) },
-                            onCancel = { saleToCancel = sale.id },
-                        )
+            Text(
+                "${context.getString(R.string.revenue)} ${RupiahFormatter.format(totalRevenue)}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            when (val refresh = salesPaging.loadState.refresh) {
+                is LoadState.Loading -> {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                }
+                is LoadState.Error -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(context.getString(R.string.error_generic))
+                        TextButton(onClick = { salesPaging.retry() }) {
+                            Text(context.getString(R.string.button_retry))
+                        }
+                    }
+                }
+                is LoadState.NotLoading -> {
+                    if (salesPaging.itemCount == 0) {
+                        KalkulasaEmptyState(title = context.getString(R.string.sales_history_empty), body = "")
+                    } else {
+                        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            // Paging Compose 3.3 exposes items by index; peek()
+                            // gives a stable key without triggering extra loads.
+                            items(
+                                count = salesPaging.itemCount,
+                                key = { index -> salesPaging.peek(index)?.id ?: "page-$index" },
+                            ) { index ->
+                                salesPaging[index]?.let { sale ->
+                                    SaleRow(
+                                        sale = sale,
+                                        onShare = { viewModel.shareReceipt(sale) },
+                                        onCancel = { saleToCancel = sale.id },
+                                    )
+                                }
+                            }
+                            val append = salesPaging.loadState.append
+                            if (append is LoadState.Loading) {
+                                item {
+                                    Box(
+                                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        CircularProgressIndicator()
+                                    }
+                                }
+                            } else if (append is LoadState.Error) {
+                                item {
+                                    TextButton(
+                                        onClick = { salesPaging.retry() },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        Text(context.getString(R.string.button_retry))
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

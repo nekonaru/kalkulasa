@@ -1,5 +1,6 @@
 package id.kalkulasa.data.local.dao
 
+import androidx.paging.PagingSource
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
@@ -272,6 +273,9 @@ interface SaleDao {
 
     @Query("SELECT * FROM sale WHERE deletedAt IS NULL AND waktu BETWEEN :from AND :to ORDER BY waktu DESC")
     suspend fun getBetween(from: Long, to: Long): List<SaleEntity>
+
+    @Query("SELECT * FROM sale WHERE deletedAt IS NULL AND waktu BETWEEN :from AND :to ORDER BY waktu DESC, id DESC")
+    fun pagingBetween(from: Long, to: Long): PagingSource<Int, SaleEntity>
 
     @Query("SELECT * FROM sale WHERE deletedAt IS NULL AND status = 'SELESAI' ORDER BY waktu DESC LIMIT 1")
     suspend fun lastCompleted(): SaleEntity?

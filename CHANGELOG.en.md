@@ -1,5 +1,23 @@
 # Changelog
 
+## v7.3.0
+
+Further Kalkulasa Smooth refinement: finance hub, paging, live widget, and locale.
+
+### New features
+
+- **Finance menu is now a two-column grid.** Twenty-eight entry points are grouped as compact icon cards instead of text buttons stacked inside the balance card.
+- **Sales history uses Paging 3.** Pages of 30 transactions load incrementally from Room, with loading, error and retry states for the initial load and following pages.
+- **Live-data widget.** The home widget shows today revenue and the low-stock count from a cache refreshed on every home refresh.
+- **Reactive deep links.** Shortcuts and widget actions tapped while the app is already running or still locked now open the correct tab.
+- **Dates follow the app language.** Month names and decimal numbers use the locale setting; currency stays IDR.
+
+### Improvements
+
+- **Balance card only holds balance and capital actions.** Financial history is directly visible below the menu without scrolling past dozens of buttons.
+- **Period revenue is computed by the database.** History totals no longer depend on pages already loaded.
+- **Widget updates instantly.** Every home refresh broadcasts an update to placed widgets.
+
 ## v7.2.0
 
 Kalkulasa Smooth refinement: remaining consistency, adaptivity, and unlock security.

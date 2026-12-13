@@ -1,5 +1,23 @@
 # Changelog
 
+## v7.3.0
+
+Penyempurnaan lanjutan Kalkulasa Halus: hub keuangan, paging, widget live, dan locale.
+
+### Fitur baru
+
+- **Menu Keuangan kini grid dua kolom.** Dua puluh delapan pintu masuk dikelompokkan sebagai kartu berikon yang ringkas, bukan tombol teks yang menumpuk di dalam kartu saldo.
+- **Riwayat penjualan memakai Paging 3.** Halaman 30 transaksi dimuat bertahap dari Room, dengan status loading, error, dan retry untuk muat awal maupun halaman berikut.
+- **Widget berdata live.** Widget beranda menampilkan omzet hari ini dan jumlah stok menipis dari cache yang diperbarui setiap Beranda refresh.
+- **Deep link reaktif.** Shortcut dan widget yang diketuk saat aplikasi sudah berjalan atau masih terkunci kini langsung membuka tab tujuan yang benar.
+- **Tanggal mengikuti bahasa aplikasi.** Nama bulan dan angka desimal memakai locale pengaturan; format rupiah tetap IDR.
+
+### Peningkatan
+
+- **Kartu saldo hanya berisi saldo dan aksi modal.** Riwayat keuangan langsung terlihat di bawah menu tanpa menggulir melewati puluhan tombol.
+- **Total omzet periode dihitung database.** Total riwayat tidak lagi bergantung pada halaman yang sudah dimuat.
+- **Widget diperbarui seketika.** Setiap refresh Beranda mengirim pembaruan ke widget yang terpasang.
+
 ## v7.2.0
 
 Penyempurnaan Kalkulasa Halus: sisa konsistensi, adaptivitas, dan keamanan buka kunci.
