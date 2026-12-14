@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.11.0
+
+Penyempurnaan streaming backup dan i18n Kalkulasa Halus.
+
+### Peningkatan
+
+- **Backup kini diekspor secara streaming.** JSON ditulis per tabel langsung ke stream tujuan (MediaStore Download atau file aplikasi), tanpa membangun seluruh JSONObject dan String backup di memori. Format file tidak berubah dan tetap dapat dipulihkan versi lama.
+- **Backup gagal kini bersih.** Bila ekspor gagal di tengah, entri MediaStore yang tertunda dihapus dan pengguna menerima pesan error, bukan file terpotong.
+- **Sisa string berhitung menjadi plurals.** Label poin dan kunjungan pelanggan, transaksi terakhir dimuat, baris impor dilewati, frekuensi pemasok, dan bulan lalu kini memakai `<plurals>`. Warning lint `PluralsCandidate` turun dari 12 menjadi 0.
+- **Round-trip backup teruji instrumented.** Test emulator mengekspor database terisi lewat stream lalu memulihkannya ke database baru dan memeriksa isinya.
+
 ## v7.10.0
 
 Penyempurnaan i18n, ikon launcher, dan jalur cold start Kalkulasa Halus.

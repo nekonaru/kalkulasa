@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.11.0
+
+Kalkulasa Smooth backup streaming and i18n refinement.
+
+### Improvements
+
+- **Backups now export by streaming.** JSON is written table by table directly to the destination stream (MediaStore Downloads or the app file), without building the whole JSONObject and backup string in memory. The file format is unchanged and older versions can still restore it.
+- **Failed backups clean up.** If an export fails midway, the pending MediaStore entry is deleted and the user gets an error message instead of a truncated file.
+- **Remaining counted strings are plurals.** Customer points and visits labels, loaded previous sale, skipped import rows, supplier frequency, and months ago now use `<plurals>`. Lint `PluralsCandidate` warnings drop from 12 to 0.
+- **Backup round-trip is instrumented-tested.** An emulator test exports a populated database through the stream and restores it into a fresh database, then verifies the content.
+
 ## v7.10.0
 
 Kalkulasa Smooth i18n, launcher icon, and cold-start path refinement.
