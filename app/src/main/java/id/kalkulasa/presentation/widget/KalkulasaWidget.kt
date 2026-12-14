@@ -38,7 +38,7 @@ class KalkulasaWidget : AppWidgetProvider() {
             if (lowStock >= 0) {
                 views.setTextViewText(
                     R.id.widget_low_stock,
-                    context.getString(R.string.widget_low_stock, lowStock),
+                    context.resources.getQuantityString(R.plurals.widget_low_stock, lowStock, lowStock),
                 )
             }
             views.setOnClickPendingIntent(

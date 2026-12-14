@@ -120,6 +120,13 @@ class SettingsDataStore @Inject constructor(
         context.dataStore.edit { it[Keys.homeWidgets] = widgets }
     }
 
+    /** One-shot snapshot for a home refresh: mode plus widget selection in a single read. */
+    suspend fun homeRefreshSettings(): Pair<Boolean, Set<String>> {
+        val prefs = context.dataStore.data.first()
+        return (prefs[Keys.warungMode] ?: false) to
+            (prefs[Keys.homeWidgets] ?: setOf("stats", "health", "trend", "best", "target"))
+    }
+
     private fun derive(pin: String, salt: ByteArray): String {
         val spec = PBEKeySpec(pin.toCharArray(), salt, ITERATIONS, 256)
         return hex(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded)

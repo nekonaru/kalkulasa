@@ -96,9 +96,8 @@ class HomeViewModel @Inject constructor(
             val weekAgo = DateFormatter.startOfDayDaysAgo(6)
             // Read settings directly so the first refresh on a cold start does
             // not race the slower StateFlow collectors with stale defaults.
-            val compact = settings.warungMode.first()
-            val widgets = settings.homeWidgets.first()
-                .ifEmpty { setOf("stats", "health", "trend", "best", "target") }
+            val (compact, widgetSet) = settings.homeRefreshSettings()
+            val widgets = widgetSet.ifEmpty { setOf("stats", "health", "trend", "best", "target") }
             val showStats = "stats" in widgets
             val showHealth = !compact && "health" in widgets
             val showTrend = !compact && "trend" in widgets

@@ -178,10 +178,16 @@
     <string name="import_explanation">Siapkan file CSV dengan kolom: nama, satuan, harga_beli, harga_jual, stok, stok_minimum, barcode (opsional), kategori (opsional). Baris pertama boleh jadi judul kolom.</string>
     <string name="import_pick_file">Pilih file CSV</string>
     <string name="import_share_template">Dapatkan contoh format</string>
-    <string name="import_preview">Pratinjau: %1$d produk siap diimpor</string>
+    <plurals name="import_preview">
+        <item quantity="one">Pratinjau: %1$d produk siap diimpor</item>
+        <item quantity="other">Pratinjau: %1$d produk siap diimpor</item>
+    </plurals>
     <string name="import_errors">%1$d baris dilewati (format tidak valid)</string>
     <string name="import_run">Impor sekarang</string>
-    <string name="import_done">%1$d produk diimpor</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d produk diimpor</item>
+        <item quantity="other">%1$d produk diimpor</item>
+    </plurals>
 
     <string name="suppliers_title">Pemasok</string>
     <string name="suppliers_total_spent">Total belanja</string>
@@ -386,7 +392,10 @@
     <string name="opname_title">Opname Massal</string>
     <string name="opname_hint">Isi stok hasil hitung fisik, lalu simpan semua sekaligus</string>
     <string name="opname_save">Simpan opname</string>
-    <string name="opname_saved">Opname tersimpan: %1$d produk</string>
+    <plurals name="opname_saved">
+        <item quantity="one">Opname tersimpan: %1$d produk</item>
+        <item quantity="other">Opname tersimpan: %1$d produk</item>
+    </plurals>
     <string name="opname_no_change">Tidak ada perubahan stok</string>
     <string name="opname_open">Opname Massal</string>
     <string name="button_retry">Coba lagi</string>
@@ -607,7 +616,10 @@
     <string name="widget_label">Kalkulasa</string>
     <string name="widget_hint">Ketuk untuk membuka kasir</string>
     <string name="widget_revenue">Omzet hari ini: %1$s</string>
-    <string name="widget_low_stock">Stok menipis: %1$d produk</string>
+    <plurals name="widget_low_stock">
+        <item quantity="one">Stok menipis: %1$d produk</item>
+        <item quantity="other">Stok menipis: %1$d produk</item>
+    </plurals>
     <string name="widget_open_cashier">Kasir</string>
     <string name="widget_open_stock">Stok</string>
     <string name="shortcut_cashier">Buka kasir</string>
@@ -621,7 +633,10 @@
     <string name="edit_category">Ubah kategori</string>
     <string name="delete_category">Hapus kategori</string>
     <string name="backup_reminder_never">Data usaha belum pernah di-backup. Simpan salinan agar aman.</string>
-    <string name="backup_reminder_days">Sudah %1$d hari sejak backup terakhir. Simpan salinan terbaru.</string>
+    <plurals name="backup_reminder_days">
+        <item quantity="one">Sudah %1$d hari sejak backup terakhir. Simpan salinan terbaru.</item>
+        <item quantity="other">Sudah %1$d hari sejak backup terakhir. Simpan salinan terbaru.</item>
+    </plurals>
     <string name="backup_reminder_action">Buka pengaturan</string>
     <string name="home_widget_stats">Ringkasan</string>
     <string name="home_widget_health">Kesehatan</string>

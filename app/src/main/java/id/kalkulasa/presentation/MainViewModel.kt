@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.kalkulasa.core.datastore.SettingsDataStore
 import id.kalkulasa.domain.repository.ProfileRepository
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,8 +40,12 @@ class MainViewModel @Inject constructor(
     }
 
     private suspend fun refresh() {
-        val profile = profileRepository.observeProfile().first()
-        val hasPin = settings.hasPin.first()
+        // Independent reads; run them concurrently so the splash shortens.
+        val (profile, hasPin) = kotlinx.coroutines.coroutineScope {
+            val profileDeferred = async { profileRepository.observeProfile().first() }
+            val hasPinDeferred = async { settings.hasPin.first() }
+            profileDeferred.await() to hasPinDeferred.await()
+        }
         _state.value = when {
             hasPin && !sessionUnlocked -> RootState.Locked
             profile == null -> RootState.Ready(needsOnboarding = true)

@@ -178,10 +178,16 @@
     <string name="import_explanation">Prepare a CSV with columns: nama, satuan, harga_beli, harga_jual, stok, stok_minimum, barcode (optional), kategori (optional). The first row may be a header.</string>
     <string name="import_pick_file">Pick a CSV file</string>
     <string name="import_share_template">Get a format example</string>
-    <string name="import_preview">Preview: %1$d products ready to import</string>
+    <plurals name="import_preview">
+        <item quantity="one">Preview: %1$d product ready to import</item>
+        <item quantity="other">Preview: %1$d products ready to import</item>
+    </plurals>
     <string name="import_errors">%1$d rows skipped (invalid format)</string>
     <string name="import_run">Import now</string>
-    <string name="import_done">%1$d products imported</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d product imported</item>
+        <item quantity="other">%1$d products imported</item>
+    </plurals>
 
     <string name="suppliers_title">Suppliers</string>
     <string name="suppliers_total_spent">Total spent</string>
@@ -386,7 +392,10 @@
     <string name="opname_title">Bulk Stock Take</string>
     <string name="opname_hint">Enter physical counts, then save them all at once</string>
     <string name="opname_save">Save stock take</string>
-    <string name="opname_saved">Stock take saved: %1$d products</string>
+    <plurals name="opname_saved">
+        <item quantity="one">Stock take saved: %1$d product</item>
+        <item quantity="other">Stock take saved: %1$d products</item>
+    </plurals>
     <string name="opname_no_change">No stock changes</string>
     <string name="opname_open">Bulk Stock Take</string>
     <string name="button_retry">Retry</string>
@@ -607,7 +616,10 @@
     <string name="widget_label">Kalkulasa</string>
     <string name="widget_hint">Tap to open the cashier</string>
     <string name="widget_revenue">Today revenue: %1$s</string>
-    <string name="widget_low_stock">Low stock: %1$d products</string>
+    <plurals name="widget_low_stock">
+        <item quantity="one">Low stock: %1$d product</item>
+        <item quantity="other">Low stock: %1$d products</item>
+    </plurals>
     <string name="widget_open_cashier">Cashier</string>
     <string name="widget_open_stock">Stock</string>
     <string name="shortcut_cashier">Open cashier</string>
@@ -621,7 +633,10 @@
     <string name="edit_category">Edit category</string>
     <string name="delete_category">Delete category</string>
     <string name="backup_reminder_never">Your business data was never backed up. Keep a copy safe.</string>
-    <string name="backup_reminder_days">%1$d days since the last backup. Save a fresh copy.</string>
+    <plurals name="backup_reminder_days">
+        <item quantity="one">%1$d day since the last backup. Save a fresh copy.</item>
+        <item quantity="other">%1$d days since the last backup. Save a fresh copy.</item>
+    </plurals>
     <string name="backup_reminder_action">Open settings</string>
     <string name="home_widget_stats">Summary</string>
     <string name="home_widget_health">Health</string>

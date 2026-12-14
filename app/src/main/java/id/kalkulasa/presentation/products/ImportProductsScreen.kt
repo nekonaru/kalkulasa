@@ -62,7 +62,7 @@ fun ImportProductsScreen(
                 is ImportProductsEvent.Message -> {
                     if (event.text.startsWith("DONE:")) {
                         val count = event.text.removePrefix("DONE:").toIntOrNull() ?: 0
-                        snackbar.showSnackbar(String.format(context.getString(R.string.import_done), count))
+                        snackbar.showSnackbar(context.resources.getQuantityString(R.plurals.import_done, count, count))
                     } else if (event.text == "TOO_BIG") {
                         snackbar.showSnackbar(context.getString(R.string.import_file_too_big))
                     } else {
@@ -104,7 +104,7 @@ fun ImportProductsScreen(
             state.fileName?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
 
             if (state.products.isNotEmpty()) {
-                Text(String.format(context.getString(R.string.import_preview), state.products.size), style = MaterialTheme.typography.titleMedium)
+                Text(context.resources.getQuantityString(R.plurals.import_preview, state.products.size, state.products.size), style = MaterialTheme.typography.titleMedium)
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     items(state.products.take(20)) { product ->
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
@@ -126,7 +126,8 @@ fun ImportProductsScreen(
                     Text(context.getString(R.string.import_run))
                 }
             } else if (state.importedCount != null) {
-                Text(String.format(context.getString(R.string.import_done), state.importedCount), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                val imported = state.importedCount ?: 0
+                Text(context.resources.getQuantityString(R.plurals.import_done, imported, imported), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             } else {
                 Text(context.getString(R.string.import_explanation), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

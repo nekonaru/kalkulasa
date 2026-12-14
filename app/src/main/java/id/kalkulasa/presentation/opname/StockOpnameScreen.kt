@@ -53,10 +53,14 @@ fun StockOpnameScreen(
                 is OpnameEvent.Message -> snackbar.showSnackbar(
                     when {
                         event.text == "NO_CHANGE" -> context.getString(R.string.opname_no_change)
-                        event.text.startsWith("SAVED:") -> context.getString(
-                            R.string.opname_saved,
-                            event.text.removePrefix("SAVED:").toIntOrNull() ?: 0,
-                        )
+                        event.text.startsWith("SAVED:") -> {
+                            val savedCount = event.text.removePrefix("SAVED:").toIntOrNull() ?: 0
+                            context.resources.getQuantityString(
+                                R.plurals.opname_saved,
+                                savedCount,
+                                savedCount,
+                            )
+                        }
                         else -> context.getString(R.string.error_generic)
                     },
                 )

@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.10.0
+
+Kalkulasa Smooth i18n, launcher icon, and cold-start path refinement.
+
+### Improvements
+
+- **Counted strings are now plurals.** Widget low stock, days since the last backup, stock-take results, and imports (preview and done) use `<plurals>` with correct English singulars ("1 product", "1 day"). Lint `PluralsCandidate` warnings drop from 22 to 12.
+- **Launcher icons in the right bucket.** The 432px foreground and monochrome icons move from plain `drawable` to `drawable-xxxhdpi`, per the adaptive icon specification. The `IconLocation` lint warning is gone.
+- **Root cold start is parallelized.** Business profile and PIN status reads now run concurrently, shortening splash time.
+- **Home settings read once.** Home refresh reads warung mode and widget selection in a single DataStore snapshot instead of two reads.
+
 ## v7.9.0
 
 Kalkulasa Smooth threading and resource hygiene refinement.

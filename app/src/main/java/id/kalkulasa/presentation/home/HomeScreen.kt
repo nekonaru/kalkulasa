@@ -126,7 +126,7 @@ fun HomeScreen(
                             text = if (days == null) {
                                 context.getString(R.string.backup_reminder_never)
                             } else {
-                                context.getString(R.string.backup_reminder_days, days)
+                                context.resources.getQuantityString(R.plurals.backup_reminder_days, days, days)
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,

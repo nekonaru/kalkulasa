@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.10.0
+
+Penyempurnaan i18n, ikon launcher, dan jalur cold start Kalkulasa Halus.
+
+### Peningkatan
+
+- **String berhitung kini plurals.** Stok menipis pada widget, hari sejak backup terakhir, hasil opname, dan impor (pratinjau serta selesai) memakai `<plurals>` dengan bentuk tunggal English yang benar ("1 product", "1 day"). Peringatan lint `PluralsCandidate` turun dari 22 menjadi 12.
+- **Ikon launcher di bucket yang benar.** Foreground dan monochrome 432px dipindah dari `drawable` polos ke `drawable-xxxhdpi` sesuai spesifikasi adaptive icon. Warning `IconLocation` hilang dari lint.
+- **Cold start root diparalelkan.** Pembacaan profil usaha dan status PIN kini berjalan bersamaan, memperpendek waktu layar splash.
+- **Pengaturan Beranda dibaca sekali.** Refresh Beranda membaca mode warung dan pilihan widget dalam satu snapshot DataStore, bukan dua kali baca.
+
 ## v7.9.0
 
 Penyempurnaan thread kerja dan kebersihan resource Kalkulasa Halus.
