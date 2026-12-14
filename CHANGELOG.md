@@ -1,5 +1,17 @@
 # Changelog
 
+## v7.7.0
+
+Penyempurnaan semantika pencarian Kalkulasa Halus.
+
+### Peningkatan
+
+- **Hasil pencarian kasir digabung dari dua sumber.** FTS hanya cocok awalan token, sehingga hasil pencarian kini merupakan gabungan hasil FTS dan pencarian substring SQL tanpa duplikasi, tetap tersemat di depan. Filter memori lama hanya menjadi jalan terakhir dan juga menjangkau barcode sebagian.
+- **Aturan pencarian kasir teruji unit.** Penggabungan, deduplikasi, urutan, batas hasil, dan fallback dipindah ke `CashierSearchUseCase` dengan lima unit test.
+- **Pencarian transaksi global kini SQL terbatas.** Pencarian di DataTools tidak lagi memuat 500 transaksi terakhir ke memori pada setiap query; DAO mencari berdasarkan ID atau metode bayar langsung di database dengan batas 20.
+- **Test instrumented pencarian transaksi.** Query baru dicakup test di emulator untuk metode bayar, potongan ID, urutan terbaru, dan batas limit.
+- **Baseline Profile digenerate ulang** dengan mengetik di pencarian kasir. Profil terbaru 2.506 KB terpasang di APK release.
+
 ## v7.6.0
 
 Penyempurnaan pencarian kasir dan pengujian UI Kalkulasa Halus.

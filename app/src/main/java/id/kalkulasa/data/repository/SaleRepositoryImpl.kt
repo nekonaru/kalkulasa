@@ -354,6 +354,9 @@ class SaleRepositoryImpl @Inject constructor(
             db.saleDao().pagingBetween(from, to)
         }.flow.map { pagingData -> pagingData.map { it.toDomain() } }
 
+    override suspend fun searchSales(query: String, limit: Int): List<Sale> =
+        db.saleDao().searchSales(query.trim(), limit).map { it.toDomain() }
+
     override suspend fun revenueBetween(from: Long, to: Long): Long =
         db.saleDao().sumRevenueBetween(from, to)
 

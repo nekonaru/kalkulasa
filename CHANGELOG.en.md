@@ -1,5 +1,17 @@
 # Changelog
 
+## v7.7.0
+
+Kalkulasa Smooth search semantics refinement.
+
+### Improvements
+
+- **Cashier search results are merged from two sources.** FTS only matches token prefixes, so results are now the union of FTS hits and the SQL substring query without duplicates, still pinned first. The old in-memory filter is only a last resort and also covers partial barcodes.
+- **Cashier search rules are unit tested.** Merging, deduplication, ordering, the result cap and the fallback moved to `CashierSearchUseCase` with five unit tests.
+- **Global transaction search is now bounded SQL.** Search in Data Tools no longer loads the latest 500 transactions into memory on every query; the DAO matches ID or payment method directly in the database with a limit of 20.
+- **Instrumented transaction search test.** The new query is covered by an emulator test for payment method, ID fragment, newest-first ordering and the limit.
+- **Baseline Profile regenerated** with typing in the cashier search. The latest 2,506 KB profile ships in the release APK.
+
 ## v7.6.0
 
 Kalkulasa Smooth cashier search and UI testing refinement.

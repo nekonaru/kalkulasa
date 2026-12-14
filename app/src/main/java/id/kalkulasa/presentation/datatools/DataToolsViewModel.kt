@@ -78,9 +78,7 @@ class DataToolsViewModel @Inject constructor(
     suspend fun search(query: String): SearchResults {
         if (query.isBlank()) return SearchResults(emptyList(), emptyList())
         val result = searchRepository.search(query.trim(), 20)
-        val sales = saleRepository.observeRecentSales(500).first().filter { sale ->
-            sale.id.contains(query.trim(), true) || sale.metodeBayar.contains(query.trim(), true)
-        }.take(20)
+        val sales = saleRepository.searchSales(query.trim(), 20)
         return SearchResults(
             result.products + result.customers,
             sales.map { "TRX ${it.id.take(8)} · ${it.total}" },

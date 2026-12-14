@@ -38,6 +38,12 @@ class BaselineProfileGenerator {
         // Kasir is the most perf-sensitive daily journey.
         device.findObject(By.text("Kasir"))?.click()
         device.waitForIdle()
+        // Type in the cashier search field so the debounced FTS search path
+        // is part of the profile as well.
+        device.findObject(By.clazz("android.widget.EditText"))?.let { field ->
+            field.text = "a"
+            device.waitForIdle()
+        }
         device.findObject(By.text("Stok"))?.click()
         device.waitForIdle()
         device.findObject(By.text("Keuangan"))?.click()

@@ -16,6 +16,7 @@ import id.kalkulasa.domain.repository.CustomerRepository
 import id.kalkulasa.domain.repository.ProductRepository
 import id.kalkulasa.domain.repository.ProfileRepository
 import id.kalkulasa.domain.repository.SaleRepository
+import id.kalkulasa.domain.usecase.CashierSearchUseCase
 import id.kalkulasa.domain.usecase.PromosiUseCase
 import id.kalkulasa.domain.usecase.PromosiLanjutanUseCase
 import id.kalkulasa.domain.usecase.MemberUseCase
@@ -33,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -156,27 +158,16 @@ class CashierViewModel @Inject constructor(
             } else {
                 flow {
                     val hits = runCatching {
-                        productRepository.searchFts(ftsQuery(q), 200)
+                        productRepository.searchFts(CashierSearchUseCase.ftsQuery(q), 200)
                     }.getOrDefault(emptyList())
-                    val result = if (hits.isNotEmpty()) {
-                        hits.sortedWith(
-                            compareByDescending<Product> { it.isPinned }.thenBy { it.nama.lowercase() },
-                        )
-                    } else {
-                        all.filter {
-                            it.nama.contains(q, ignoreCase = true) ||
-                                (it.barcode?.contains(q, ignoreCase = true) == true)
-                        }
-                    }
-                    emit(result)
+                    val substringHits = runCatching {
+                        productRepository.observeActive(q.trim()).first()
+                    }.getOrDefault(emptyList())
+                    emit(CashierSearchUseCase.merge(hits, substringHits, all, q))
                 }
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    private fun ftsQuery(query: String): String =
-        query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-            .joinToString(" AND ") { token -> token.replace("\"", "") + "*" }
 
     val cartEntries: StateFlow<List<CartEntry>> = combine(_cart, allActiveProducts, _lineDiskon) { cart, all, diskon ->
         val byId = all.associateBy { it.id }

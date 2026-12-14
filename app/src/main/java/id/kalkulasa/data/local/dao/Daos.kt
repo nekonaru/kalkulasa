@@ -277,6 +277,13 @@ interface SaleDao {
     @Query("SELECT * FROM sale WHERE deletedAt IS NULL AND waktu BETWEEN :from AND :to ORDER BY waktu DESC, id DESC")
     fun pagingBetween(from: Long, to: Long): PagingSource<Int, SaleEntity>
 
+    @Query(
+        """SELECT * FROM sale WHERE deletedAt IS NULL
+           AND (id LIKE '%' || :query || '%' OR metodeBayar LIKE '%' || :query || '%')
+           ORDER BY waktu DESC LIMIT :limit"""
+    )
+    suspend fun searchSales(query: String, limit: Int): List<SaleEntity>
+
     @Query("SELECT * FROM sale WHERE deletedAt IS NULL AND status = 'SELESAI' ORDER BY waktu DESC LIMIT 1")
     suspend fun lastCompleted(): SaleEntity?
 
