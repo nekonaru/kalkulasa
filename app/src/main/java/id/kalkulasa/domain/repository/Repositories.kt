@@ -310,6 +310,12 @@ interface BackupRepository {
     /** Serialize the whole database to a JSON string. */
     suspend fun exportJson(): String
 
+    /**
+     * Stream the same JSON document to [out] row by row, without holding the
+     * whole backup in memory. The caller owns and closes the stream.
+     */
+    suspend fun exportTo(out: java.io.OutputStream)
+
     /** Replace all local data with the content of the given JSON backup. */
     suspend fun importJson(json: String): Result<Unit>
 }

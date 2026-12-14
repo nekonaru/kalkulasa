@@ -279,7 +279,7 @@ private fun PayrollTab(
                 FilterChip(
                     selected = period == months,
                     onClick = { onPeriod(months) },
-                    label = { Text(if (months == 0) context.getString(R.string.payroll_this_month) else String.format(context.getString(R.string.payroll_months_ago), months)) },
+                    label = { Text(if (months == 0) context.getString(R.string.payroll_this_month) else context.resources.getQuantityString(R.plurals.payroll_months_ago, months, months)) },
                 )
             }
         }

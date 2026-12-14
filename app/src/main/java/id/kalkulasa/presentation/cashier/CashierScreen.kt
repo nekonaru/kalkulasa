@@ -108,7 +108,10 @@ fun CashierScreen(
                         event.text == "SCAN_ADDED" -> context.getString(R.string.scan_added)
                         event.text == "NO_LAST_SALE" -> context.getString(R.string.repeat_none)
                         event.text == "REPEAT_EMPTY" -> context.getString(R.string.repeat_empty)
-                        event.text.startsWith("REPEAT_OK:") -> String.format(context.getString(R.string.repeat_ok), event.text.removePrefix("REPEAT_OK:").toIntOrNull() ?: 0)
+                        event.text.startsWith("REPEAT_OK:") -> {
+                            val count = event.text.removePrefix("REPEAT_OK:").toIntOrNull() ?: 0
+                            context.resources.getQuantityString(R.plurals.repeat_ok, count, count)
+                        }
                         event.text == "ERROR" -> context.getString(R.string.error_generic)
                         else -> event.text
                     },

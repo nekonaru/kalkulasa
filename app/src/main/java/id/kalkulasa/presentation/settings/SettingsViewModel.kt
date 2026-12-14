@@ -139,28 +139,37 @@ class SettingsViewModel @Inject constructor(
     /** Export a full JSON backup to the public Downloads folder (app-specific dir below API 29). */
     fun backupNow() {
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            val json = backupRepository.exportJson()
             val fileName = "kalkulasa-backup-${DateFormatter.fileStamp(System.currentTimeMillis())}.json"
-            val location: String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val resolver = context.contentResolver
-                val values = android.content.ContentValues().apply {
-                    put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                    put(MediaStore.Downloads.MIME_TYPE, "application/json")
-                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                    put(MediaStore.Downloads.IS_PENDING, 1)
-                }
-                val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                if (uri != null) {
-                    resolver.openOutputStream(uri)?.use { it.write(json.toByteArray()) }
-                    values.clear()
-                    values.put(MediaStore.Downloads.IS_PENDING, 0)
-                    resolver.update(uri, values, null, null)
-                    fileName
+            var pendingUri: Uri? = null
+            val location: String = try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val resolver = context.contentResolver
+                    val values = android.content.ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                        put(MediaStore.Downloads.MIME_TYPE, "application/json")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                        put(MediaStore.Downloads.IS_PENDING, 1)
+                    }
+                    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                    pendingUri = uri
+                    if (uri != null) {
+                        resolver.openOutputStream(uri)?.use { backupRepository.exportTo(it) }
+                            ?: error("output stream unavailable")
+                        values.clear()
+                        values.put(MediaStore.Downloads.IS_PENDING, 0)
+                        resolver.update(uri, values, null, null)
+                        pendingUri = null
+                        fileName
+                    } else {
+                        writeBackupToAppDir(fileName)
+                    }
                 } else {
-                    writeToAppDir(fileName, json)
+                    writeBackupToAppDir(fileName)
                 }
-            } else {
-                writeToAppDir(fileName, json)
+            } catch (e: Exception) {
+                pendingUri?.let { context.contentResolver.delete(it, null, null) }
+                _events.send(SettingsEvent.Message("ERROR"))
+                return@launch
             }
             _events.send(SettingsEvent.Message("BACKUP:$location"))
         }
@@ -171,16 +180,15 @@ class SettingsViewModel @Inject constructor(
             val today = DateFormatter.fileStamp(System.currentTimeMillis()).take(8)
             if (settings.lastBackupDay.first() == today) return@launch
             runCatching {
-                val json = backupRepository.exportJson()
-                writeToAppDir("kalkulasa-auto-$today.json", json)
+                writeBackupToAppDir("kalkulasa-auto-$today.json")
                 settings.markBackedUp(today)
             }
         }
     }
 
-    private fun writeToAppDir(fileName: String, json: String): String {
+    private suspend fun writeBackupToAppDir(fileName: String): String {
         val dir = context.getExternalFilesDir(null) ?: context.filesDir
-        File(dir, fileName).writeText(json)
+        File(dir, fileName).outputStream().use { backupRepository.exportTo(it) }
         return fileName
     }
 

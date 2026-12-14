@@ -148,8 +148,14 @@
     <string name="customers_title">Pelanggan dan Poin</string>
     <string name="customers_search">Cari pelanggan…</string>
     <string name="customers_empty">Belum ada pelanggan. Isi nama pelanggan di kasir untuk mulai mengumpulkan poin.</string>
-    <string name="customers_points_label">%1$d poin</string>
-    <string name="customers_visits_label">%1$d kunjungan</string>
+    <plurals name="customers_points_label">
+        <item quantity="one">%1$d poin</item>
+        <item quantity="other">%1$d poin</item>
+    </plurals>
+    <plurals name="customers_visits_label">
+        <item quantity="one">%1$d kunjungan</item>
+        <item quantity="other">%1$d kunjungan</item>
+    </plurals>
     <string name="customers_reset_points">Reset poin</string>
     <string name="customers_spent_label">Total belanja: %1$s</string>
     <string name="categories_title">Kategori produk</string>
@@ -165,7 +171,10 @@
     <string name="mode_pro">Mode Pro (lengkap)</string>
     <string name="sales_history_title">Riwayat penjualan</string>
     <string name="repeat_last_sale">Ulangi transaksi terakhir</string>
-    <string name="repeat_ok">Transaksi terakhir dimuat (%1$d produk)</string>
+    <plurals name="repeat_ok">
+        <item quantity="one">Transaksi terakhir dimuat (%1$d produk)</item>
+        <item quantity="other">Transaksi terakhir dimuat (%1$d produk)</item>
+    </plurals>
     <string name="repeat_empty">Semua produk dari transaksi terakhir tidak tersedia lagi</string>
     <string name="repeat_none">Belum ada transaksi sebelumnya</string>
     <string name="sales_history_empty">Belum ada penjualan pada periode ini.</string>
@@ -182,7 +191,10 @@
         <item quantity="one">Pratinjau: %1$d produk siap diimpor</item>
         <item quantity="other">Pratinjau: %1$d produk siap diimpor</item>
     </plurals>
-    <string name="import_errors">%1$d baris dilewati (format tidak valid)</string>
+    <plurals name="import_errors">
+        <item quantity="one">%1$d baris dilewati (format tidak valid)</item>
+        <item quantity="other">%1$d baris dilewati (format tidak valid)</item>
+    </plurals>
     <string name="import_run">Impor sekarang</string>
     <plurals name="import_done">
         <item quantity="one">%1$d produk diimpor</item>
@@ -191,7 +203,10 @@
 
     <string name="suppliers_title">Pemasok</string>
     <string name="suppliers_total_spent">Total belanja</string>
-    <string name="suppliers_frequency">%1$d transaksi</string>
+    <plurals name="suppliers_frequency">
+        <item quantity="one">%1$d transaksi</item>
+        <item quantity="other">%1$d transaksi</item>
+    </plurals>
     <string name="suppliers_last_purchase">Terakhir: %1$s</string>
     <string name="suppliers_empty">Belum ada pembelian. Catat stok masuk untuk mulai melacak pemasok.</string>
     <string name="suppliers_entry">Pemasok</string>
@@ -300,7 +315,10 @@
     <string name="attendance_absent">Alfa</string>
     <string name="attendance_saved">Absensi tersimpan</string>
     <string name="payroll_this_month">Bulan ini</string>
-    <string name="payroll_months_ago">%1$d bulan lalu</string>
+    <plurals name="payroll_months_ago">
+        <item quantity="one">%1$d bulan lalu</item>
+        <item quantity="other">%1$d bulan lalu</item>
+    </plurals>
     <string name="payroll_kasbon">Kasbon</string>
     <string name="payroll_pay">Bayar</string>
     <string name="payroll_paid">Lunas</string>

@@ -88,9 +88,9 @@ fun CustomersScreen(
                                     Text(customer.nama, style = MaterialTheme.typography.titleMedium)
                                     Text(
                                         buildString {
-                                            append(String.format(context.getString(R.string.customers_points_label), customer.poin))
+                                            append(context.resources.getQuantityString(R.plurals.customers_points_label, if (customer.poin == 1L) 1 else 2, customer.poin))
                                             append(" · ")
-                                            append(String.format(context.getString(R.string.customers_visits_label), customer.kunjungan))
+                                            append(context.resources.getQuantityString(R.plurals.customers_visits_label, customer.kunjungan, customer.kunjungan))
                                         },
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -116,8 +116,8 @@ fun CustomersScreen(
             title = { Text(customer.nama) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(String.format(context.getString(R.string.customers_points_label), customer.poin), style = MaterialTheme.typography.titleLarge)
-                    Text(String.format(context.getString(R.string.customers_visits_label), customer.kunjungan))
+                    Text(context.resources.getQuantityString(R.plurals.customers_points_label, if (customer.poin == 1L) 1 else 2, customer.poin), style = MaterialTheme.typography.titleLarge)
+                    Text(context.resources.getQuantityString(R.plurals.customers_visits_label, customer.kunjungan, customer.kunjungan))
                     Text(String.format(context.getString(R.string.customers_spent_label), RupiahFormatter.format(customer.totalBelanja)))
                 }
             },

@@ -116,7 +116,7 @@ fun ImportProductsScreen(
                     }
                 }
                 if (state.errors.isNotEmpty()) {
-                    Text(String.format(context.getString(R.string.import_errors), state.errors.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    Text(context.resources.getQuantityString(R.plurals.import_errors, state.errors.size, state.errors.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                 }
                 Button(
                     onClick = viewModel::runImport,

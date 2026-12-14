@@ -82,7 +82,7 @@ fun SupplierScreen(
                                         color = MaterialTheme.colorScheme.primary,
                                     )
                                     Text(
-                                        String.format(context.getString(R.string.suppliers_frequency), row.purchaseCount),
+                                        context.resources.getQuantityString(R.plurals.suppliers_frequency, row.purchaseCount, row.purchaseCount),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

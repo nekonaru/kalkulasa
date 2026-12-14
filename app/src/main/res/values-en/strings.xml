@@ -148,8 +148,14 @@
     <string name="customers_title">Customers and Points</string>
     <string name="customers_search">Search customers…</string>
     <string name="customers_empty">No customers yet. Enter a customer name at the cashier to start earning points.</string>
-    <string name="customers_points_label">%1$d points</string>
-    <string name="customers_visits_label">%1$d visits</string>
+    <plurals name="customers_points_label">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="customers_visits_label">
+        <item quantity="one">%1$d visit</item>
+        <item quantity="other">%1$d visits</item>
+    </plurals>
     <string name="customers_reset_points">Reset points</string>
     <string name="customers_spent_label">Total spent: %1$s</string>
     <string name="categories_title">Product categories</string>
@@ -165,7 +171,10 @@
     <string name="mode_pro">Pro mode (full)</string>
     <string name="sales_history_title">Sales history</string>
     <string name="repeat_last_sale">Repeat last sale</string>
-    <string name="repeat_ok">Loaded previous sale (%1$d products)</string>
+    <plurals name="repeat_ok">
+        <item quantity="one">Loaded previous sale (%1$d product)</item>
+        <item quantity="other">Loaded previous sale (%1$d products)</item>
+    </plurals>
     <string name="repeat_empty">No items from the last sale are available anymore</string>
     <string name="repeat_none">No previous sale</string>
     <string name="sales_history_empty">No sales in this period yet.</string>
@@ -182,7 +191,10 @@
         <item quantity="one">Preview: %1$d product ready to import</item>
         <item quantity="other">Preview: %1$d products ready to import</item>
     </plurals>
-    <string name="import_errors">%1$d rows skipped (invalid format)</string>
+    <plurals name="import_errors">
+        <item quantity="one">%1$d row skipped (invalid format)</item>
+        <item quantity="other">%1$d rows skipped (invalid format)</item>
+    </plurals>
     <string name="import_run">Import now</string>
     <plurals name="import_done">
         <item quantity="one">%1$d product imported</item>
@@ -191,7 +203,10 @@
 
     <string name="suppliers_title">Suppliers</string>
     <string name="suppliers_total_spent">Total spent</string>
-    <string name="suppliers_frequency">%1$d purchases</string>
+    <plurals name="suppliers_frequency">
+        <item quantity="one">%1$d purchase</item>
+        <item quantity="other">%1$d purchases</item>
+    </plurals>
     <string name="suppliers_last_purchase">Last: %1$s</string>
     <string name="suppliers_empty">No purchases yet. Record stock in to start tracking suppliers.</string>
     <string name="suppliers_entry">Suppliers</string>
@@ -300,7 +315,10 @@
     <string name="attendance_absent">Absent</string>
     <string name="attendance_saved">Attendance saved</string>
     <string name="payroll_this_month">This month</string>
-    <string name="payroll_months_ago">%1$d months ago</string>
+    <plurals name="payroll_months_ago">
+        <item quantity="one">%1$d month ago</item>
+        <item quantity="other">%1$d months ago</item>
+    </plurals>
     <string name="payroll_kasbon">Advance</string>
     <string name="payroll_pay">Pay</string>
     <string name="payroll_paid">Paid</string>
