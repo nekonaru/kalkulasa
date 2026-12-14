@@ -38,6 +38,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalContext
@@ -406,7 +408,16 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
     val measuredLabels = remember(points, labelStyle, textMeasurer) {
         points.map { textMeasurer.measure(it.label, labelStyle) }
     }
-    Canvas(modifier = modifier) {
+    val context = LocalContext.current
+    val totalOmzet = remember(points) { points.sumOf { it.omzet } }
+    Canvas(
+        modifier = modifier.semantics {
+            contentDescription = context.getString(
+                R.string.trend_content_description,
+                RupiahFormatter.format(totalOmzet),
+            )
+        },
+    ) {
         val slot = size.width / points.size
         points.forEachIndexed { index, point ->
             val barWidth = slot * 0.6f

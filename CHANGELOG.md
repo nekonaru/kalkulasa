@@ -1,5 +1,21 @@
 # Changelog
 
+## v7.8.0
+
+Penyempurnaan pengujian dan aksesibilitas Kalkulasa Halus.
+
+### Fitur baru
+
+- **Shortcut Keuangan.** Pintasan launcher dan deep link `kalkulasa://finance` kini membuka tab Keuangan, melengkapi Kasir, Stok, dan Laporan.
+- **Grafik tren terbaca TalkBack.** Canvas tren memiliki content description berisi total omzet 7 hari dalam format rupiah.
+
+### Peningkatan pengujian
+
+- **Integration test penjualan dan pembatalan.** Test instrumented emulator menjalankan recordSale dengan voucher dan deposit asli, lalu membuktikan pembatalan memulihkan stok, kuota voucher, deposit pelanggan, dan menandai transaksi batal.
+- **Empat test instrumented kini hijau di dua emulator**: migrasi skema, pencarian transaksi, penjualan-pembatalan, dan smoke UI.
+- **Baseline Profile digenerate ulang**: 2.492 KB termasuk jalur grafik Beranda terbaru.
+- **Library native terverifikasi selaras 16KB.** Seluruh 12 file `.so` pada APK release lolos pemeriksaan alignment halaman 16KB untuk perangkat Android 15.
+
 ## v7.7.0
 
 Penyempurnaan semantika pencarian Kalkulasa Halus.

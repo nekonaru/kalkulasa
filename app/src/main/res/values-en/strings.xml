@@ -644,6 +644,8 @@
     <string name="shortcut_cashier">Open cashier</string>
     <string name="shortcut_stock">Open stock</string>
     <string name="shortcut_reports">Open reports</string>
+    <string name="shortcut_finance">Open finance</string>
+    <string name="trend_content_description">7-day trend chart, total revenue %1$s</string>
     <string name="kasbon_add">Add kasbon</string>
     <string name="previous_day">Previous day</string>
     <string name="next_day">Next day</string>

@@ -145,6 +145,7 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
         val tab = when (deepLink) {
             "kalkulasa://cashier" -> tabs[1]
             "kalkulasa://stock" -> tabs[2]
+            "kalkulasa://finance" -> tabs[3]
             "kalkulasa://reports" -> tabs[4]
             else -> null
         }

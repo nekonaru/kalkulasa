@@ -1,5 +1,21 @@
 # Changelog
 
+## v7.8.0
+
+Kalkulasa Smooth testing and accessibility refinement.
+
+### New features
+
+- **Finance shortcut.** The launcher shortcut and `kalkulasa://finance` deep link now open the Finance tab, completing Cashier, Stock and Reports.
+- **Trend chart is TalkBack friendly.** The trend canvas carries a content description with the 7-day revenue total in rupiah format.
+
+### Testing improvements
+
+- **Sale and cancellation integration test.** An emulator instrumented test runs a real recordSale with voucher and deposit, then proves cancellation restores stock, voucher quota and customer deposit, and marks the sale cancelled.
+- **Four instrumented tests now green on two emulators**: schema migration, transaction search, sale-cancel, and UI smoke.
+- **Baseline Profile regenerated**: 2,492 KB including the latest Home chart path.
+- **Native libraries verified 16KB aligned.** All 12 `.so` files in the release APK pass the 16KB page alignment check for Android 15 devices.
+
 ## v7.7.0
 
 Kalkulasa Smooth search semantics refinement.

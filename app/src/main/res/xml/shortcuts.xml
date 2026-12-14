@@ -25,6 +25,18 @@
             android:data="kalkulasa://stock" />
     </shortcut>
     <shortcut
+        android:shortcutId="finance"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_finance"
+        android:shortcutLongLabel="@string/shortcut_finance">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="id.kalkulasa"
+            android:targetClass="id.kalkulasa.MainActivity"
+            android:data="kalkulasa://finance" />
+    </shortcut>
+    <shortcut
         android:shortcutId="reports"
         android:enabled="true"
         android:icon="@mipmap/ic_launcher"
