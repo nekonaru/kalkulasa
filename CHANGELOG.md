@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.9.0
+
+Penyempurnaan thread kerja dan kebersihan resource Kalkulasa Halus.
+
+### Peningkatan
+
+- **Ekspor CSV DataTools keluar dari main thread.** Pembuatan CSV kini di dispatcher Default dan penulisan file di dispatcher IO, sehingga ekspor katalog besar tidak lagi membekukan UI.
+- **Resource tak terpakai dihapus.** 31 string dan 2 warna yang dilaporkan lint tidak lagi dipakai dihapus dari kedua bahasa dan colors.xml.
+- **Test instrumented pembayaran piutang dan hutang.** Piutang: pembayaran sebagian tercatat, kelebihan bayar ditolak tanpa mengubah saldo, dan pelunasan menutup penuh. Hutang: kelebihan bayar ditolak tanpa baris riwayat, pembayaran sah menulis baris `payable_payment`.
+- **Total kini enam test instrumented**, mencakup migrasi, pencarian transaksi, penjualan-pembatalan, pembayaran, dan smoke UI.
+
 ## v7.8.0
 
 Penyempurnaan pengujian dan aksesibilitas Kalkulasa Halus.

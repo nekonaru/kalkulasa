@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.9.0
+
+Kalkulasa Smooth threading and resource hygiene refinement.
+
+### Improvements
+
+- **Data Tools CSV exports leave the main thread.** CSV building now runs on the Default dispatcher and file writing on the IO dispatcher, so large catalog exports no longer freeze the UI.
+- **Unused resources removed.** 31 strings and 2 colors reported unused by lint are deleted from both languages and colors.xml.
+- **Instrumented receivable and payable payment tests.** Receivables: partial payments record, overpayment is rejected without changing the balance, and full settlement closes it. Payables: overpayment is rejected without a history row, and a valid payment writes a `payable_payment` row.
+- **Six instrumented tests in total**, covering migration, transaction search, sale-cancel, payments, and UI smoke.
+
 ## v7.8.0
 
 Kalkulasa Smooth testing and accessibility refinement.

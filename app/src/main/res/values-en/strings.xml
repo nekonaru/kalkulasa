@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kalkulasa</string>
-    <string name="tagline">Small business, everything sorted.</string>
 
     <!-- Common -->
     <string name="button_save">Save</string>
@@ -12,12 +11,10 @@
     <string name="button_confirm">Yes, continue</string>
     <string name="button_back">Back</string>
     <string name="search">Search…</string>
-    <string name="empty_generic">No data yet</string>
     <string name="loading">Loading…</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="archive">Archive</string>
     <string name="unarchive">Restore</string>
-    <string name="optional">optional</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome">Welcome to Kalkulasa</string>
@@ -30,7 +27,6 @@
     <string name="hint_initial_capital">Example: 5000000</string>
     <string name="button_start">Start using Kalkulasa</string>
     <string name="onboarding_name_required">Business name is required</string>
-    <string name="onboarding_capital_invalid">Invalid starting capital</string>
 
     <!-- Navigation -->
     <string name="nav_home">Home</string>
@@ -41,13 +37,11 @@
     <string name="nav_settings">Settings</string>
 
     <!-- Home -->
-    <string name="home_today">Today</string>
     <string name="home_greeting_morning">Good morning</string>
     <string name="home_greeting_afternoon">Good afternoon</string>
     <string name="home_greeting_evening">Good evening</string>
     <string name="home_greeting_night">Good night</string>
     <string name="home_greeting_line">Small business, everything sorted.</string>
-    <string name="product_pin">Pin to top</string>
     <string name="product_pin_dialog">Pin at the cashier (appears first)</string>
     <string name="omzet_today">Today\'s revenue</string>
     <string name="net_profit">Net profit</string>
@@ -59,7 +53,6 @@
     <string name="home_cta_sell">Record a sale</string>
 
     <!-- Cashier -->
-    <string name="cashier_title">Cashier</string>
     <string name="search_product">Search product…</string>
     <string name="cart">Cart</string>
     <string name="cart_empty">Cart is empty. Pick products to sell.</string>
@@ -85,14 +78,12 @@
     <string name="error_backup_unreadable">Backup file could not be read</string>
     <string name="button_pay">Save sale</string>
     <string name="sale_saved">Sale saved</string>
-    <string name="sale_insufficient_stock">%1$s stock is not enough (%2$s left)</string>
     <string name="sale_cancelled">Transaction cancelled, stock restored</string>
     <string name="today_transactions">Today\'s transactions</string>
     <string name="cancel_sale">Cancel</string>
     <string name="cancel_sale_confirm">Cancel this transaction? Stock will be restored.</string>
 
     <!-- Stock -->
-    <string name="stock_title">Stock</string>
     <string name="tab_products">Products</string>
     <string name="tab_stock_in">Stock In</string>
     <string name="tab_history">History</string>
@@ -101,18 +92,14 @@
     <string name="product_name">Product name</string>
     <string name="product_category">Category</string>
     <string name="product_unit">Unit</string>
-    <string name="unit_pcs">pcs</string>
     <string name="product_barcode">Barcode</string>
     <string name="product_buy_price">Buy price</string>
     <string name="product_sell_price">Sell price</string>
     <string name="product_initial_stock">Initial stock</string>
     <string name="product_min_stock">Minimum stock</string>
-    <string name="product_active">Active</string>
     <string name="product_archived">Archived</string>
     <string name="product_empty">No products yet. Add your first product.</string>
     <string name="product_empty_title">No products yet</string>
-    <string name="low_stock">Low stock</string>
-    <string name="in_stock">In stock</string>
     <string name="stock_in_title">Stock in</string>
     <string name="stock_in_supplier">Supplier (optional)</string>
     <string name="stock_in_qty">Quantity in</string>
@@ -134,19 +121,14 @@
     <string name="movement_adjustment">Adjustment</string>
     <string name="movement_return">Return</string>
     <string name="history_empty">No stock movements yet</string>
-    <string name="qty_pieces">%1$s %2$s</string>
 
     <!-- Finance -->
-    <string name="finance_title">Finance</string>
     <string name="cash_balance">Cash balance</string>
     <string name="add_capital">Add capital</string>
     <string name="add_private_draw">Private draw</string>
     <string name="add_expense">Record expense</string>
     <string name="expense_category">Expense category</string>
-    <string name="expense_listrik">Electricity</string>
-    <string name="expense_sewa">Rent</string>
     <string name="expense_gaji">Salary</string>
-    <string name="expense_transportasi">Transport</string>
     <string name="expense_lainnya">Other</string>
     <string name="amount">Amount (Rp)</string>
     <string name="note">Note</string>
@@ -158,7 +140,6 @@
     <string name="entry_private_draw">Private draw</string>
     <string name="entry_expense">Expense</string>
     <string name="entry_purchase">Stock purchase</string>
-    <string name="entry_sale">Sale</string>
     <string name="supplier_period_year">12 months</string>
     <string name="supplier_unknown">No supplier</string>
 
@@ -223,7 +204,6 @@
     <string name="piutang_note_hint">Note (optional)</string>
     <string name="piutang_due_date">Due date (optional, days)</string>
     <string name="piutang_added">Debt recorded</string>
-    <string name="piutang_paid_full">Debt fully paid!</string>
 
     <string name="health_title">Business health</string>
     <string name="health_details">Score details</string>
@@ -318,7 +298,6 @@
     <string name="payroll_kasbon">Advance</string>
     <string name="payroll_pay">Pay</string>
     <string name="payroll_paid">Paid</string>
-    <string name="payroll_pay_title">Pay salary</string>
     <string name="payroll_empty">No payroll data yet. Add employees and attendance first.</string>
     <string name="salary_paid">Salary paid and recorded as an expense</string>
     <!-- Accounts payable -->
@@ -362,9 +341,6 @@
     <string name="balance_payables">Supplier payables</string>
     <string name="balance_capital">Net capital</string>
     <string name="balance_retained">Retained earnings</string>
-    <string name="balance_balanced">Balance sheet is balanced</string>
-    <string name="balance_unbalanced">Balance sheet is not balanced</string>
-    <string name="balance_difference">Difference</string>
     <string name="cash_modal">Capital in</string>
     <string name="cash_prive">Owner drawings</string>
     <string name="cash_sales">Cash sales</string>
@@ -391,18 +367,15 @@
     <!-- Percentage discount, point redemption and sales targets -->
     <string name="discount_mode_rupiah">Rupiah</string>
     <string name="discount_mode_percent">Percent</string>
-    <string name="loyalty_points">Customer points</string>
     <string name="loyalty_points_available">Available points: %1$d</string>
     <string name="redeem_points">Redeem points</string>
     <string name="redeem_points_hint">Number of points to redeem</string>
-    <string name="points_discount">Points discount</string>
     <string name="points_insufficient">Customer has not enough points</string>
     <string name="target_title">Sales Targets</string>
     <string name="target_daily">Daily target</string>
     <string name="target_monthly">Monthly target</string>
     <string name="target_daily_progress">Daily: %1$s of %2$s</string>
     <string name="target_monthly_progress">Monthly: %1$s of %2$s</string>
-    <string name="target_none">No target set</string>
     <string name="insufficient_payment">Tendered amount is less than the total</string>
     <string name="split_payment_invalid">Second payment amount is invalid</string>
     <!-- Barcode scan and bulk stock take -->
@@ -461,7 +434,6 @@
     <string name="attendance_report_title">Attendance Report</string>
     <string name="attendance_report_open">Attendance Report</string>
     <string name="attendance_report_empty">No attendance in this period.</string>
-    <string name="attendance_report_employee">Employee</string>
     <string name="attendance_report_days">Days present</string>
     <string name="attendance_report_wage">Total wage</string>
     <string name="receipt_payment_label">Paid:</string>
@@ -478,7 +450,6 @@
     <string name="entity_business_profile">Business profile</string>
     <string name="entity_sales_target">Sales target</string>
     <string name="entity_payment">Debt payment</string>
-    <string name="aging_no_due">No due date</string>
     <string name="voucher_code">Voucher code</string>
     <string name="voucher_invalid">Invalid voucher code</string>
     <string name="voucher_discount">Voucher discount</string>
@@ -580,7 +551,6 @@
     <string name="split_method">Second payment method</string>
     <string name="split_amount">Second payment amount</string>
     <string name="deposit_use">Use deposit</string>
-    <string name="receipt_58">58 mm receipt</string>
     <string name="gudang_lanjutan_title">Expiry and Price History</string>
     <string name="gudang_lanjutan_open">Expiry and Prices</string>
     <string name="expiry_title">Expiry</string>
@@ -596,7 +566,6 @@
     <string name="segment_empty">No matching customers.</string>
     <string name="broadcast_message">Broadcast message</string>
     <string name="broadcast_send">Send broadcast</string>
-    <string name="quick_sale">Quick sale</string>
     <string name="line_discount">Line discount</string>
     <string name="shift_pro_title">Shifts and Overtime</string>
     <string name="shift_pro_open">Shifts and Overtime</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kalkulasa</string>
-    <string name="tagline">Usaha kecil, semua urusan beres.</string>
 
     <!-- Umum -->
     <string name="button_save">Simpan</string>
@@ -12,12 +11,10 @@
     <string name="button_confirm">Ya, lanjutkan</string>
     <string name="button_back">Kembali</string>
     <string name="search">Cari…</string>
-    <string name="empty_generic">Belum ada data</string>
     <string name="loading">Memuat…</string>
     <string name="error_generic">Terjadi kesalahan. Coba lagi.</string>
     <string name="archive">Arsipkan</string>
     <string name="unarchive">Kembalikan</string>
-    <string name="optional">opsional</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome">Selamat datang di Kalkulasa</string>
@@ -30,7 +27,6 @@
     <string name="hint_initial_capital">Contoh: 5000000</string>
     <string name="button_start">Mulai pakai Kalkulasa</string>
     <string name="onboarding_name_required">Nama usaha wajib diisi</string>
-    <string name="onboarding_capital_invalid">Modal awal tidak valid</string>
 
     <!-- Navigasi -->
     <string name="nav_home">Beranda</string>
@@ -41,13 +37,11 @@
     <string name="nav_settings">Pengaturan</string>
 
     <!-- Beranda -->
-    <string name="home_today">Hari ini</string>
     <string name="home_greeting_morning">Selamat pagi</string>
     <string name="home_greeting_afternoon">Selamat siang</string>
     <string name="home_greeting_evening">Selamat sore</string>
     <string name="home_greeting_night">Selamat malam</string>
     <string name="home_greeting_line">Usaha kecil, semua urusan beres.</string>
-    <string name="product_pin">Sematkan ke atas</string>
     <string name="product_pin_dialog">Sematkan di kasir (muncul paling atas)</string>
     <string name="omzet_today">Omzet hari ini</string>
     <string name="net_profit">Untung bersih</string>
@@ -59,7 +53,6 @@
     <string name="home_cta_sell">Catat penjualan</string>
 
     <!-- Kasir -->
-    <string name="cashier_title">Kasir</string>
     <string name="search_product">Cari produk atau scan nama…</string>
     <string name="cart">Keranjang</string>
     <string name="cart_empty">Keranjang masih kosong. Pilih produk untuk dijual.</string>
@@ -85,14 +78,12 @@
     <string name="error_backup_unreadable">File backup tidak bisa dibaca</string>
     <string name="button_pay">Simpan penjualan</string>
     <string name="sale_saved">Penjualan tersimpan</string>
-    <string name="sale_insufficient_stock">Stok %1$s tidak cukup (sisa %2$s)</string>
     <string name="sale_cancelled">Transaksi dibatalkan, stok dikembalikan</string>
     <string name="today_transactions">Transaksi hari ini</string>
     <string name="cancel_sale">Batalkan</string>
     <string name="cancel_sale_confirm">Batalkan transaksi ini? Stok akan dikembalikan.</string>
 
     <!-- Stok -->
-    <string name="stock_title">Stok</string>
     <string name="tab_products">Produk</string>
     <string name="tab_stock_in">Stok Masuk</string>
     <string name="tab_history">Riwayat</string>
@@ -101,18 +92,14 @@
     <string name="product_name">Nama produk</string>
     <string name="product_category">Kategori</string>
     <string name="product_unit">Satuan</string>
-    <string name="unit_pcs">pcs</string>
     <string name="product_barcode">Barcode</string>
     <string name="product_buy_price">Harga beli</string>
     <string name="product_sell_price">Harga jual</string>
     <string name="product_initial_stock">Stok awal</string>
     <string name="product_min_stock">Stok minimum</string>
-    <string name="product_active">Aktif</string>
     <string name="product_archived">Diarsipkan</string>
     <string name="product_empty">Belum ada produk. Tambahkan produk pertama kamu.</string>
     <string name="product_empty_title">Produk masih kosong</string>
-    <string name="low_stock">Stok menipis</string>
-    <string name="in_stock">Stok tersedia</string>
     <string name="stock_in_title">Stok masuk</string>
     <string name="stock_in_supplier">Pemasok (opsional)</string>
     <string name="stock_in_qty">Jumlah masuk</string>
@@ -134,19 +121,14 @@
     <string name="movement_adjustment">Penyesuaian</string>
     <string name="movement_return">Retur</string>
     <string name="history_empty">Belum ada pergerakan stok</string>
-    <string name="qty_pieces">%1$s %2$s</string>
 
     <!-- Keuangan -->
-    <string name="finance_title">Keuangan</string>
     <string name="cash_balance">Saldo kas</string>
     <string name="add_capital">Tambah modal</string>
     <string name="add_private_draw">Prive (ambil uang pribadi)</string>
     <string name="add_expense">Catat pengeluaran</string>
     <string name="expense_category">Kategori pengeluaran</string>
-    <string name="expense_listrik">Listrik</string>
-    <string name="expense_sewa">Sewa</string>
     <string name="expense_gaji">Gaji</string>
-    <string name="expense_transportasi">Transportasi</string>
     <string name="expense_lainnya">Lainnya</string>
     <string name="amount">Nominal (Rp)</string>
     <string name="note">Catatan</string>
@@ -158,7 +140,6 @@
     <string name="entry_private_draw">Prive</string>
     <string name="entry_expense">Pengeluaran</string>
     <string name="entry_purchase">Pembelian stok</string>
-    <string name="entry_sale">Penjualan</string>
     <string name="supplier_period_year">12 bulan</string>
     <string name="supplier_unknown">Tanpa pemasok</string>
 
@@ -223,7 +204,6 @@
     <string name="piutang_note_hint">Catatan (opsional)</string>
     <string name="piutang_due_date">Jatuh tempo (opsional, hari)</string>
     <string name="piutang_added">Utang tercatat</string>
-    <string name="piutang_paid_full">Piutang lunas sepenuhnya!</string>
 
     <string name="health_title">Kesehatan usaha</string>
     <string name="health_details">Rincian skor</string>
@@ -318,7 +298,6 @@
     <string name="payroll_kasbon">Kasbon</string>
     <string name="payroll_pay">Bayar</string>
     <string name="payroll_paid">Lunas</string>
-    <string name="payroll_pay_title">Bayar gaji</string>
     <string name="payroll_empty">Belum ada data gaji. Tambah karyawan dan absen dulu.</string>
     <string name="salary_paid">Gaji dibayar dan tercatat di pengeluaran</string>
     <!-- Hutang usaha (accounts payable) -->
@@ -362,9 +341,6 @@
     <string name="balance_payables">Hutang usaha</string>
     <string name="balance_capital">Modal bersih</string>
     <string name="balance_retained">Laba ditahan</string>
-    <string name="balance_balanced">Neraca seimbang</string>
-    <string name="balance_unbalanced">Neraca tidak seimbang</string>
-    <string name="balance_difference">Selisih</string>
     <string name="cash_modal">Modal masuk</string>
     <string name="cash_prive">Prive pemilik</string>
     <string name="cash_sales">Penjualan tunai</string>
@@ -391,18 +367,15 @@
     <!-- Diskon persen, penukaran poin dan target penjualan -->
     <string name="discount_mode_rupiah">Rupiah</string>
     <string name="discount_mode_percent">Persen</string>
-    <string name="loyalty_points">Poin pelanggan</string>
     <string name="loyalty_points_available">Poin tersedia: %1$d</string>
     <string name="redeem_points">Tukar poin</string>
     <string name="redeem_points_hint">Jumlah poin yang ditukar</string>
-    <string name="points_discount">Potongan poin</string>
     <string name="points_insufficient">Poin pelanggan tidak cukup</string>
     <string name="target_title">Target Penjualan</string>
     <string name="target_daily">Target harian</string>
     <string name="target_monthly">Target bulanan</string>
     <string name="target_daily_progress">Harian: %1$s dari %2$s</string>
     <string name="target_monthly_progress">Bulanan: %1$s dari %2$s</string>
-    <string name="target_none">Belum ada target</string>
     <string name="insufficient_payment">Uang bayar kurang dari total</string>
     <string name="split_payment_invalid">Nominal pembayaran kedua tidak valid</string>
     <!-- Scan barcode dan opname massal -->
@@ -461,7 +434,6 @@
     <string name="attendance_report_title">Laporan Absensi</string>
     <string name="attendance_report_open">Laporan Absensi</string>
     <string name="attendance_report_empty">Belum ada absensi pada periode ini.</string>
-    <string name="attendance_report_employee">Karyawan</string>
     <string name="attendance_report_days">Hari hadir</string>
     <string name="attendance_report_wage">Total upah</string>
     <string name="receipt_payment_label">Bayar:</string>
@@ -478,7 +450,6 @@
     <string name="entity_business_profile">Profil usaha</string>
     <string name="entity_sales_target">Target penjualan</string>
     <string name="entity_payment">Pembayaran hutang</string>
-    <string name="aging_no_due">Tanpa jatuh tempo</string>
     <string name="voucher_code">Kode voucher</string>
     <string name="voucher_invalid">Kode voucher tidak valid</string>
     <string name="voucher_discount">Diskon voucher</string>
@@ -580,7 +551,6 @@
     <string name="split_method">Metode bayar kedua</string>
     <string name="split_amount">Nominal metode kedua</string>
     <string name="deposit_use">Pakai deposit</string>
-    <string name="receipt_58">Struk 58 mm</string>
     <string name="gudang_lanjutan_title">Expiry dan Riwayat Harga</string>
     <string name="gudang_lanjutan_open">Expiry dan Harga</string>
     <string name="expiry_title">Kedaluwarsa</string>
@@ -596,7 +566,6 @@
     <string name="segment_empty">Tidak ada pelanggan yang cocok.</string>
     <string name="broadcast_message">Pesan broadcast</string>
     <string name="broadcast_send">Kirim broadcast</string>
-    <string name="quick_sale">Jual cepat</string>
     <string name="line_discount">Diskon item</string>
     <string name="shift_pro_title">Shift dan Lembur</string>
     <string name="shift_pro_open">Shift dan Lembur</string>

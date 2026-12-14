@@ -13,11 +13,13 @@ import id.kalkulasa.domain.repository.PayableRepository
 import id.kalkulasa.domain.repository.ProductRepository
 import id.kalkulasa.domain.repository.SearchRepository
 import id.kalkulasa.domain.repository.SaleRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
 
@@ -39,10 +41,12 @@ class DataToolsViewModel @Inject constructor(
     fun exportProducts() {
         viewModelScope.launch {
             val rows = productRepository.observeAll("").first()
-            val csv = buildString {
-                appendLine("nama,satuan,harga_beli,harga_jual,stok,stok_minimum,barcode,lokasi")
-                rows.forEach { p ->
-                    appendLine(listOf(p.nama, p.satuan, p.hargaBeliRata2, p.hargaJual, p.stok, p.stokMinimum, p.barcode ?: "", p.lokasi ?: "").joinToString(",") { csvCell(it.toString()) })
+            val csv = withContext(Dispatchers.Default) {
+                buildString {
+                    appendLine("nama,satuan,harga_beli,harga_jual,stok,stok_minimum,barcode,lokasi")
+                    rows.forEach { p ->
+                        appendLine(listOf(p.nama, p.satuan, p.hargaBeliRata2, p.hargaJual, p.stok, p.stokMinimum, p.barcode ?: "", p.lokasi ?: "").joinToString(",") { csvCell(it.toString()) })
+                    }
                 }
             }
             shareCsv("kalkulasa-produk.csv", csv)
@@ -52,10 +56,12 @@ class DataToolsViewModel @Inject constructor(
     fun exportCustomers() {
         viewModelScope.launch {
             val rows = customerRepository.observeAll().first()
-            val csv = buildString {
-                appendLine("nama,poin,kunjungan,total_belanja,tag,catatan")
-                rows.forEach { c ->
-                    appendLine(listOf(c.nama, c.poin, c.kunjungan, c.totalBelanja, c.tag ?: "", c.catatan ?: "").joinToString(",") { csvCell(it.toString()) })
+            val csv = withContext(Dispatchers.Default) {
+                buildString {
+                    appendLine("nama,poin,kunjungan,total_belanja,tag,catatan")
+                    rows.forEach { c ->
+                        appendLine(listOf(c.nama, c.poin, c.kunjungan, c.totalBelanja, c.tag ?: "", c.catatan ?: "").joinToString(",") { csvCell(it.toString()) })
+                    }
                 }
             }
             shareCsv("kalkulasa-pelanggan.csv", csv)
@@ -65,10 +71,12 @@ class DataToolsViewModel @Inject constructor(
     fun exportPayables() {
         viewModelScope.launch {
             val rows = payableRepository.observeAll().first()
-            val csv = buildString {
-                appendLine("pemasok,nominal,terbayar,sisa,jatuh_tempo")
-                rows.forEach { p ->
-                    appendLine(listOf(p.pemasok, p.nominal, p.terbayar, p.sisa, p.jatuhTempo ?: "").joinToString(",") { csvCell(it.toString()) })
+            val csv = withContext(Dispatchers.Default) {
+                buildString {
+                    appendLine("pemasok,nominal,terbayar,sisa,jatuh_tempo")
+                    rows.forEach { p ->
+                        appendLine(listOf(p.pemasok, p.nominal, p.terbayar, p.sisa, p.jatuhTempo ?: "").joinToString(",") { csvCell(it.toString()) })
+                    }
                 }
             }
             shareCsv("kalkulasa-hutang.csv", csv)
@@ -87,11 +95,13 @@ class DataToolsViewModel @Inject constructor(
 
     private fun csvCell(value: String): String = "\"${value.replace("\"", "\"\"")}\""
 
-    private fun shareCsv(name: String, csv: String) {
-        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, name)
-        file.writeBytes(csv.toByteArray(Charsets.UTF_8))
-        val uri: Uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    private suspend fun shareCsv(name: String, csv: String) {
+        val uri: Uri = withContext(Dispatchers.IO) {
+            val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+            val file = File(dir, name)
+            file.writeBytes(csv.toByteArray(Charsets.UTF_8))
+            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        }
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/csv"
             putExtra(Intent.EXTRA_STREAM, uri)
