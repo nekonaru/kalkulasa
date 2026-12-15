@@ -1,5 +1,20 @@
 # Changelog
 
+## v8.4.0
+
+Penutup rangkaian Kalkulasa Hidup: detail produk, undo, migrasi field, dan screenshot test.
+
+### Fitur baru
+
+- **Detail produk sebagai bottom sheet.** Ketuk produk di Stok kini membuka sheet berisi stok, stok minimum, harga beli/jual/grosir, dan barcode, dengan aksi Ubah, Stok masuk, dan Arsipkan/Kembalikan.
+- **Undo arsip produk.** Mengarsipkan atau mengembalikan produk menampilkan snackbar dengan aksi Urungkan yang mengembalikan status semula.
+- **Screenshot test komponen.** Roborazzi merekam StatCard terang/gelap dan susunan field bersama sebagai PNG referensi di `src/test/screenshots`, diverifikasi pada setiap unit test. Test memakai Application stub agar SQLCipher produksi tidak termuat di JVM.
+- **Baseline Profile digenerate ulang lewat Gradle Managed Device**: 2.464 KB termasuk kode detail produk dan field bersama terbaru.
+
+### Peningkatan
+
+- **AmountField bermigrasi lebih luas.** Field harga beli, harga jual, dan harga grosir pada dialog produk kini memakai komponen bersama yang sama seperti Keuangan, Piutang, dan Hutang.
+
 ## v8.3.0
 
 Fase penutup Kalkulasa Hidup: test alur lengkap dan generate profil yang dapat direproduksi.

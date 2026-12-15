@@ -14,6 +14,11 @@
     <string name="loading">Memuat…</string>
     <string name="error_generic">Terjadi kesalahan. Coba lagi.</string>
     <string name="archive">Arsipkan</string>
+    <string name="undo_action">Urungkan</string>
+    <string name="product_archive_undo_message">%1$s diarsipkan</string>
+    <string name="product_unarchive_undo_message">%1$s dikembalikan</string>
+    <string name="product_stock_label">Stok</string>
+    <string name="product_min_stock_label">Stok minimum</string>
     <string name="unarchive">Kembalikan</string>
 
     <!-- Onboarding -->

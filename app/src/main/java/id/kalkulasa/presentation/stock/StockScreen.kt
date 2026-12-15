@@ -36,10 +36,15 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -62,7 +67,9 @@ import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.Product
 import id.kalkulasa.domain.model.StockMovementType
+import id.kalkulasa.presentation.component.AmountField
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.LabeledValueRow
 import id.kalkulasa.presentation.component.SearchField
 import id.kalkulasa.presentation.theme.Rugi
 import kotlinx.coroutines.flow.collectLatest
@@ -85,6 +92,25 @@ fun StockScreen(
     var selectedTab by remember { mutableStateOf(0) }
     var editingProduct by remember { mutableStateOf<Product?>(null) }
     var showAddProduct by remember { mutableStateOf(false) }
+    var undoProduct by remember { mutableStateOf<Product?>(null) }
+
+    LaunchedEffect(undoProduct) {
+        val product = undoProduct ?: return@LaunchedEffect
+        val messageRes = if (product.diarsipkan) {
+            R.string.product_unarchive_undo_message
+        } else {
+            R.string.product_archive_undo_message
+        }
+        val result = snackbar.showSnackbar(
+            message = context.getString(messageRes, product.nama),
+            actionLabel = context.getString(R.string.undo_action),
+            duration = SnackbarDuration.Short,
+        )
+        if (result == SnackbarResult.ActionPerformed) {
+            viewModel.setArchived(product.id, product.diarsipkan)
+        }
+        undoProduct = null
+    }
 
     LaunchedEffect(Unit) {
         viewModel.events.collectLatest { event ->
@@ -126,7 +152,11 @@ fun StockScreen(
                     products = products,
                     onQueryChange = viewModel::onQueryChange,
                     onEdit = { editingProduct = it },
-                    onToggleArchive = { viewModel.setArchived(it.id, !it.diarsipkan) },
+                    onOpenStockEntry = { selectedTab = 1 },
+                    onToggleArchive = { product ->
+                        viewModel.setArchived(product.id, !product.diarsipkan)
+                        undoProduct = product
+                    },
                     onOpenRestock = onOpenRestock,
                     onOpenCategories = onOpenCategories,
                     onOpenImport = onOpenImport,
@@ -170,6 +200,7 @@ private fun ProductsTab(
     products: List<Product>,
     onQueryChange: (String) -> Unit,
     onEdit: (Product) -> Unit,
+    onOpenStockEntry: () -> Unit,
     onToggleArchive: (Product) -> Unit,
     onOpenRestock: () -> Unit,
     onOpenCategories: () -> Unit,
@@ -177,6 +208,7 @@ private fun ProductsTab(
     onOpenOpname: () -> Unit,
 ) {
     val context = LocalContext.current
+    var detailProduct by remember { mutableStateOf<Product?>(null) }
     Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SearchField(
             value = query,
@@ -199,7 +231,7 @@ private fun ProductsTab(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(products, key = { it.id }) { product ->
                     Card(
-                        modifier = Modifier.fillMaxWidth().clickable { onEdit(product) },
+                        modifier = Modifier.fillMaxWidth().clickable { detailProduct = product },
                         colors = CardDefaults.cardColors(
                             containerColor = if (product.diarsipkan) {
                                 MaterialTheme.colorScheme.surfaceVariant
@@ -232,6 +264,76 @@ private fun ProductsTab(
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+
+    detailProduct?.let { product ->
+        ModalBottomSheet(
+            onDismissRequest = { detailProduct = null },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(product.nama, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                if (product.diarsipkan) {
+                    Text(context.getString(R.string.product_archived), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
+                }
+                LabeledValueRow(
+                    context.getString(R.string.product_stock_label),
+                    "${DateFormatter.formatQty(product.stok)} ${product.satuan}",
+                )
+                LabeledValueRow(
+                    context.getString(R.string.product_min_stock_label),
+                    "${DateFormatter.formatQty(product.stokMinimum)} ${product.satuan}",
+                )
+                LabeledValueRow(
+                    context.getString(R.string.product_buy_price),
+                    RupiahFormatter.format(product.hargaBeliRata2),
+                )
+                LabeledValueRow(
+                    context.getString(R.string.product_sell_price),
+                    RupiahFormatter.format(product.hargaJual),
+                )
+                if (product.hargaGrosir > 0L) {
+                    LabeledValueRow(
+                        context.getString(R.string.product_wholesale_price),
+                        RupiahFormatter.format(product.hargaGrosir),
+                    )
+                }
+                product.barcode?.let { barcode ->
+                    LabeledValueRow("Barcode", barcode)
+                }
+                Button(
+                    onClick = {
+                        detailProduct = null
+                        onEdit(product)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(context.getString(R.string.edit_product)) }
+                if (!product.diarsipkan) {
+                    OutlinedButton(
+                        onClick = {
+                            detailProduct = null
+                            onOpenStockEntry()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(context.getString(R.string.stock_in_title)) }
+                }
+                TextButton(
+                    onClick = {
+                        detailProduct = null
+                        onToggleArchive(product)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        context.getString(if (product.diarsipkan) R.string.unarchive else R.string.archive),
+                        color = if (product.diarsipkan) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    )
                 }
             }
         }
@@ -455,10 +557,10 @@ private fun ProductFormDialog(
                     OutlinedTextField(barcode, { barcode = it }, label = { Text(context.getString(R.string.product_barcode)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 }
                 item {
-                    OutlinedTextField(hargaBeli, { hargaBeli = it.filter(Char::isDigit) }, label = { Text(context.getString(R.string.product_buy_price)) }, singleLine = true, prefix = { Text("Rp ") }, modifier = Modifier.fillMaxWidth())
+                    AmountField(hargaBeli, { hargaBeli = it }, context.getString(R.string.product_buy_price))
                 }
                 item {
-                    OutlinedTextField(hargaJual, { hargaJual = it.filter(Char::isDigit) }, label = { Text(context.getString(R.string.product_sell_price)) }, singleLine = true, prefix = { Text("Rp ") }, modifier = Modifier.fillMaxWidth())
+                    AmountField(hargaJual, { hargaJual = it }, context.getString(R.string.product_sell_price))
                 }
                 if (initial == null) {
                     item {
@@ -469,7 +571,7 @@ private fun ProductFormDialog(
                     OutlinedTextField(stokMinimum, { stokMinimum = it.filter { c -> c.isDigit() || c == ',' || c == '.' } }, label = { Text(context.getString(R.string.product_min_stock)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 }
                 item {
-                    OutlinedTextField(hargaGrosir, { hargaGrosir = it.filter(Char::isDigit) }, label = { Text(context.getString(R.string.product_wholesale_price)) }, singleLine = true, prefix = { Text("Rp ") }, modifier = Modifier.fillMaxWidth())
+                    AmountField(hargaGrosir, { hargaGrosir = it }, context.getString(R.string.product_wholesale_price))
                 }
                 item {
                     OutlinedTextField(qtyGrosir, { qtyGrosir = it.filter { c -> c.isDigit() || c == ',' || c == '.' } }, label = { Text(context.getString(R.string.product_wholesale_qty)) }, singleLine = true, modifier = Modifier.fillMaxWidth())

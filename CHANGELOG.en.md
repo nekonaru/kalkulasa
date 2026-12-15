@@ -1,5 +1,20 @@
 # Changelog
 
+## v8.4.0
+
+Closing release of Kalkulasa Alive: product detail, undo, field migration, and screenshot tests.
+
+### New features
+
+- **Product detail as a bottom sheet.** Tapping a product in Stock now opens a sheet with stock, minimum stock, buy/sell/wholesale prices, and barcode, with Edit, Stock in, and Archive/Restore actions.
+- **Product archive undo.** Archiving or restoring a product shows a snackbar with an Undo action that restores the previous state.
+- **Component screenshot tests.** Roborazzi records light/dark StatCards and the shared fields layout as reference PNGs under `src/test/screenshots`, verified on every unit test run. Tests use a stub Application so production SQLCipher never loads on the JVM.
+- **Baseline Profile regenerated via Gradle Managed Device**: 2,464 KB including the latest product detail and shared field code, shipped in the release APK.
+
+### Improvements
+
+- **AmountField migration widened.** Buy price, sell price, and wholesale price fields in the product dialog now use the same shared component as Finance, Receivables, and Payables.
+
 ## v8.3.0
 
 Closing phase of Kalkulasa Alive: full-flow tests and reproducible profile generation.
