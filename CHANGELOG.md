@@ -1,5 +1,22 @@
 # Changelog
 
+## v9.0.0
+
+Fase 1 Kalkulasa Hidup dan Halus: identitas visual dan koreografi motion.
+
+### Fitur baru
+
+- **Skeleton loading.** Daftar kini memakai baris placeholder berdenyut mengikuti tema (`KalkulasaSkeletonList`), statis saat reduced motion aktif.
+- **Grafik tren dapat disentuh.** Ketuk kolom untuk memilih hari, kolom terpilih disorot, dan ringkasan hari terpilih tampil di bawah grafik sekaligus menjadi deskripsi TalkBack-nya.
+- **Donut beranimasi.** Komposisi pengeluaran menyapu masuk saat periode berubah, langsung tampil penuh dalam reduced motion.
+
+### Peningkatan
+
+- **Angka tabular di semua gaya teks.** Nominal dan hitungan tidak lagi bergoyang lebarnya saat berubah.
+- **State bersama di Beranda dan Riwayat.** Error Beranda memakai `KalkulasaErrorState`, chips memakai komponen katalog, dan loading awal riwayat memakai skeleton.
+- **Bar chart Laporan dapat disentuh** dengan ringkasan nilai titik terpilih.
+- **Empty state berilustrasi cincin konsentris** dari warna tema.
+
 ## v8.4.0
 
 Penutup rangkaian Kalkulasa Hidup: detail produk, undo, migrasi field, dan screenshot test.

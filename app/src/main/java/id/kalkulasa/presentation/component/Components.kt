@@ -4,8 +4,11 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -32,11 +36,14 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
@@ -342,6 +349,41 @@ fun KalkulasaChipRow(modifier: Modifier = Modifier, content: @Composable () -> U
     )
 }
 
+/** Pulsing placeholder rows while a list loads. Static under reduced motion. */
+@Composable
+fun KalkulasaSkeletonList(rows: Int = 3, modifier: Modifier = Modifier) {
+    val reduced = rememberReducedMotion()
+    val alpha = if (reduced) {
+        0.5f
+    } else {
+        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
+        val animated by transition.animateFloat(
+            initialValue = 0.45f,
+            targetValue = 1f,
+            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                animation = tween(KalkulasaMotion.long),
+                repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
+            ),
+            label = "skeletonAlpha",
+        )
+        animated
+    }
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(KalkulasaSpacing.md),
+    ) {
+        repeat(rows) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(72.dp)
+                    .clip(MaterialTheme.shapes.large)
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha)),
+            )
+        }
+    }
+}
+
 /** Centered loading placeholder with the theme progress indicator. */
 @Composable
 fun KalkulasaLoadingState(modifier: Modifier = Modifier) {
@@ -373,8 +415,23 @@ fun KalkulasaBarsChart(
             progress.animateTo(1f, tween(KalkulasaMotion.long))
         }
     }
+    var selectedIndex by remember(points) {
+        androidx.compose.runtime.mutableStateOf<Int?>(null)
+    }
+    val effectiveIndex = selectedIndex ?: points.lastIndex
+    val secondary = MaterialTheme.colorScheme.secondary
+    Column(modifier = modifier) {
     Canvas(
-        modifier = modifier.semantics { this.contentDescription = contentDescription },
+        modifier = Modifier.fillMaxWidth().height(150.dp).semantics {
+            this.contentDescription = contentDescription
+        }.pointerInput(points) {
+            detectTapGestures { offset ->
+                val slot = size.width / points.size
+                if (slot > 0f) {
+                    selectedIndex = (offset.x / slot).toInt().coerceIn(points.indices)
+                }
+            }
+        },
     ) {
         val slot = size.width / points.size
         points.forEachIndexed { index, (label, value) ->
@@ -382,7 +439,7 @@ fun KalkulasaBarsChart(
             val left = index * slot + (slot - barWidth) / 2
             val barHeight = (value.toFloat() / maxValue) * (size.height * 0.78f) * progress.value
             drawRoundRect(
-                color = primary,
+                color = if (index == effectiveIndex) secondary else primary,
                 topLeft = androidx.compose.ui.geometry.Offset(left, size.height - barHeight - 24f),
                 size = androidx.compose.ui.geometry.Size(barWidth, barHeight),
                 cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f),
@@ -401,6 +458,14 @@ fun KalkulasaBarsChart(
             }
         }
     }
+    val selected = points[effectiveIndex]
+    Text(
+        "${selected.first} · ${id.kalkulasa.core.util.RupiahFormatter.format(selected.second)}",
+        style = MaterialTheme.typography.bodySmall,
+        color = muted,
+        modifier = Modifier.padding(top = KalkulasaSpacing.xs),
+    )
+    }
 }
 
 /** Donut composition chart with a legend. Zero or empty input draws nothing. */
@@ -416,6 +481,15 @@ fun KalkulasaDonutChart(
         Color(0xFF0F4C5C), Color(0xFFF5A623), Color(0xFF2E7D32), Color(0xFFC05621),
         Color(0xFF1565C0), Color(0xFF6A1B9A), Color(0xFFAD1457), Color(0xFF607D8B),
     )
+    val progress = remember(items) { androidx.compose.animation.core.Animatable(0f) }
+    val reducedMotion = rememberReducedMotion()
+    androidx.compose.runtime.LaunchedEffect(items) {
+        if (reducedMotion) {
+            progress.snapTo(1f)
+        } else {
+            progress.animateTo(1f, tween(KalkulasaMotion.long))
+        }
+    }
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -428,7 +502,7 @@ fun KalkulasaDonutChart(
         ) {
             var startAngle = -90f
             items.forEachIndexed { index, (_, value) ->
-                val sweep = value.toFloat() / total.toFloat() * 360f
+                val sweep = value.toFloat() / total.toFloat() * 360f * progress.value
                 drawArc(
                     color = palette[index % palette.size],
                     startAngle = startAngle,

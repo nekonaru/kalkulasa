@@ -54,7 +54,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.usecase.BackupReminderUseCase
+import id.kalkulasa.presentation.component.KalkulasaChipRow
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaErrorState
+import id.kalkulasa.presentation.component.KalkulasaFilterChip
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
 import id.kalkulasa.presentation.component.StatCard
@@ -93,12 +96,10 @@ fun HomeScreen(
     ) {
         if (state.error) {
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                    Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(context.getString(R.string.error_generic), color = MaterialTheme.colorScheme.onErrorContainer)
-                        TextButton(onClick = viewModel::refresh) { Text(context.getString(R.string.button_retry)) }
-                    }
-                }
+                KalkulasaErrorState(
+                    title = context.getString(R.string.error_generic),
+                    onRetry = viewModel::refresh,
+                )
             }
         }
         item {
@@ -143,10 +144,7 @@ fun HomeScreen(
             }
         }
         item {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            ) {
+            KalkulasaChipRow {
                 listOf(
                     "stats" to R.string.home_widget_stats,
                     "health" to R.string.home_widget_health,
@@ -154,10 +152,10 @@ fun HomeScreen(
                     "best" to R.string.home_widget_best,
                     "target" to R.string.home_widget_target,
                 ).forEach { (key, labelRes) ->
-                    FilterChip(
+                    KalkulasaFilterChip(
+                        label = context.getString(labelRes),
                         selected = key in activeWidgets,
                         onClick = { viewModel.toggleWidget(key, key !in activeWidgets) },
-                        label = { Text(context.getString(labelRes)) },
                     )
                 }
             }

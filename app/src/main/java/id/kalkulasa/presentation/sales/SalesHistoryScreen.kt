@@ -52,6 +52,7 @@ import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.KalkulasaErrorState
 import id.kalkulasa.presentation.component.KalkulasaFilterChip
 import id.kalkulasa.presentation.component.KalkulasaLoadingState
+import id.kalkulasa.presentation.component.KalkulasaSkeletonList
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import kotlinx.coroutines.flow.collectLatest
 import id.kalkulasa.presentation.component.KalkulasaBackButton
@@ -124,7 +125,7 @@ fun SalesHistoryScreen(
             )
             when (val refresh = salesPaging.loadState.refresh) {
                 is LoadState.Loading -> {
-                    KalkulasaLoadingState(modifier = Modifier.fillMaxSize())
+                    KalkulasaSkeletonList(modifier = Modifier.fillMaxSize())
                 }
                 is LoadState.Error -> {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

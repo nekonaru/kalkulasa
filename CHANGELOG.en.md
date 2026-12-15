@@ -1,5 +1,22 @@
 # Changelog
 
+## v9.0.0
+
+Phase 1 of Kalkulasa Alive and Smooth: visual identity and motion choreography.
+
+### New features
+
+- **Skeleton loading.** Lists now use theme-following pulsing placeholder rows (`KalkulasaSkeletonList`), static under reduced motion.
+- **Touchable trend chart.** Tap a column to select a day, the selected column is highlighted, and the selected-day summary appears below the chart as its TalkBack description.
+- **Animated donut.** Expense composition sweeps in when the period changes and appears in full instantly under reduced motion.
+
+### Improvements
+
+- **Tabular numbers in every text style.** Amounts and counts no longer change width as values update.
+- **Shared states on Home and History.** The Home error uses `KalkulasaErrorState`, chips use catalog components, and initial history loading uses skeletons.
+- **Touchable Reports bar chart** with a selected-point value summary.
+- **Concentric-ring empty-state illustration** in theme colors.
+
 ## v8.4.0
 
 Closing release of Kalkulasa Alive: product detail, undo, field migration, and screenshot tests.
