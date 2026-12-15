@@ -134,6 +134,10 @@
     <string name="note">Note</string>
     <string name="finance_history">Finance history</string>
     <string name="finance_menu">Finance menu</string>
+    <string name="finance_group_operasional">Operations</string>
+    <string name="finance_group_people">People</string>
+    <string name="finance_group_partners">Partners</string>
+    <string name="finance_group_more">More</string>
     <string name="finance_empty">No finance records yet. Add capital or your first expense.</string>
     <string name="entry_capital_add">Additional capital</string>
     <string name="entry_capital_initial">Starting capital</string>
@@ -646,6 +650,11 @@
     <string name="shortcut_finance">Open finance</string>
     <string name="trend_content_description">7-day trend chart, total revenue %1$s</string>
     <string name="trend_selected_day">%1$s: revenue %2$s, profit %3$s</string>
+    <string name="cashier_review_payment">Review payment</string>
+    <plurals name="cashier_items">
+        <item quantity="one">%1$d item in cart</item>
+        <item quantity="other">%1$d items in cart</item>
+    </plurals>
     <string name="kasbon_add">Add kasbon</string>
     <string name="previous_day">Previous day</string>
     <string name="next_day">Next day</string>

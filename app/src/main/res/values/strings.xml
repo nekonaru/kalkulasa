@@ -134,6 +134,10 @@
     <string name="note">Catatan</string>
     <string name="finance_history">Riwayat keuangan</string>
     <string name="finance_menu">Menu keuangan</string>
+    <string name="finance_group_operasional">Operasional</string>
+    <string name="finance_group_people">Orang</string>
+    <string name="finance_group_partners">Mitra</string>
+    <string name="finance_group_more">Lanjutan</string>
     <string name="finance_empty">Belum ada catatan keuangan. Tambah modal atau catat pengeluaran pertama.</string>
     <string name="entry_capital_add">Tambahan modal</string>
     <string name="entry_capital_initial">Modal awal</string>
@@ -646,6 +650,11 @@
     <string name="shortcut_finance">Buka keuangan</string>
     <string name="trend_content_description">Grafik tren 7 hari, total omzet %1$s</string>
     <string name="trend_selected_day">%1$s: omzet %2$s, laba %3$s</string>
+    <string name="cashier_review_payment">Tinjau pembayaran</string>
+    <plurals name="cashier_items">
+        <item quantity="one">%1$d item di keranjang</item>
+        <item quantity="other">%1$d item di keranjang</item>
+    </plurals>
     <string name="kasbon_add">Tambah kasbon</string>
     <string name="previous_day">Hari sebelumnya</string>
     <string name="next_day">Hari berikutnya</string>

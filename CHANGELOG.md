@@ -1,5 +1,16 @@
 # Changelog
 
+## v8.1.0
+
+Fase 2 Kalkulasa Hidup: kasir compact dan pengelompokan Keuangan.
+
+### Peningkatan
+
+- **Kasir compact kini satu layar penuh untuk produk.** Grid produk mengambil seluruh tinggi layar dan keranjang dipindah ke ringkasan total lengket di bawah, yang membuka pembayaran sebagai bottom sheet. Baris ringkasan dapat diketuk untuk membuka lembar yang sama.
+- **Ambang dua panel diselaraskan ke 600dp.** Layar selebar 600dp atau lebih memakai dua panel permanen, sama dengan ambang navigation rail.
+- **Hub Keuangan berkelompok.** 28 pintu masuk kini terbagi ke dalam Operasional, Orang, Mitra, dan Lanjutan dengan header seksi, dan kartu menunya memakai komponen bersama.
+- **Lembar pembayaran menutup sendiri setelah tersimpan.** Setelah penjualan berhasil, bottom sheet kasir tertutup dan dialog struk tampil.
+
 ## v8.0.0
 
 Fase 1 Kalkulasa Hidup: katalog komponen bersama dan sistem motion.

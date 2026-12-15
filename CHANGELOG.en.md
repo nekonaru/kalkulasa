@@ -1,5 +1,16 @@
 # Changelog
 
+## v8.1.0
+
+Phase 2 of Kalkulasa Alive: compact cashier and grouped Finance hub.
+
+### Improvements
+
+- **Compact cashier is now full-screen for products.** The product grid takes the full screen height and the cart moves to a sticky total summary bar at the bottom, which opens payment as a bottom sheet. The summary row itself is tappable to open the same sheet.
+- **Two-pane threshold aligned to 600dp.** Screens 600dp wide or more use permanent two panes, matching the navigation rail threshold.
+- **Grouped Finance hub.** The 28 entry points are now split into Operations, People, Partners, and More with section headers, and their cards use the shared components.
+- **Payment sheet closes itself after saving.** After a successful sale, the cashier bottom sheet closes and the receipt dialog appears.
+
 ## v8.0.0
 
 Phase 1 of Kalkulasa Alive: shared component catalog and motion system.

@@ -40,6 +40,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -69,6 +70,7 @@ import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.SearchField
 import kotlinx.coroutines.flow.collectLatest
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun CashierScreen(
     onOpenSalesHistory: () -> Unit,
@@ -90,6 +92,7 @@ fun CashierScreen(
     val scanCode by viewModel.scanCode.collectAsStateWithLifecycle()
     val favorites by viewModel.favoriteProducts.collectAsStateWithLifecycle()
     var receiptToShare by remember { mutableStateOf<String?>(null) }
+    var showCartSheet by remember { mutableStateOf(false) }
 
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -119,13 +122,16 @@ fun CashierScreen(
                         else -> event.text
                     },
                 )
-                is CashierEvent.SaleSaved -> receiptToShare = event.receipt
+                is CashierEvent.SaleSaved -> {
+                    receiptToShare = event.receipt
+                    showCartSheet = false
+                }
             }
         }
     }
     LaunchedEffect(Unit) { viewModel.refreshTodaySales() }
 
-    val wide = LocalContext.current.resources.configuration.screenWidthDp >= 700
+    val wide = LocalContext.current.resources.configuration.screenWidthDp >= 600
 
     Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         if (wide) {
@@ -180,25 +186,72 @@ fun CashierScreen(
                     onFavorite = viewModel::addFavorite,
                     modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = 12.dp, vertical = 8.dp),
                 )
-                CartSection(
-                    cart = cart,
-                    subtotal = subtotal,
-                    discount = discount,
-                    discountAmount = discountAmount,
-                    total = total,
-                    paymentMethod = paymentMethod,
-                    tendered = tendered,
-                    change = change,
-                    onTenderedChange = viewModel::onTenderedChange,
-                    namaPelanggan = namaPelanggan,
-                    onNamaPelangganChange = viewModel::onNamaPelangganChange,
-                    saving = saving,
-                    todaySales = todaySales,
-                    viewModel = viewModel,
-                    onRequestCancel = { saleToCancel = it },
-                    onOpenSalesHistory = onOpenSalesHistory,
-                    modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = 12.dp, vertical = 8.dp),
-                )
+                // Sticky summary bar: the product grid keeps the full screen
+                // height and payment lives in a bottom sheet on compact widths.
+                Card(
+                    onClick = { if (cart.isNotEmpty()) showCartSheet = true },
+                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    ),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column {
+                            Text(
+                                context.resources.getQuantityString(R.plurals.cashier_items, cart.size, cart.size),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                            Text(
+                                RupiahFormatter.format(total),
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                        }
+                        Button(
+                            onClick = { showCartSheet = true },
+                            enabled = cart.isNotEmpty(),
+                        ) {
+                            Text(context.getString(R.string.cashier_review_payment))
+                        }
+                    }
+                }
+            }
+            if (showCartSheet) {
+                ModalBottomSheet(
+                    onDismissRequest = { showCartSheet = false },
+                    sheetState = androidx.compose.material3.rememberModalBottomSheetState(
+                        skipPartiallyExpanded = true,
+                    ),
+                ) {
+                    CartSection(
+                        cart = cart,
+                        subtotal = subtotal,
+                        discount = discount,
+                        discountAmount = discountAmount,
+                        total = total,
+                        paymentMethod = paymentMethod,
+                        tendered = tendered,
+                        change = change,
+                        onTenderedChange = viewModel::onTenderedChange,
+                        namaPelanggan = namaPelanggan,
+                        onNamaPelangganChange = viewModel::onNamaPelangganChange,
+                        saving = saving,
+                        todaySales = todaySales,
+                        viewModel = viewModel,
+                        onRequestCancel = { saleToCancel = it },
+                        onOpenSalesHistory = {
+                            showCartSheet = false
+                            onOpenSalesHistory()
+                        },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    )
+                }
             }
         }
     }

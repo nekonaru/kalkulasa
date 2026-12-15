@@ -82,6 +82,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.CapitalEntryType
 import id.kalkulasa.domain.model.Category
 import id.kalkulasa.presentation.component.AmountField
+import id.kalkulasa.presentation.component.KalkulasaCard
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
@@ -142,34 +143,34 @@ fun FinanceScreen(
     }
 
     val menuEntries = listOf(
-        FinanceMenuEntry(R.string.piutang_open, Icons.Rounded.Payments, onOpenPiutang),
-        FinanceMenuEntry(R.string.customers_title, Icons.Rounded.Person, onOpenCustomers),
-        FinanceMenuEntry(R.string.suppliers_entry, Icons.Rounded.LocalShipping, onOpenSuppliers),
-        FinanceMenuEntry(R.string.employees_title, Icons.Rounded.Badge, onOpenEmployees),
-        FinanceMenuEntry(R.string.payable_open, Icons.Rounded.AccountBalanceWallet, onOpenPayable),
-        FinanceMenuEntry(R.string.statements_open, Icons.Rounded.Description, onOpenStatements),
-        FinanceMenuEntry(R.string.target_title, Icons.Rounded.Flag, onOpenTarget),
-        FinanceMenuEntry(R.string.insights_open, Icons.Rounded.Insights, onOpenInsights),
-        FinanceMenuEntry(R.string.activity_open, Icons.Rounded.Timeline, onOpenActivity),
-        FinanceMenuEntry(R.string.aging_open, Icons.Rounded.HourglassEmpty, onOpenAging),
-        FinanceMenuEntry(R.string.promotion_open, Icons.Rounded.Sell, onOpenPromotion),
-        FinanceMenuEntry(R.string.finance_more_open, Icons.Rounded.MoreHoriz, onOpenFinanceMore),
-        FinanceMenuEntry(R.string.crm_open, Icons.Rounded.ChatBubble, onOpenCrm),
-        FinanceMenuEntry(R.string.data_tools_open, Icons.Rounded.Build, onOpenDataTools),
-        FinanceMenuEntry(R.string.kasir_pro_open, Icons.Rounded.PointOfSale, onOpenKasirPro),
-        FinanceMenuEntry(R.string.gudang_pro_open, Icons.Rounded.Inventory2, onOpenGudangPro),
-        FinanceMenuEntry(R.string.keuangan_pro_open, Icons.Rounded.AccountBalance, onOpenKeuanganPro),
-        FinanceMenuEntry(R.string.karyawan_pro_open, Icons.Rounded.Badge, onOpenKaryawanPro),
-        FinanceMenuEntry(R.string.crm_pro_open, Icons.Rounded.ChatBubble, onOpenCrmPro),
-        FinanceMenuEntry(R.string.sistem_open, Icons.Rounded.Settings, onOpenSistem),
-        FinanceMenuEntry(R.string.gudang_lanjutan_open, Icons.Rounded.Warehouse, onOpenGudangLanjutan),
-        FinanceMenuEntry(R.string.keuangan_lanjutan_open, Icons.Rounded.AccountBalance, onOpenKeuanganLanjutan),
-        FinanceMenuEntry(R.string.broadcast_open, Icons.Rounded.Campaign, onOpenBroadcast),
-        FinanceMenuEntry(R.string.shift_pro_open, Icons.Rounded.Schedule, onOpenShiftPro),
-        FinanceMenuEntry(R.string.keuangan_akhir_open, Icons.Rounded.Archive, onOpenKeuanganAkhir),
-        FinanceMenuEntry(R.string.gudang_lengkap_open, Icons.Rounded.Inventory2, onOpenGudangLengkap),
-        FinanceMenuEntry(R.string.multikas_open, Icons.Rounded.Savings, onOpenMultikas),
-        FinanceMenuEntry(R.string.payroll_batch_open, Icons.Rounded.Groups, onOpenPayrollBatch),
+        FinanceMenuEntry(R.string.piutang_open, Icons.Rounded.Payments, onOpenPiutang, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.customers_title, Icons.Rounded.Person, onOpenCustomers, R.string.finance_group_partners),
+        FinanceMenuEntry(R.string.suppliers_entry, Icons.Rounded.LocalShipping, onOpenSuppliers, R.string.finance_group_partners),
+        FinanceMenuEntry(R.string.employees_title, Icons.Rounded.Badge, onOpenEmployees, R.string.finance_group_people),
+        FinanceMenuEntry(R.string.payable_open, Icons.Rounded.AccountBalanceWallet, onOpenPayable, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.statements_open, Icons.Rounded.Description, onOpenStatements, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.target_title, Icons.Rounded.Flag, onOpenTarget, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.insights_open, Icons.Rounded.Insights, onOpenInsights, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.activity_open, Icons.Rounded.Timeline, onOpenActivity, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.aging_open, Icons.Rounded.HourglassEmpty, onOpenAging, R.string.finance_group_operasional),
+        FinanceMenuEntry(R.string.promotion_open, Icons.Rounded.Sell, onOpenPromotion, R.string.finance_group_partners),
+        FinanceMenuEntry(R.string.finance_more_open, Icons.Rounded.MoreHoriz, onOpenFinanceMore, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.crm_open, Icons.Rounded.ChatBubble, onOpenCrm, R.string.finance_group_partners),
+        FinanceMenuEntry(R.string.data_tools_open, Icons.Rounded.Build, onOpenDataTools, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.kasir_pro_open, Icons.Rounded.PointOfSale, onOpenKasirPro, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.gudang_pro_open, Icons.Rounded.Inventory2, onOpenGudangPro, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.keuangan_pro_open, Icons.Rounded.AccountBalance, onOpenKeuanganPro, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.karyawan_pro_open, Icons.Rounded.Badge, onOpenKaryawanPro, R.string.finance_group_people),
+        FinanceMenuEntry(R.string.crm_pro_open, Icons.Rounded.ChatBubble, onOpenCrmPro, R.string.finance_group_partners),
+        FinanceMenuEntry(R.string.sistem_open, Icons.Rounded.Settings, onOpenSistem, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.gudang_lanjutan_open, Icons.Rounded.Warehouse, onOpenGudangLanjutan, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.keuangan_lanjutan_open, Icons.Rounded.AccountBalance, onOpenKeuanganLanjutan, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.broadcast_open, Icons.Rounded.Campaign, onOpenBroadcast, R.string.finance_group_partners),
+        FinanceMenuEntry(R.string.shift_pro_open, Icons.Rounded.Schedule, onOpenShiftPro, R.string.finance_group_people),
+        FinanceMenuEntry(R.string.keuangan_akhir_open, Icons.Rounded.Archive, onOpenKeuanganAkhir, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.gudang_lengkap_open, Icons.Rounded.Inventory2, onOpenGudangLengkap, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.multikas_open, Icons.Rounded.Savings, onOpenMultikas, R.string.finance_group_more),
+        FinanceMenuEntry(R.string.payroll_batch_open, Icons.Rounded.Groups, onOpenPayrollBatch, R.string.finance_group_people),
     )
 
     val gridState = rememberLazyGridState()
@@ -224,8 +225,21 @@ fun FinanceScreen(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SectionHeader(title = context.getString(R.string.finance_menu))
             }
-            gridItems(menuEntries, key = { it.labelRes }) { entry ->
-                FinanceMenuTile(entry)
+            listOf(
+                R.string.finance_group_operasional,
+                R.string.finance_group_people,
+                R.string.finance_group_partners,
+                R.string.finance_group_more,
+            ).forEach { groupRes ->
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    SectionHeader(title = context.getString(groupRes))
+                }
+                gridItems(
+                    menuEntries.filter { it.groupRes == groupRes },
+                    key = { it.labelRes },
+                ) { entry ->
+                    FinanceMenuTile(entry)
+                }
             }
 
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -291,13 +305,13 @@ private data class FinanceMenuEntry(
     val labelRes: Int,
     val icon: ImageVector,
     val onClick: () -> Unit,
+    val groupRes: Int,
 )
 
 @Composable
 private fun FinanceMenuTile(entry: FinanceMenuEntry) {
-    Card(
+    KalkulasaCard(
         onClick = entry.onClick,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
