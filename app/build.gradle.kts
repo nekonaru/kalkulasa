@@ -16,8 +16,8 @@ android {
         applicationId = "id.kalkulasa"
         minSdk = 24
         targetSdk = 35
-        versionCode = 61
-        versionName = "7.11.0"
+        versionCode = 62
+        versionName = "7.12.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("id", "en")
@@ -32,6 +32,14 @@ android {
                 keyAlias = System.getenv("KALKULASA_KEY_ALIAS")
                 keyPassword = System.getenv("KALKULASA_KEY_PASSWORD")
             }
+        }
+    }
+
+    bundle {
+        language {
+            // The app switches language at runtime and distributes as a
+            // single APK; keep both locales in every build.
+            enableSplit = false
         }
     }
 
@@ -111,10 +119,10 @@ dependencies {
     testImplementation(libs.truth)
     testImplementation(libs.kotlinx.coroutines.test)
 
-    androidTestImplementation("androidx.test.ext:junit:1.2.1")
-    androidTestImplementation("androidx.test:runner:1.6.2")
-    androidTestImplementation("androidx.room:room-testing:2.6.1")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.room.testing)
+    androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }

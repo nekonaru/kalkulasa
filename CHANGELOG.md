@@ -1,5 +1,15 @@
 # Changelog
 
+## v7.12.0
+
+Penyempurnaan build dan profil Kalkulasa Halus.
+
+### Peningkatan
+
+- **Dependensi test masuk katalog versi.** Empat dependensi androidTest yang masih string literal kini memakai `libs.versions.toml`, sekaligus naik ke versi stabil terbaru: ext-junit 1.3.0, runner 1.7.0, dan espresso-core 3.7.0.
+- **Modul baselineprofile memakai katalog yang sama** untuk runner dan ext-junit.
+- **Split bahasa bundle dimatikan.** Konfigurasi bundle menonaktifkan pemisahan per bahasa karena pergantian bahasa dilakukan saat runtime dan distribusi memakai satu APK.
+
 ## v7.11.0
 
 Penyempurnaan streaming backup dan i18n Kalkulasa Halus.

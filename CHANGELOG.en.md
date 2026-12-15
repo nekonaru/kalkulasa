@@ -1,5 +1,15 @@
 # Changelog
 
+## v7.12.0
+
+Kalkulasa Smooth build and profile refinement.
+
+### Improvements
+
+- **Test dependencies move into the version catalog.** Four androidTest dependencies that were still string literals now use `libs.versions.toml`, bumped to the latest stable versions: ext-junit 1.3.0, runner 1.7.0, and espresso-core 3.7.0.
+- **The baselineprofile module uses the same catalog** for runner and ext-junit.
+- **Bundle language split disabled.** Bundle configuration turns off per-language splits because language switching happens at runtime and distribution uses a single APK.
+
 ## v7.11.0
 
 Kalkulasa Smooth backup streaming and i18n refinement.

@@ -37,6 +37,6 @@ baselineProfile {
 dependencies {
     implementation(libs.androidx.benchmark.macro.junit4)
     implementation(libs.androidx.profileinstaller)
-    implementation("androidx.test:runner:1.6.2")
-    implementation("androidx.test.ext:junit:1.2.1")
+    implementation(libs.androidx.test.runner)
+    implementation(libs.androidx.test.ext.junit)
 }
