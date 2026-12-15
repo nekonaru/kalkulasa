@@ -48,6 +48,9 @@ class ReportsViewModel @Inject constructor(
     private val _mostProfitable = MutableStateFlow<List<ProductProfit>>(emptyList())
     val mostProfitable: StateFlow<List<ProductProfit>> = _mostProfitable.asStateFlow()
 
+    private val _trend = MutableStateFlow<List<id.kalkulasa.domain.model.DailyPoint>>(emptyList())
+    val trend: StateFlow<List<id.kalkulasa.domain.model.DailyPoint>> = _trend.asStateFlow()
+
     fun selectPeriod(period: ReportPeriod) {
         val now = System.currentTimeMillis()
         val (from, to) = when (period) {
@@ -66,12 +69,15 @@ class ReportsViewModel @Inject constructor(
             try {
                 val report = async { reportRepository.reportBetween(s.from, s.to) }
                 val profitable = async { saleRepository.mostProfitableBetween(s.from, s.to, 5) }
+                val trend = async { saleRepository.dailyPointsBetween(s.from, s.to) }
                 val reportValue = report.await()
                 val profitableValue = profitable.await()
+                val trendValue = trend.await()
                 withContext(Dispatchers.Main) {
                     val current = _state.value
                     if (current.from == s.from && current.to == s.to && current.period == s.period) {
                         _mostProfitable.value = profitableValue
+                        _trend.value = trendValue
                         _state.value = current.copy(report = reportValue, loading = false, error = false)
                     }
                 }

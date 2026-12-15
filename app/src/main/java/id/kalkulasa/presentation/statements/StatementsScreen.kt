@@ -37,6 +37,7 @@ import id.kalkulasa.domain.model.CashBreakdown
 import id.kalkulasa.domain.model.CategorySpend
 import id.kalkulasa.domain.model.Neraca
 import id.kalkulasa.domain.usecase.LaporanKeuanganUseCase
+import id.kalkulasa.presentation.component.KalkulasaDonutChart
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.reports.ReportPeriod
@@ -192,6 +193,19 @@ private fun CategoriesTab(
             KalkulasaEmptyState(title = context.getString(R.string.expense_categories_empty), body = "")
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                            KalkulasaDonutChart(
+                                items = categories.map { it.nama to it.total },
+                                contentDescription = context.getString(
+                                    R.string.expense_composition_content,
+                                    RupiahFormatter.format(total),
+                                ),
+                            )
+                        }
+                    }
+                }
                 items(categories, key = { it.nama }) { item ->
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                         Row(

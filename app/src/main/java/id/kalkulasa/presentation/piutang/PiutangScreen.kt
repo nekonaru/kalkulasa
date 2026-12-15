@@ -51,6 +51,7 @@ import id.kalkulasa.R
 import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.Receivable
+import id.kalkulasa.presentation.component.AmountField
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import kotlinx.coroutines.flow.collectLatest
 import id.kalkulasa.presentation.component.KalkulasaBackButton
@@ -236,7 +237,7 @@ private fun AddReceivableSheet(
         ) {
             Text(context.getString(R.string.piutang_add), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
             OutlinedTextField(nama, { nama = it }, label = { Text(context.getString(R.string.customer_name)) }, placeholder = { Text(context.getString(R.string.customer_name_hint)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(nominal, { nominal = it.filter(Char::isDigit).take(12) }, label = { Text(context.getString(R.string.amount)) }, prefix = { Text("Rp ") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            AmountField(value = nominal, onValueChange = { nominal = it }, label = context.getString(R.string.amount))
             OutlinedTextField(dueDays, { dueDays = it.filter(Char::isDigit).take(3) }, label = { Text(context.getString(R.string.piutang_due_date)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(catatan, { catatan = it }, label = { Text(context.getString(R.string.piutang_note_hint)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Button(
@@ -269,13 +270,10 @@ private fun PayReceivableSheet(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            OutlinedTextField(
+            AmountField(
                 value = amount,
-                onValueChange = { amount = it.filter(Char::isDigit).take(12) },
-                label = { Text(context.getString(R.string.amount)) },
-                prefix = { Text("Rp ") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                onValueChange = { amount = it },
+                label = context.getString(R.string.amount),
             )
             TextButton(onClick = { amount = item.sisa.toString() }) {
                 Text("${context.getString(R.string.piutang_pay)} ${RupiahFormatter.format(item.sisa)}")

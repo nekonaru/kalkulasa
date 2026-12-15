@@ -32,10 +32,14 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.input.KeyboardType
@@ -343,6 +347,128 @@ fun KalkulasaChipRow(modifier: Modifier = Modifier, content: @Composable () -> U
 fun KalkulasaLoadingState(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth().padding(KalkulasaSpacing.xxl), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+/** Animated bar chart for daily values. Labels thin out on long ranges. */
+@Composable
+fun KalkulasaBarsChart(
+    points: List<Pair<String, Long>>,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+) {
+    if (points.isEmpty()) return
+    val primary = MaterialTheme.colorScheme.primary
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val maxValue = remember(points) { points.maxOf { maxOf(it.second, 1L) }.toFloat() }
+    val labelStyle = MaterialTheme.typography.labelSmall.copy(color = muted)
+    val textMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val labelStep = remember(points.size) { maxOf(1, (points.size + 6) / 7) }
+    val progress = remember(points) { androidx.compose.animation.core.Animatable(0f) }
+    val reducedMotion = rememberReducedMotion()
+    androidx.compose.runtime.LaunchedEffect(points) {
+        if (reducedMotion) {
+            progress.snapTo(1f)
+        } else {
+            progress.animateTo(1f, tween(KalkulasaMotion.long))
+        }
+    }
+    Canvas(
+        modifier = modifier.semantics { this.contentDescription = contentDescription },
+    ) {
+        val slot = size.width / points.size
+        points.forEachIndexed { index, (label, value) ->
+            val barWidth = slot * 0.6f
+            val left = index * slot + (slot - barWidth) / 2
+            val barHeight = (value.toFloat() / maxValue) * (size.height * 0.78f) * progress.value
+            drawRoundRect(
+                color = primary,
+                topLeft = androidx.compose.ui.geometry.Offset(left, size.height - barHeight - 24f),
+                size = androidx.compose.ui.geometry.Size(barWidth, barHeight),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f),
+            )
+            if (index % labelStep == 0 || index == points.lastIndex) {
+                val measured = textMeasurer.measure(label, labelStyle)
+                drawText(
+                    textMeasurer = textMeasurer,
+                    text = label,
+                    topLeft = androidx.compose.ui.geometry.Offset(
+                        left + (barWidth - measured.size.width) / 2,
+                        size.height - 14f,
+                    ),
+                    style = labelStyle,
+                )
+            }
+        }
+    }
+}
+
+/** Donut composition chart with a legend. Zero or empty input draws nothing. */
+@Composable
+fun KalkulasaDonutChart(
+    items: List<Pair<String, Long>>,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+) {
+    val total = items.sumOf { it.second }
+    if (items.isEmpty() || total <= 0L) return
+    val palette = listOf(
+        Color(0xFF0F4C5C), Color(0xFFF5A623), Color(0xFF2E7D32), Color(0xFFC05621),
+        Color(0xFF1565C0), Color(0xFF6A1B9A), Color(0xFFAD1457), Color(0xFF607D8B),
+    )
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(KalkulasaSpacing.lg),
+    ) {
+        Canvas(
+            modifier = Modifier.size(120.dp).semantics {
+                this.contentDescription = contentDescription
+            },
+        ) {
+            var startAngle = -90f
+            items.forEachIndexed { index, (_, value) ->
+                val sweep = value.toFloat() / total.toFloat() * 360f
+                drawArc(
+                    color = palette[index % palette.size],
+                    startAngle = startAngle,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    style = Stroke(width = 28f, cap = androidx.compose.ui.graphics.StrokeCap.Butt),
+                )
+                startAngle += sweep
+            }
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(KalkulasaSpacing.xs),
+        ) {
+            items.forEachIndexed { index, (label, value) ->
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(KalkulasaSpacing.sm),
+                ) {
+                    Box(
+                        modifier = Modifier.size(10.dp).clip(MaterialTheme.shapes.extraSmall),
+                    ) {
+                        Canvas(modifier = Modifier.size(10.dp)) {
+                            drawCircle(color = palette[index % palette.size])
+                        }
+                    }
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                    )
+                    Text(
+                        String.format(java.util.Locale.getDefault(), "%.1f%%", value.toFloat() / total.toFloat() * 100f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
     }
 }
 

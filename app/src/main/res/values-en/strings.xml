@@ -650,6 +650,9 @@
     <string name="shortcut_finance">Open finance</string>
     <string name="trend_content_description">7-day trend chart, total revenue %1$s</string>
     <string name="trend_selected_day">%1$s: revenue %2$s, profit %3$s</string>
+    <string name="expense_composition_content">Expense composition, total %1$s</string>
+    <string name="reports_trend">Revenue trend</string>
+    <string name="reports_trend_content">Revenue trend chart for this period, total %1$s</string>
     <string name="cashier_review_payment">Review payment</string>
     <plurals name="cashier_items">
         <item quantity="one">%1$d item in cart</item>

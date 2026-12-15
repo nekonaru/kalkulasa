@@ -278,6 +278,7 @@ interface SaleRepository {
     suspend fun countBetween(from: Long, to: Long): Int
     suspend fun topProductsBetween(from: Long, to: Long, limit: Int): List<ProductSales>
     suspend fun dailyTrend(days: Int): List<DailyPoint>
+    suspend fun dailyPointsBetween(from: Long, to: Long): List<DailyPoint>
     suspend fun saleItems(saleId: String): List<SaleLine>
     suspend fun mostProfitableBetween(from: Long, to: Long, limit: Int): List<ProductProfit>
     suspend fun lastCompletedSale(): Pair<Sale, List<SaleLine>>?

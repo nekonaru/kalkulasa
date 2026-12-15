@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 
 import androidx.compose.material3.Button
@@ -32,7 +33,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
+import id.kalkulasa.presentation.component.KalkulasaBarsChart
+import id.kalkulasa.presentation.component.KalkulasaChipRow
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaErrorState
+import id.kalkulasa.presentation.component.KalkulasaFilterChip
 import id.kalkulasa.presentation.component.LabeledValueRow
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.theme.Rugi
@@ -44,6 +49,7 @@ fun ReportsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val mostProfitable by viewModel.mostProfitable.collectAsStateWithLifecycle()
+    val trend by viewModel.trend.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
@@ -67,23 +73,23 @@ fun ReportsScreen(
             )
 
             if (state.error) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(context.getString(R.string.error_generic), color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = viewModel::load) { Text(context.getString(R.string.button_retry)) }
-                }
+                KalkulasaErrorState(
+                    title = context.getString(R.string.error_generic),
+                    onRetry = viewModel::load,
+                )
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            KalkulasaChipRow {
                 listOf(
                     ReportPeriod.TODAY to R.string.period_today,
                     ReportPeriod.DAYS_7 to R.string.period_7_days,
                     ReportPeriod.DAYS_30 to R.string.period_30_days,
                     ReportPeriod.THIS_MONTH to R.string.period_this_month,
                 ).forEach { (period, label) ->
-                    FilterChip(
+                    KalkulasaFilterChip(
+                        label = context.getString(label),
                         selected = state.period == period,
                         onClick = { viewModel.selectPeriod(period) },
-                        label = { Text(context.getString(label)) },
                     )
                 }
             }
@@ -115,6 +121,26 @@ fun ReportsScreen(
                     }
                     LabeledValueRow(context.getString(R.string.margin), String.format(java.util.Locale.getDefault(), "%.1f%%", report.marginPersen))
                     LabeledValueRow(context.getString(R.string.inventory_value), RupiahFormatter.format(report.nilaiPersediaan))
+                }
+            }
+
+            if (trend.isNotEmpty()) {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                        Text(
+                            context.getString(R.string.reports_trend),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        KalkulasaBarsChart(
+                            points = trend.map { it.label to it.omzet },
+                            contentDescription = context.getString(
+                                R.string.reports_trend_content,
+                                RupiahFormatter.format(report.omzet),
+                            ),
+                            modifier = Modifier.fillMaxWidth().height(150.dp).padding(top = 8.dp),
+                        )
+                    }
                 }
             }
 

@@ -390,19 +390,25 @@ class SaleRepositoryImpl @Inject constructor(
         db.saleDao().topProductsBetween(from, to, limit)
             .map { ProductSales(it.namaProduk, it.qty) }
 
-    override suspend fun dailyTrend(days: Int): List<DailyPoint> {
-        val from = DateFormatter.startOfDayDaysAgo(days - 1)
-        val to = DateFormatter.endOfDay()
+    override suspend fun dailyTrend(days: Int): List<DailyPoint> =
+        dailyPointsBetween(DateFormatter.startOfDayDaysAgo(days - 1), DateFormatter.endOfDay())
+
+    override suspend fun dailyPointsBetween(from: Long, to: Long): List<DailyPoint> {
         // Two aggregate queries instead of 2 per day
         val revenueByDay = db.saleDao().dailyRevenue(from, to).associate { it.day to it.revenue }
         val cogsByDay = db.saleDao().dailyCogs(from, to).associate { it.day to it.cogs }
         val dayFormat = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
-        return (days - 1 downTo 0).map { daysAgo ->
-            val start = DateFormatter.startOfDayDaysAgo(daysAgo)
+        val endDay = DateFormatter.startOfDay(to)
+        val cursor = java.util.Calendar.getInstance().apply { timeInMillis = DateFormatter.startOfDay(from) }
+        val points = mutableListOf<DailyPoint>()
+        while (cursor.timeInMillis <= endDay) {
+            val start = cursor.timeInMillis
             val key = dayFormat.format(java.util.Date(start))
             val revenue = revenueByDay[key] ?: 0L
             val cogs = cogsByDay[key] ?: 0L
-            DailyPoint(DateFormatter.formatDayMonth(start), revenue, revenue - cogs)
+            points += DailyPoint(DateFormatter.formatDayMonth(start), revenue, revenue - cogs)
+            cursor.add(java.util.Calendar.DAY_OF_YEAR, 1)
         }
+        return points
     }
 }

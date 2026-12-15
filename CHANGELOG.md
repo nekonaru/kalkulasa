@@ -1,5 +1,21 @@
 # Changelog
 
+## v8.2.0
+
+Fase 3 Kalkulasa Hidup: grafik laporan dan migrasi field bersama.
+
+### Fitur baru
+
+- **Grafik tren omzet di Laporan.** Periode laporan kini menampilkan bar chart harian beranimasi berdasarkan data periode yang dipilih, dengan deskripsi total untuk TalkBack.
+- **Donut komposisi pengeluaran di Neraca.** Tab Kategori kini membuka dengan diagram donut dan legenda persen sebelum daftar rincian.
+- **Field nominal bersama di Piutang dan Hutang.** Tambah dan bayar piutang/hutang memakai `AmountField` yang sama seperti Keuangan.
+
+### Peningkatan
+
+- **Pencarian Stok memakai SearchField bersama** dengan ikon pencarian bawaan.
+- **Chip periode dan state laporan memakai komponen katalog.** Laporan dan riwayat penjualan kini konsisten memakai `KalkulasaChipRow`, `KalkulasaFilterChip`, `KalkulasaLoadingState`, dan `KalkulasaErrorState`.
+- **Repository tren harian untuk periode arbitrary.** `dailyPointsBetween` melayani Laporan untuk semua periode, termasuk bulan ini.
+
 ## v8.1.0
 
 Fase 2 Kalkulasa Hidup: kasir compact dan pengelompokan Keuangan.

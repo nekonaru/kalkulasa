@@ -1,5 +1,21 @@
 # Changelog
 
+## v8.2.0
+
+Phase 3 of Kalkulasa Alive: report charts and shared field migration.
+
+### New features
+
+- **Revenue trend chart in Reports.** The report period now shows an animated daily bar chart based on the selected period data, with a total description for TalkBack.
+- **Expense composition donut in Statements.** The Categories tab now opens with a donut diagram and percentage legend before the detailed list.
+- **Shared amount fields in Receivables and Payables.** Add and pay flows for receivables and payables now use the same `AmountField` as Finance.
+
+### Improvements
+
+- **Stock search uses the shared SearchField** with a built-in search icon.
+- **Period chips and report states use catalog components.** Reports and sales history now consistently use `KalkulasaChipRow`, `KalkulasaFilterChip`, `KalkulasaLoadingState`, and `KalkulasaErrorState`.
+- **Daily trend repository for arbitrary periods.** `dailyPointsBetween` serves Reports for every period, including this month.
+
 ## v8.1.0
 
 Phase 2 of Kalkulasa Alive: compact cashier and grouped Finance hub.

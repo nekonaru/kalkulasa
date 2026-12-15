@@ -63,6 +63,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.Product
 import id.kalkulasa.domain.model.StockMovementType
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.SearchField
 import id.kalkulasa.presentation.theme.Rugi
 import kotlinx.coroutines.flow.collectLatest
 
@@ -177,12 +178,10 @@ private fun ProductsTab(
 ) {
     val context = LocalContext.current
     Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(
+        SearchField(
             value = query,
             onValueChange = onQueryChange,
-            label = { Text(context.getString(R.string.search)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            placeholder = context.getString(R.string.search),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton(onClick = onOpenRestock) { Text(context.getString(R.string.restock_title)) }

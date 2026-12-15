@@ -650,6 +650,9 @@
     <string name="shortcut_finance">Buka keuangan</string>
     <string name="trend_content_description">Grafik tren 7 hari, total omzet %1$s</string>
     <string name="trend_selected_day">%1$s: omzet %2$s, laba %3$s</string>
+    <string name="expense_composition_content">Komposisi pengeluaran, total %1$s</string>
+    <string name="reports_trend">Tren omzet</string>
+    <string name="reports_trend_content">Grafik tren omzet periode ini, total %1$s</string>
     <string name="cashier_review_payment">Tinjau pembayaran</string>
     <plurals name="cashier_items">
         <item quantity="one">%1$d item di keranjang</item>
