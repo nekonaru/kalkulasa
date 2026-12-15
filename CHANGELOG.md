@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.14.0
+
+Penyempurnaan toolchain Kalkulasa Halus.
+
+### Peningkatan
+
+- **Android Gradle Plugin 8.13.2.** Naik dari 8.7.3 ke jalur stabil terakhir 8.x, dengan dukungan resmi compile SDK 36 sehingga bypass `suppressUnsupportedCompileSdk` tidak lagi diperlukan dan sudah dihapus.
+- **Gradle wrapper 8.13.** Naik dari 8.9 ke 8.13 agar sesuai dengan AGP baru.
+- **Benchmark/Macrobenchmark 1.3.4.** Plugin baselineprofile dan library macrobenchmark naik satu patch dari 1.3.3.
+- **README** kini menyatakan kebutuhan Android SDK API 36 untuk build dari source.
+
 ## v7.13.0
 
 Penyempurnaan target platform Kalkulasa Halus.

@@ -1,5 +1,16 @@
 # Changelog
 
+## v7.14.0
+
+Kalkulasa Smooth toolchain refinement.
+
+### Improvements
+
+- **Android Gradle Plugin 8.13.2.** Upgraded from 8.7.3 to the latest stable 8.x line, with official compile SDK 36 support so the `suppressUnsupportedCompileSdk` bypass is no longer needed and has been removed.
+- **Gradle wrapper 8.13.** Upgraded from 8.9 to 8.13 to match the new AGP.
+- **Benchmark/Macrobenchmark 1.3.4.** The baselineprofile plugin and macrobenchmark library move up one patch from 1.3.3.
+- **README** now states building from source requires Android SDK API 36.
+
 ## v7.13.0
 
 Kalkulasa Smooth platform target refinement.
