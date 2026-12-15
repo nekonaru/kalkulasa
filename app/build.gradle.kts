@@ -16,8 +16,8 @@ android {
         applicationId = "id.kalkulasa"
         minSdk = 24
         targetSdk = 36
-        versionCode = 64
-        versionName = "7.14.0"
+        versionCode = 65
+        versionName = "8.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("id", "en")

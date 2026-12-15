@@ -1,5 +1,23 @@
 # Changelog
 
+## v8.0.0
+
+Fase 1 Kalkulasa Hidup: katalog komponen bersama dan sistem motion.
+
+### Fitur baru
+
+- **Komponen bersama baru.** `KalkulasaCard`, `KalkulasaListRow`, `AmountField` (prefix Rp dan filter digit bawaan), `SearchField`, `KalkulasaFilterChip`, `KalkulasaChipRow`, `KalkulasaLoadingState`, dan `KalkulasaErrorState` kini tersedia di package component dan dipakai layar Keuangan, Kasir, dan Riwayat Penjualan.
+- **Empty state berilustrasi cincin.** Lingkaran halo ikon kini disertai dua cincin konsentris dari warna tema.
+- **Transisi navigasi sadar arah.** Perpindahan antar tab mengikuti urutan tujuan (maju dari kanan, mundur dari kiri) pada enter dan pop, tetap dilewati saat reduced motion aktif.
+- **Animasi item daftar.** Grid produk kasir dan daftar riwayat penjualan menganimasikan penempatan item saat hasil berubah.
+- **Haptic kasir.** Menambahkan produk memicu haptic ringan, dan dialog struk menampilkan centang sukses yang membesar dengan spring.
+
+### Peningkatan
+
+- **Grafik tren dapat disentuh dan beranimasi.** Batang tumbuh saat data berubah, kolom terpilih disorot warna sekunder, ketuk kolom memperbarui ringkasan hari terpilih, dan deskripsi TalkBack mengikuti pilihan. Reduced motion menampilkan grafik penuh seketika.
+- **FAB Keuangan menyusut saat digulir.** Tombol tambah pengeluaran menjadi ikon ringkas setelah daftar bergerak dan membesar kembali di atas.
+- **Riwayat penjualan memakai state bersama.** Chips periode, loading, dan error kini memakai komponen katalog yang sama dengan layar lain.
+
 ## v7.14.0
 
 Penyempurnaan toolchain Kalkulasa Halus.

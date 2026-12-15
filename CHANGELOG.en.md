@@ -1,5 +1,23 @@
 # Changelog
 
+## v8.0.0
+
+Phase 1 of Kalkulasa Alive: shared component catalog and motion system.
+
+### New features
+
+- **New shared components.** `KalkulasaCard`, `KalkulasaListRow`, `AmountField` (built-in Rp prefix and digit filtering), `SearchField`, `KalkulasaFilterChip`, `KalkulasaChipRow`, `KalkulasaLoadingState`, and `KalkulasaErrorState` now live in the component package and are used by the Finance, Cashier, and Sales History screens.
+- **Ringed empty-state illustration.** The icon halo now includes two concentric rings in theme colors.
+- **Direction-aware navigation transitions.** Tab changes follow destination order (forward from the right, back from the left) for both enter and pop, still skipped under reduced motion.
+- **Animated list items.** The cashier product grid and sales history list animate item placement when results change.
+- **Cashier haptics.** Adding a product triggers light haptics, and the receipt dialog shows a success check that springs in.
+
+### Improvements
+
+- **Touchable animated trend chart.** Bars grow when data changes, the selected column is highlighted in the secondary color, tapping a column updates the selected-day summary, and the TalkBack description follows the selection. Reduced motion shows the full chart instantly.
+- **Finance FAB shrinks on scroll.** The add-expense button collapses to a compact icon once the list moves and expands again at the top.
+- **Sales history uses shared states.** Period chips, loading, and error now use the same catalog components as other screens.
+
 ## v7.14.0
 
 Kalkulasa Smooth toolchain refinement.

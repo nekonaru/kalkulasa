@@ -2,6 +2,7 @@
 
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
@@ -400,6 +403,7 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
     if (points.isEmpty()) return
     val maxValue = remember(points) { points.maxOf { maxOf(it.omzet, 1L) }.toFloat() }
     val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.secondary
     val amber = AmberCuan
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val textMeasurer = rememberTextMeasurer()
@@ -410,27 +414,59 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
     }
     val context = LocalContext.current
     val totalOmzet = remember(points) { points.sumOf { it.omzet } }
-    Canvas(
-        modifier = modifier.semantics {
-            contentDescription = context.getString(
-                R.string.trend_content_description,
-                RupiahFormatter.format(totalOmzet),
+    var selectedIndex by remember(points) { mutableStateOf<Int?>(null) }
+    val effectiveIndex = selectedIndex ?: points.lastIndex
+    val selected = points[effectiveIndex]
+    val selectedSummary = context.getString(
+        R.string.trend_selected_day,
+        selected.label,
+        RupiahFormatter.format(selected.omzet),
+        RupiahFormatter.format(selected.laba),
+    )
+    val progress = remember(points) { androidx.compose.animation.core.Animatable(0f) }
+    val reducedMotion = id.kalkulasa.presentation.theme.rememberReducedMotion()
+    LaunchedEffect(points) {
+        if (reducedMotion) {
+            progress.snapTo(1f)
+        } else {
+            progress.animateTo(
+                1f,
+                animationSpec = androidx.compose.animation.core.tween(
+                    id.kalkulasa.presentation.theme.KalkulasaMotion.long,
+                ),
             )
+        }
+    }
+    Column(modifier = modifier) {
+    Canvas(
+        modifier = Modifier.fillMaxWidth().weight(1f).semantics {
+            contentDescription = selectedSummary
+        }.pointerInput(points) {
+            detectTapGestures { offset ->
+                val slot = size.width / points.size
+                if (slot > 0f) {
+                    selectedIndex = (offset.x / slot).toInt().coerceIn(points.indices)
+                }
+            }
         },
     ) {
         val slot = size.width / points.size
         points.forEachIndexed { index, point ->
             val barWidth = slot * 0.6f
             val left = index * slot + (slot - barWidth) / 2
-            val barHeight = (point.omzet / maxValue) * (size.height * 0.72f)
+            val barHeight = (point.omzet / maxValue) * (size.height * 0.72f) * progress.value
             drawRoundRect(
-                color = primary,
+                color = if (index == effectiveIndex) secondary else primary,
                 topLeft = Offset(left, size.height - barHeight - 28f),
                 size = androidx.compose.ui.geometry.Size(barWidth, barHeight),
                 cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f),
             )
-            val dotY = size.height - 28f - (point.laba.toFloat().coerceAtLeast(0f) / maxValue) * (size.height * 0.72f)
-            drawCircle(color = amber, radius = 4f, center = Offset(left + barWidth / 2, dotY))
+            val dotY = size.height - 28f - (point.laba.toFloat().coerceAtLeast(0f) / maxValue) * (size.height * 0.72f) * progress.value
+            drawCircle(
+                color = amber,
+                radius = if (index == effectiveIndex) 6f else 4f,
+                center = Offset(left + barWidth / 2, dotY),
+            )
             val label = point.label
             val measured = measuredLabels[index]
             drawText(
@@ -446,5 +482,12 @@ private fun TrendChart(points: List<id.kalkulasa.domain.model.DailyPoint>, modif
             end = Offset(size.width, size.height - 28f),
             strokeWidth = 2f,
         )
+    }
+    Text(
+        selectedSummary,
+        style = MaterialTheme.typography.bodySmall,
+        color = muted,
+        modifier = Modifier.padding(top = 4.dp),
+    )
     }
 }

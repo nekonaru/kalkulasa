@@ -8,6 +8,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Share
@@ -64,6 +66,7 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.PaymentMethod
 import id.kalkulasa.domain.model.Product
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.SearchField
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -204,7 +207,30 @@ fun CashierScreen(
         AlertDialog(
             onDismissRequest = { receiptToShare = null },
             title = { Text(context.getString(R.string.receipt_saved_title)) },
-            text = { Text(receiptText) },
+            text = {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    val successScale = remember { androidx.compose.animation.core.Animatable(0.85f) }
+                    androidx.compose.runtime.LaunchedEffect(Unit) {
+                        successScale.animateTo(
+                            1f,
+                            androidx.compose.animation.core.spring(
+                                stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow,
+                            ),
+                        )
+                    }
+                    Icon(
+                        Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = id.kalkulasa.presentation.theme.Sukses,
+                        modifier = Modifier.size(48.dp).graphicsLayer { scaleX = successScale.value; scaleY = successScale.value },
+                    )
+                    Text(receiptText)
+                }
+            },
             confirmButton = {
                 TextButton(onClick = {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/?text=" + Uri.encode(receiptText)))
@@ -244,6 +270,7 @@ fun CashierScreen(
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun ProductPickerSection(
     query: String,
@@ -260,13 +287,12 @@ private fun ProductPickerSection(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(
+        SearchField(
             value = query,
             onValueChange = onQueryChange,
-            label = { Text(context.getString(R.string.search_product)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            placeholder = context.getString(R.string.search_product),
         )
         OutlinedTextField(
             value = scanCode,
@@ -321,7 +347,16 @@ private fun ProductPickerSection(
                 modifier = Modifier.fillMaxSize(),
             ) {
                 gridItems(products, key = { it.id }) { product ->
-                    ProductPickCard(product = product, onClick = { onAdd(product) }, onTogglePin = onTogglePin)
+                    Box(modifier = Modifier.animateItem()) {
+                        ProductPickCard(
+                            product = product,
+                            onClick = {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                onAdd(product)
+                            },
+                            onTogglePin = onTogglePin,
+                        )
+                    }
                 }
             }
         }

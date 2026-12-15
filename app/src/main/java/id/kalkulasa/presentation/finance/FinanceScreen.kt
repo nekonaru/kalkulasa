@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountBalance
@@ -62,6 +63,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,6 +81,7 @@ import id.kalkulasa.core.util.DateFormatter
 import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.CapitalEntryType
 import id.kalkulasa.domain.model.Category
+import id.kalkulasa.presentation.component.AmountField
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
@@ -169,17 +172,24 @@ fun FinanceScreen(
         FinanceMenuEntry(R.string.payroll_batch_open, Icons.Rounded.Groups, onOpenPayrollBatch),
     )
 
+    val gridState = rememberLazyGridState()
+    val fabExpanded by remember {
+        derivedStateOf { gridState.firstVisibleItemIndex == 0 && gridState.firstVisibleItemScrollOffset < 24 }
+    }
+
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { sheet = SheetMode.EXPENSE },
+                expanded = fabExpanded,
                 icon = { Icon(Icons.Rounded.Payments, contentDescription = null) },
                 text = { Text(context.getString(R.string.add_expense)) },
             )
         },
     ) { padding ->
         LazyVerticalGrid(
+            state = gridState,
             columns = GridCells.Fixed(2),
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -398,13 +408,10 @@ private fun AmountSheet(
                     }
                 }
             }
-            OutlinedTextField(
+            AmountField(
                 value = nominal,
-                onValueChange = { nominal = it.filter(Char::isDigit).take(12) },
-                label = { Text(context.getString(R.string.amount)) },
-                prefix = { Text("Rp ") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                onValueChange = { nominal = it },
+                label = context.getString(R.string.amount),
             )
             OutlinedTextField(
                 value = catatan,

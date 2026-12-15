@@ -47,12 +47,19 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.PaymentMethod
 import id.kalkulasa.domain.model.Sale
 import id.kalkulasa.domain.model.SaleStatus
+import id.kalkulasa.presentation.component.KalkulasaChipRow
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaErrorState
+import id.kalkulasa.presentation.component.KalkulasaFilterChip
+import id.kalkulasa.presentation.component.KalkulasaLoadingState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import kotlinx.coroutines.flow.collectLatest
 import id.kalkulasa.presentation.component.KalkulasaBackButton
 
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.foundation.ExperimentalFoundationApi::class,
+)
 @Composable
 fun SalesHistoryScreen(
     onBack: () -> Unit,
@@ -97,16 +104,16 @@ fun SalesHistoryScreen(
         },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            KalkulasaChipRow {
                 listOf(
                     SalesPeriod.DAYS_7 to R.string.sales_history_period_7,
                     SalesPeriod.DAYS_30 to R.string.sales_history_period_30,
                     SalesPeriod.DAYS_90 to R.string.sales_history_period_90,
                 ).forEach { (periodOption, label) ->
-                    FilterChip(
+                    KalkulasaFilterChip(
+                        label = context.getString(label),
                         selected = selectedPeriod == periodOption,
                         onClick = { viewModel.selectPeriod(periodOption) },
-                        label = { Text(context.getString(label)) },
                     )
                 }
             }
@@ -117,20 +124,15 @@ fun SalesHistoryScreen(
             )
             when (val refresh = salesPaging.loadState.refresh) {
                 is LoadState.Loading -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
+                    KalkulasaLoadingState(modifier = Modifier.fillMaxSize())
                 }
                 is LoadState.Error -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Text(context.getString(R.string.error_generic))
-                        TextButton(onClick = { salesPaging.retry() }) {
-                            Text(context.getString(R.string.button_retry))
-                        }
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        KalkulasaErrorState(
+                            title = context.getString(R.string.error_generic),
+                            onRetry = { salesPaging.retry() },
+                            modifier = Modifier.padding(16.dp),
+                        )
                     }
                 }
                 is LoadState.NotLoading -> {
@@ -148,22 +150,19 @@ fun SalesHistoryScreen(
                                 key = { index -> salesPaging.peek(index)?.id ?: "page-$index" },
                             ) { index ->
                                 salesPaging[index]?.let { sale ->
-                                    SaleRow(
-                                        sale = sale,
-                                        onShare = { viewModel.shareReceipt(sale) },
-                                        onCancel = { saleToCancel = sale.id },
-                                    )
+                                    Box(modifier = Modifier.animateItem()) {
+                                        SaleRow(
+                                            sale = sale,
+                                            onShare = { viewModel.shareReceipt(sale) },
+                                            onCancel = { saleToCancel = sale.id },
+                                        )
+                                    }
                                 }
                             }
                             val append = salesPaging.loadState.append
                             if (append is LoadState.Loading) {
                                 item {
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth().padding(16.dp),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        CircularProgressIndicator()
-                                    }
+                                    KalkulasaLoadingState()
                                 }
                             } else if (append is LoadState.Error) {
                                 item {

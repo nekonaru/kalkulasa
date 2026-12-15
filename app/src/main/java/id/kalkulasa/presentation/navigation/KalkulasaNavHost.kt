@@ -128,6 +128,12 @@ private val tabs = listOf(
     },
 )
 
+/** Tab position for transition direction. Onboarding sits before every tab. */
+private fun routeOrder(route: String?): Int {
+    val index = tabs.indexOfFirst { it.routeName == route }
+    return if (index >= 0) index else -1
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLinkTick: Int = 0) {
@@ -200,10 +206,11 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
                 startDestination = OnboardingRoute,
                 modifier = Modifier.weight(1f),
                 enterTransition = {
+                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
                 if (!animate) EnterTransition.None else
                     fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
                         slideInHorizontally(
-                            initialOffsetX = { it / 16 },
+                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
                             animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
                         )
             },
@@ -212,14 +219,20 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
                     fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short))
             },
                 popEnterTransition = {
+                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
                 if (!animate) EnterTransition.None else
-                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium))
+                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
+                        slideInHorizontally(
+                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
+                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
+                        )
             },
                 popExitTransition = {
+                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
                 if (!animate) ExitTransition.None else
                     fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short)) +
                         slideOutHorizontally(
-                            targetOffsetX = { it / 16 },
+                            targetOffsetX = { if (forward) -it / 16 else it / 16 },
                             animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short),
                         )
             },
@@ -232,10 +245,11 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
                 startDestination = HomeRoute,
                 modifier = Modifier.weight(1f),
                 enterTransition = {
+                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
                 if (!animate) EnterTransition.None else
                     fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
                         slideInHorizontally(
-                            initialOffsetX = { it / 16 },
+                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
                             animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
                         )
             },
@@ -244,14 +258,20 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
                     fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short))
             },
                 popEnterTransition = {
+                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
                 if (!animate) EnterTransition.None else
-                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium))
+                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
+                        slideInHorizontally(
+                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
+                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
+                        )
             },
                 popExitTransition = {
+                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
                 if (!animate) ExitTransition.None else
                     fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short)) +
                         slideOutHorizontally(
-                            targetOffsetX = { it / 16 },
+                            targetOffsetX = { if (forward) -it / 16 else it / 16 },
                             animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short),
                         )
             },

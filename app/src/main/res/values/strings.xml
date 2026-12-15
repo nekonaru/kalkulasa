@@ -645,6 +645,7 @@
     <string name="shortcut_reports">Buka laporan</string>
     <string name="shortcut_finance">Buka keuangan</string>
     <string name="trend_content_description">Grafik tren 7 hari, total omzet %1$s</string>
+    <string name="trend_selected_day">%1$s: omzet %2$s, laba %3$s</string>
     <string name="kasbon_add">Tambah kasbon</string>
     <string name="previous_day">Hari sebelumnya</string>
     <string name="next_day">Hari berikutnya</string>
