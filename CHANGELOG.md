@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.3.0
+
+Fase penutup Kalkulasa Hidup: test alur lengkap dan generate profil yang dapat direproduksi.
+
+### Peningkatan
+
+- **Smoke test kini mencakup alur Keuangan.** Dari beranda, test membuka tab Keuangan, menggulir grid menu berkelompok, membuka Piutang pelanggan, dan membuktikan layar Piutang tampil. Total kini delapan instrumented test.
+- **Generate Baseline Profile memakai Gradle Managed Device.** Modul baselineprofile kini memakai perangkat terkelola pixel6Api35 (allDevices.register AGP 8.13) dan tidak lagi bergantung pada emulator yang sedang berjalan di host.
+- **Baseline Profile digenerate ulang.** Profil terbaru 2.473 KB (23.933 baris) mencakup kode startup, pencarian kasir, dan journey semua tab, lalu terpasang di APK release.
+
 ## v8.2.0
 
 Fase 3 Kalkulasa Hidup: grafik laporan dan migrasi field bersama.

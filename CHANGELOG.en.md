@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.3.0
+
+Closing phase of Kalkulasa Alive: full-flow tests and reproducible profile generation.
+
+### Improvements
+
+- **Smoke tests now cover the Finance flow.** From home, the test opens the Finance tab, scrolls the grouped menu grid, opens Receivables, and proves the Receivables screen appears. Eight instrumented tests in total.
+- **Baseline Profile generation uses a Gradle Managed Device.** The baselineprofile module now uses the managed pixel6Api35 device (AGP 8.13 allDevices.register) and no longer depends on whichever emulators are running on the host.
+- **Baseline Profile regenerated.** The latest 2,473 KB profile (23,933 lines) includes the startup code, cashier search, and all-tab journeys, and ships in the release APK.
+
 ## v8.2.0
 
 Phase 3 of Kalkulasa Alive: report charts and shared field migration.

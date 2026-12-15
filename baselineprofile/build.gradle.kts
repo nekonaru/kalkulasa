@@ -19,6 +19,18 @@ android {
 
     targetProjectPath = ":app"
 
+    testOptions {
+        managedDevices {
+            allDevices {
+                register<com.android.build.api.dsl.ManagedVirtualDevice>("pixel6Api35") {
+                    device = "Pixel 6"
+                    apiLevel = 35
+                    systemImageSource = "aosp"
+                }
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -30,8 +42,10 @@ android {
 }
 
 baselineProfile {
-    // Use a connected emulator or device (API 33+ needs no root for Macrobenchmark 1.3).
-    useConnectedDevices = true
+    // Generate on a Gradle Managed Device so profile generation does not
+    // depend on whichever emulators happen to be running on the host.
+    managedDevices += "pixel6Api35"
+    useConnectedDevices = false
 }
 
 dependencies {
