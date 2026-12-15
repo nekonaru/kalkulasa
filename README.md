@@ -163,7 +163,7 @@
 | Dependensi | Versi Minimum | Catatan |
 |------------|-----------------|-------|
 | **JDK** | 17 (21 direkomendasikan) | Hanya untuk build dari source |
-| **Android SDK** | API 35 | Hanya untuk build dari source |
+| **Android SDK** | API 36 | Hanya untuk build dari source |
 | **Perangkat atau emulator Android** | Android 7.0 (API 24) | Untuk menjalankan aplikasi |
 
 > [!TIP]
@@ -187,7 +187,7 @@
 ### Opsi A: Unduh APK (paling mudah)
 
 1. Buka halaman [Releases](https://github.com/nekonaru/kalkulasa/releases)
-2. Unduh `kalkulasa-v7.12.0.apk`
+2. Unduh `kalkulasa-v7.13.0.apk`
 3. Buka di ponsel kamu dan izinkan instalasi dari sumber tidak dikenal jika diminta
 4. Buka aplikasi dan isi profil usaha kamu
 

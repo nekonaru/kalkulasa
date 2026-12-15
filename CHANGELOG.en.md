@@ -1,5 +1,15 @@
 # Changelog
 
+## v7.13.0
+
+Kalkulasa Smooth platform target refinement.
+
+### Improvements
+
+- **Android 16 (API 36) target.** Compile SDK and target SDK are now 36 in both the app and baselineprofile modules, with build-tools 36.0.0. The `OldTargetApi` lint warning is gone.
+- **CI and release install SDK 36.** Workflows install platform-tools, the android-36 platform, and build-tools 36.0.0 before building, so the bump is consistent everywhere.
+- **Baseline Profile still ships** and native libraries are verified 16KB page aligned on the API 36 target APK.
+
 ## v7.12.0
 
 Kalkulasa Smooth build and profile refinement.

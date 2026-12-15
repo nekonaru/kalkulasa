@@ -1,5 +1,15 @@
 # Changelog
 
+## v7.13.0
+
+Penyempurnaan target platform Kalkulasa Halus.
+
+### Peningkatan
+
+- **Target Android 16 (API 36).** Compile SDK dan target SDK kini 36 di modul app dan baselineprofile, dengan build-tools 36.0.0. Peringatan lint `OldTargetApi` hilang.
+- **CI dan release memasang SDK 36.** Workflow memasang platform-tools, platform android-36, dan build-tools 36.0.0 sebelum build, sehingga kenaikan ini konsisten di mana pun dibangun.
+- **Baseline Profile tetap terkirim** dan library native terverifikasi selaras halaman 16KB pada APK target 36.
+
 ## v7.12.0
 
 Penyempurnaan build dan profil Kalkulasa Halus.

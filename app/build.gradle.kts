@@ -10,14 +10,14 @@ plugins {
 
 android {
     namespace = "id.kalkulasa"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "id.kalkulasa"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 62
-        versionName = "7.12.0"
+        targetSdk = 36
+        versionCode = 63
+        versionName = "7.13.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("id", "en")

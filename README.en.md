@@ -163,7 +163,7 @@
 | Dependency | Minimum Version | Notes |
 |------------|-----------------|-------|
 | **JDK** | 17 (21 recommended) | Required only to build from source |
-| **Android SDK** | API 35 | Required only to build from source |
+| **Android SDK** | API 36 | Required only to build from source |
 | **Android device or emulator** | Android 7.0 (API 24) | Required to run the app |
 
 > [!TIP]
@@ -187,7 +187,7 @@
 ### Option A: Download the APK (easiest)
 
 1. Open the [Releases](https://github.com/nekonaru/kalkulasa/releases) page
-2. Download `kalkulasa-v7.12.0.apk`
+2. Download `kalkulasa-v7.13.0.apk`
 3. Open it on your phone and allow installs from unknown sources if asked
 4. Open the app and fill in your business profile
 
