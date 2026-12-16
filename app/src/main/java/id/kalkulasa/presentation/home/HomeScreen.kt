@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.PointOfSale
 import androidx.compose.material.icons.rounded.Payments
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.rounded.Warning
@@ -71,6 +74,8 @@ fun HomeScreen(
     onOpenCashier: () -> Unit,
     onOpenPiutang: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenStock: () -> Unit = {},
+    onOpenFinance: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -157,6 +162,51 @@ fun HomeScreen(
                         selected = key in activeWidgets,
                         onClick = { viewModel.toggleWidget(key, key !in activeWidgets) },
                     )
+                }
+            }
+        }
+        if (!warungMode) {
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    id.kalkulasa.presentation.component.KalkulasaCard(
+                        onClick = onOpenCashier,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(Icons.Rounded.PointOfSale, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Text(context.getString(R.string.nav_cashier), style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
+                    id.kalkulasa.presentation.component.KalkulasaCard(
+                        onClick = onOpenStock,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(Icons.Rounded.Inventory2, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Text(context.getString(R.string.nav_stock), style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
+                    id.kalkulasa.presentation.component.KalkulasaCard(
+                        onClick = onOpenFinance,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(Icons.Rounded.AccountBalanceWallet, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Text(context.getString(R.string.nav_finance), style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
                 }
             }
         }

@@ -68,7 +68,9 @@ import id.kalkulasa.core.util.RupiahFormatter
 import id.kalkulasa.domain.model.Product
 import id.kalkulasa.domain.model.StockMovementType
 import id.kalkulasa.presentation.component.AmountField
+import id.kalkulasa.presentation.component.KalkulasaChipRow
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaFilterChip
 import id.kalkulasa.presentation.component.LabeledValueRow
 import id.kalkulasa.presentation.component.SearchField
 import id.kalkulasa.presentation.theme.Rugi
@@ -209,19 +211,40 @@ private fun ProductsTab(
 ) {
     val context = LocalContext.current
     var detailProduct by remember { mutableStateOf<Product?>(null) }
+    var stockFilter by remember { mutableStateOf(0) }
+    val filteredProducts = remember(products, stockFilter) {
+        when (stockFilter) {
+            1 -> products.filter { it.isLowStock && !it.diarsipkan }
+            2 -> products.filter { it.diarsipkan }
+            else -> products
+        }
+    }
     Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SearchField(
             value = query,
             onValueChange = onQueryChange,
             placeholder = context.getString(R.string.search),
         )
+        KalkulasaChipRow {
+            listOf(
+                0 to R.string.stock_filter_all,
+                1 to R.string.stock_filter_low,
+                2 to R.string.stock_filter_archived,
+            ).forEach { (filter, labelRes) ->
+                KalkulasaFilterChip(
+                    label = context.getString(labelRes),
+                    selected = stockFilter == filter,
+                    onClick = { stockFilter = filter },
+                )
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton(onClick = onOpenRestock) { Text(context.getString(R.string.restock_title)) }
             TextButton(onClick = onOpenCategories) { Text(context.getString(R.string.categories_title)) }
             TextButton(onClick = onOpenImport) { Text(context.getString(R.string.import_products)) }
             TextButton(onClick = onOpenOpname) { Text(context.getString(R.string.opname_open)) }
         }
-        if (products.isEmpty()) {
+        if (filteredProducts.isEmpty()) {
             KalkulasaEmptyState(
                 title = context.getString(R.string.product_empty_title),
                 body = context.getString(R.string.product_empty),
@@ -229,7 +252,7 @@ private fun ProductsTab(
             )
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(products, key = { it.id }) { product ->
+                items(filteredProducts, key = { it.id }) { product ->
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable { detailProduct = product },
                         colors = CardDefaults.cardColors(

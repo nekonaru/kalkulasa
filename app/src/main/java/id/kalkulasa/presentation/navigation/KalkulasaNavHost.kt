@@ -300,6 +300,8 @@ private fun NavGraphBuilder.kalkulasaDestinations(navController: NavHostControll
                     onOpenCashier = { navController.navigate(CashierRoute) { popUpTo<HomeRoute> { saveState = true }; launchSingleTop = true; restoreState = true } },
                     onOpenPiutang = { navController.navigate(PiutangRoute) },
                     onOpenSettings = { navController.navigate(SettingsRoute) },
+                    onOpenStock = { navController.navigate(StockRoute) { popUpTo<HomeRoute> { saveState = true }; launchSingleTop = true; restoreState = true } },
+                    onOpenFinance = { navController.navigate(FinanceRoute) { popUpTo<HomeRoute> { saveState = true }; launchSingleTop = true; restoreState = true } },
                 )
             }
             composable<CashierRoute> {

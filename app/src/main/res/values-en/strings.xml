@@ -18,6 +18,10 @@
     <string name="product_archive_undo_message">%1$s archived</string>
     <string name="product_unarchive_undo_message">%1$s restored</string>
     <string name="product_stock_label">Stock</string>
+    <string name="stock_filter_all">All</string>
+    <string name="stock_filter_low">Low stock</string>
+    <string name="stock_filter_archived">Archived</string>
+    <string name="finance_menu_search_hint">Search finance menu</string>
     <string name="product_min_stock_label">Minimum stock</string>
     <string name="unarchive">Restore</string>
 

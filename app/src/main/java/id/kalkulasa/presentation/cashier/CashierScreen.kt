@@ -535,6 +535,15 @@ private fun CartSection(
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(20_000L, 50_000L, 100_000L).forEach { amount ->
+                    FilterChip(
+                        selected = tendered == amount.toString(),
+                        onClick = { onTenderedChange(amount.toString()) },
+                        label = { Text(RupiahFormatter.format(amount)) },
+                    )
+                }
+            }
             androidx.compose.animation.AnimatedVisibility(
                 visible = change > 0,
                 enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),

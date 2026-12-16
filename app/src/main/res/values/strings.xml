@@ -18,6 +18,10 @@
     <string name="product_archive_undo_message">%1$s diarsipkan</string>
     <string name="product_unarchive_undo_message">%1$s dikembalikan</string>
     <string name="product_stock_label">Stok</string>
+    <string name="stock_filter_all">Semua</string>
+    <string name="stock_filter_low">Menipis</string>
+    <string name="stock_filter_archived">Arsip</string>
+    <string name="finance_menu_search_hint">Cari menu keuangan</string>
     <string name="product_min_stock_label">Stok minimum</string>
     <string name="unarchive">Kembalikan</string>
 

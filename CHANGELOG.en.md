@@ -1,5 +1,16 @@
 # Changelog
 
+## v9.1.0
+
+Phase 2 of Kalkulasa Alive and Smooth: trimmed daily flows.
+
+### New features
+
+- **Home quick actions.** Pro mode now has a Cashier, Stock, and Finance action row below the greeting, alongside the Warung mode big sell button.
+- **Quick tender chips in the cashier.** Tendered amount gets 20k, 50k, and 100k chips besides the Exact cash button.
+- **Stock filters.** The Products tab can now be filtered to All, Low stock, and Archived right on screen.
+- **Finance menu search.** A search field filters the 28 entry points by label, and group headers only appear when they have results.
+
 ## v9.0.0
 
 Phase 1 of Kalkulasa Alive and Smooth: visual identity and motion choreography.

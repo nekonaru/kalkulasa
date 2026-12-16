@@ -83,6 +83,7 @@ import id.kalkulasa.domain.model.CapitalEntryType
 import id.kalkulasa.domain.model.Category
 import id.kalkulasa.presentation.component.AmountField
 import id.kalkulasa.presentation.component.KalkulasaCard
+import id.kalkulasa.presentation.component.SearchField
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
@@ -129,6 +130,7 @@ fun FinanceScreen(
     val snackbar = remember { SnackbarHostState() }
 
     var sheet by remember { mutableStateOf<SheetMode?>(null) }
+    var menuQuery by remember { mutableStateOf("") }
 
     OnLifecycleResume { viewModel.refreshBalance() }
 
@@ -225,20 +227,34 @@ fun FinanceScreen(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SectionHeader(title = context.getString(R.string.finance_menu))
             }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                SearchField(
+                    value = menuQuery,
+                    onValueChange = { menuQuery = it },
+                    placeholder = context.getString(R.string.finance_menu_search_hint),
+                )
+            }
             listOf(
                 R.string.finance_group_operasional,
                 R.string.finance_group_people,
                 R.string.finance_group_partners,
                 R.string.finance_group_more,
             ).forEach { groupRes ->
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionHeader(title = context.getString(groupRes))
+                val groupEntries = menuEntries.filter { entry ->
+                    entry.groupRes == groupRes &&
+                        (menuQuery.isBlank() ||
+                            context.getString(entry.labelRes).contains(menuQuery, ignoreCase = true))
                 }
-                gridItems(
-                    menuEntries.filter { it.groupRes == groupRes },
-                    key = { it.labelRes },
-                ) { entry ->
-                    FinanceMenuTile(entry)
+                if (groupEntries.isNotEmpty()) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        SectionHeader(title = context.getString(groupRes))
+                    }
+                    gridItems(
+                        groupEntries,
+                        key = { it.labelRes },
+                    ) { entry ->
+                        FinanceMenuTile(entry)
+                    }
                 }
             }
 

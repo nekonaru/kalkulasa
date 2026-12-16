@@ -1,5 +1,16 @@
 # Changelog
 
+## v9.1.0
+
+Fase 2 Kalkulasa Hidup dan Halus: alur harian yang dipangkas.
+
+### Fitur baru
+
+- **Aksi cepat Beranda.** Mode Pro kini memiliki baris aksi Kasir, Stok, dan Keuangan di bawah sapaan, di samping tombol jual besar Mode Warung.
+- **Chip nominal cepat di kasir.** Uang diterima memiliki chip 20 ribu, 50 ribu, dan 100 ribu selain tombol Uang pas.
+- **Filter Stok.** Tab Produk kini dapat difilter Semua, Menipis, dan Arsip langsung di layar.
+- **Pencarian menu Keuangan.** Kolom pencarian menyaring 28 pintu masuk berdasarkan label, dan header kelompok hanya tampil bila ada hasil.
+
 ## v9.0.0
 
 Fase 1 Kalkulasa Hidup dan Halus: identitas visual dan koreografi motion.
