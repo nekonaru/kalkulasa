@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.2.0
+
+Closing phase of Kalkulasa Alive and Smooth: onboarding, screenshot tests, and profile.
+
+### New features
+
+- **Onboarding shows the core benefits.** Three icon rows explain the cashier with automatic stock deduction, stock-in with automatic cost, and profit plus cash balance reports.
+- **Screenshot tests widened.** The bar chart, the dark-mode composition donut, and the error and empty states now have reference PNGs verified on every unit test, next to the light/dark StatCard and shared fields.
+
+### Improvements
+
+- **More robust Baseline Profile generator**: UI nodes are re-found through `Until.findObject` right before clicking, avoiding `StaleObjectException` when a navigation transition replaces the UI. The shipped Baseline Profile stays the last successful generation.
+
 ## v9.1.0
 
 Phase 2 of Kalkulasa Alive and Smooth: trimmed daily flows.

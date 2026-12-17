@@ -27,6 +27,9 @@
 
     <!-- Onboarding -->
     <string name="onboarding_welcome">Welcome to Kalkulasa</string>
+    <string name="onboarding_benefit_cashier">One-tap cashier with automatic stock deduction</string>
+    <string name="onboarding_benefit_stock">Stock-in records with automatic per-item cost</string>
+    <string name="onboarding_benefit_report">Net profit and cash balance reports always available</string>
     <string name="onboarding_subtitle">Calculation and cash drawer, the two things that keep a business tidy. Fill in your business profile first, it only takes a minute.</string>
     <string name="label_business_name">Business name</string>
     <string name="hint_business_name">Example: Bu Ratna Grocery</string>

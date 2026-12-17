@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.2.0
+
+Fase penutup Kalkulasa Hidup dan Halus: onboarding, screenshot test, dan profil.
+
+### Fitur baru
+
+- **Onboarding menampilkan manfaat utama.** Tiga baris berikon menjelaskan kasir dengan stok otomatis, stok masuk dengan modal otomatis, dan laporan untung serta saldo kas.
+- **Screenshot test diperluas.** Bar chart, donut komposisi dalam mode gelap, serta error dan empty state kini memiliki referensi PNG yang diverifikasi pada setiap unit test, di samping StatCard terang/gelap dan field bersama.
+
+### Peningkatan
+
+- **Generator Baseline Profile lebih tahan**: node UI dicari ulang lewat `Until.findObject` tepat sebelum diklik, menghindari `StaleObjectException` saat transisi navigasi mengganti UI. Baseline Profile yang terpasang tetap berasal dari generate terakhir yang sukses.
+
 ## v9.1.0
 
 Fase 2 Kalkulasa Hidup dan Halus: alur harian yang dipangkas.

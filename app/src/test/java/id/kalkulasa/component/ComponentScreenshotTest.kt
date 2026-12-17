@@ -3,6 +3,8 @@ package id.kalkulasa.component
 import android.app.Application
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
@@ -12,6 +14,10 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import id.kalkulasa.presentation.component.AmountField
+import id.kalkulasa.presentation.component.KalkulasaBarsChart
+import id.kalkulasa.presentation.component.KalkulasaDonutChart
+import id.kalkulasa.presentation.component.KalkulasaEmptyState
+import id.kalkulasa.presentation.component.KalkulasaErrorState
 import id.kalkulasa.presentation.component.KalkulasaListRow
 import id.kalkulasa.presentation.component.StatCard
 import id.kalkulasa.presentation.theme.KalkulasaTheme
@@ -87,6 +93,73 @@ class ComponentScreenshotTest {
                             value = "50000",
                             onValueChange = {},
                             label = "Jumlah",
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onRoot().captureRoboImage()
+    }
+
+    @Test
+    fun barsChart_light() {
+        composeRule.setContent {
+            KalkulasaTheme(darkTheme = false) {
+                Surface {
+                    KalkulasaBarsChart(
+                        points = listOf(
+                            "Sen" to 120_000L,
+                            "Sel" to 80_000L,
+                            "Rab" to 200_000L,
+                            "Kam" to 150_000L,
+                            "Jum" to 260_000L,
+                        ),
+                        contentDescription = "Tren uji",
+                        modifier = Modifier.width(320.dp).height(150.dp).padding(16.dp),
+                    )
+                }
+            }
+        }
+        composeRule.onRoot().captureRoboImage()
+    }
+
+    @Test
+    fun donutChart_dark() {
+        composeRule.setContent {
+            KalkulasaTheme(darkTheme = true) {
+                Surface {
+                    KalkulasaDonutChart(
+                        items = listOf(
+                            "Listrik" to 300_000L,
+                            "Sewa" to 500_000L,
+                            "Transportasi" to 200_000L,
+                        ),
+                        contentDescription = "Komposisi uji",
+                        modifier = Modifier.width(320.dp).padding(16.dp),
+                    )
+                }
+            }
+        }
+        composeRule.onRoot().captureRoboImage()
+    }
+
+    @Test
+    fun errorAndEmpty_light() {
+        composeRule.setContent {
+            KalkulasaTheme(darkTheme = false) {
+                Surface {
+                    Column(
+                        modifier = Modifier.width(320.dp).padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        KalkulasaErrorState(
+                            title = "Tidak dapat memuat data",
+                            onRetry = {},
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        KalkulasaEmptyState(
+                            title = "Belum ada data",
+                            body = "Data akan muncul di sini",
                         )
                     }
                 }

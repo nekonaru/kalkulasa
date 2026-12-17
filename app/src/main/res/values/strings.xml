@@ -27,6 +27,9 @@
 
     <!-- Onboarding -->
     <string name="onboarding_welcome">Selamat datang di Kalkulasa</string>
+    <string name="onboarding_benefit_cashier">Kasir satu ketuk dengan stok otomatis berkurang</string>
+    <string name="onboarding_benefit_stock">Stok masuk tercatat dengan modal per barang otomatis</string>
+    <string name="onboarding_benefit_report">Laporan untung bersih dan saldo kas selalu tersedia</string>
     <string name="onboarding_subtitle">Kalkulasi dan kasa, dua hal yang bikin usaha tertib. Isi data usaha kamu dulu, cuma sebentar.</string>
     <string name="label_business_name">Nama usaha</string>
     <string name="hint_business_name">Contoh: Warung Bu Ratna</string>
