@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.6.0
+
+Kalkulasa interaction and composition performance refinement.
+
+### New features
+
+- **Pull to refresh on Home.** Pulling the list down reloads the summary, trend and balance; the indicator hides as soon as a new state arrives.
+
+### Improvements
+
+- **Compose stability configuration.** Immutable domain models (Product, Sale, Customer, and more) are declared stable through `compose-stability.conf`, reducing needless recomposition on the screens that use them.
+- **Animated Finance history.** History rows now animate placement when the list changes, consistent with the other lists.
+
 ## v9.5.0
 
 Second closing phase of Kalkulasa Alive and Smooth: live badges and localization.

@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.6.0
+
+Penyempurnaan interaksi dan performa komposisi Kalkulasa.
+
+### Fitur baru
+
+- **Pull to refresh di Beranda.** Menarik daftar ke bawah memuat ulang ringkasan, tren, dan saldo; indikator tersembunyi begitu state baru tiba.
+
+### Peningkatan
+
+- **Konfigurasi stabilitas Compose.** Model domain yang immutable (Product, Sale, Customer, dan lainnya) dideklarasikan stabil lewat `compose-stability.conf`, mengurangi rekombinasi yang tidak perlu di layar yang memakainya.
+- **Riwayat Keuangan beranimasi.** Baris riwayat kini menganimasikan penempatan saat daftar berubah, konsisten dengan daftar lain.
+
 ## v9.5.0
 
 Fase penutup kedua Kalkulasa Hidup dan Halus: badge data langsung dan lokalisasi.

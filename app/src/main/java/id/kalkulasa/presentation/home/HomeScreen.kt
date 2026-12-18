@@ -33,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -69,6 +70,7 @@ import id.kalkulasa.presentation.theme.AmberCuanDark
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onOpenCashier: () -> Unit,
@@ -95,6 +97,18 @@ fun HomeScreen(
     // the first frame.
     ReportDrawnWhen { !state.loading }
 
+    // Pull to refresh: the indicator hides as soon as a new state arrives.
+    var pullRefreshing by remember { mutableStateOf(false) }
+    LaunchedEffect(state) { pullRefreshing = false }
+
+    PullToRefreshBox(
+        isRefreshing = pullRefreshing,
+        onRefresh = {
+            pullRefreshing = true
+            viewModel.refresh()
+        },
+        modifier = Modifier.fillMaxSize(),
+    ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -310,6 +324,7 @@ fun HomeScreen(
                 }
             }
         }
+    }
     }
 }
 

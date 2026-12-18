@@ -17,8 +17,8 @@ android {
         applicationId = "id.kalkulasa"
         minSdk = 24
         targetSdk = 36
-        versionCode = 75
-        versionName = "9.5.0"
+        versionCode = 76
+        versionName = "9.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("id", "en")
@@ -83,6 +83,12 @@ android {
     ksp {
         arg("room.schemaLocation", "$projectDir/schemas")
     }
+}
+
+composeCompiler {
+    // Domain models are immutable data classes; declare them stable instead of
+    // letting the compiler infer instability for every screen that uses them.
+    stabilityConfigurationFile = rootProject.layout.projectDirectory.file("compose-stability.conf")
 }
 
 dependencies {

@@ -1,4 +1,7 @@
-﻿@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+﻿@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.foundation.ExperimentalFoundationApi::class,
+)
 package id.kalkulasa.presentation.finance
 
 import androidx.compose.foundation.layout.Arrangement
@@ -282,7 +285,9 @@ fun FinanceScreen(
                     span = { GridItemSpan(maxLineSpan) },
                     key = { when (it) { is FinanceItem.Capital -> "c-${it.entry.id}"; is FinanceItem.ExpenseItem -> "e-${it.expense.id}"; is FinanceItem.Purchase -> "p-${it.purchase.id}" } },
                 ) { item ->
-                    FinanceRow(item)
+                    androidx.compose.foundation.layout.Box(modifier = Modifier.animateItem()) {
+                        FinanceRow(item)
+                    }
                 }
             }
         }
