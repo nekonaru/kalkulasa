@@ -399,7 +399,7 @@ private fun ProductPickerSection(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                gridItems(products, key = { it.id }) { product ->
+                gridItems(products, key = { it.id }, contentType = { "product" }) { product ->
                     Box(modifier = Modifier.animateItem()) {
                         ProductPickCard(
                             product = product,

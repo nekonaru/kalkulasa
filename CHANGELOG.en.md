@@ -1,5 +1,15 @@
 # Changelog
 
+## v9.4.0
+
+Closing phase of Kalkulasa Alive and Smooth: accessibility audit.
+
+### Improvements
+
+- **Section headers become semantic headings.** TalkBack can jump between sections across the whole app.
+- **Stat cards read as one unit.** Label and value are announced together in a single focus instead of two.
+- **Content types on lazy lists.** The cashier grid and sales history tag their content type so Compose reuses composition more efficiently while scrolling.
+
 ## v9.3.0
 
 Adaptive phase of Kalkulasa Alive and Smooth.

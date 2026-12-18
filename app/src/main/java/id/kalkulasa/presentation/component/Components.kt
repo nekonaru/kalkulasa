@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.graphics.Color
@@ -128,7 +129,8 @@ fun StatCard(
     icon: ImageVector? = null,
 ) {
     Card(
-        modifier = modifier,
+        // One TalkBack stop per card: label and value are read together.
+        modifier = modifier.semantics(mergeDescendants = true) {},
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
@@ -192,6 +194,8 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, trailing: (@Comp
             title,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
+            // Mark section titles as headings so TalkBack can jump between them.
+            modifier = Modifier.semantics { heading() },
         )
         trailing?.invoke()
     }

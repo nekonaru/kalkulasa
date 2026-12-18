@@ -149,6 +149,7 @@ fun SalesHistoryScreen(
                             items(
                                 count = salesPaging.itemCount,
                                 key = { index -> salesPaging.peek(index)?.id ?: "page-$index" },
+                                contentType = { "sale" },
                             ) { index ->
                                 salesPaging[index]?.let { sale ->
                                     Box(modifier = Modifier.animateItem()) {

@@ -1,5 +1,15 @@
 # Changelog
 
+## v9.4.0
+
+Fase penutup Kalkulasa Hidup dan Halus: audit aksesibilitas.
+
+### Peningkatan
+
+- **Section header menjadi heading semantik.** TalkBack dapat melompat antar seksi di seluruh aplikasi.
+- **Kartu statistik dibaca sebagai satu kesatuan.** Label dan nilai dibacakan bersama dalam satu fokus, bukan dua.
+- **Content type pada daftar lazy.** Grid kasir dan riwayat penjualan menandai tipe kontennya sehingga Compose memakai ulang komposisi lebih efisien saat menggulir.
+
 ## v9.3.0
 
 Fase adaptif Kalkulasa Hidup dan Halus.
