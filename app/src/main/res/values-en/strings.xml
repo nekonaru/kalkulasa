@@ -668,6 +668,7 @@
     <string name="reports_trend">Revenue trend</string>
     <string name="reports_trend_content">Revenue trend chart for this period, total %1$s</string>
     <string name="cashier_review_payment">Review payment</string>
+    <string name="sales_history_search_hint">Search transaction ID or payment method</string>
     <plurals name="cashier_items">
         <item quantity="one">%1$d item in cart</item>
         <item quantity="other">%1$d items in cart</item>

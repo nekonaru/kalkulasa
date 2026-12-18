@@ -53,6 +53,7 @@ import id.kalkulasa.presentation.component.KalkulasaErrorState
 import id.kalkulasa.presentation.component.KalkulasaFilterChip
 import id.kalkulasa.presentation.component.KalkulasaLoadingState
 import id.kalkulasa.presentation.component.KalkulasaSkeletonList
+import id.kalkulasa.presentation.component.SearchField
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import kotlinx.coroutines.flow.collectLatest
 import id.kalkulasa.presentation.component.KalkulasaBackButton
@@ -67,6 +68,7 @@ fun SalesHistoryScreen(
     viewModel: SalesHistoryViewModel = hiltViewModel(),
 ) {
     val selectedPeriod by viewModel.period.collectAsStateWithLifecycle()
+    val search by viewModel.search.collectAsStateWithLifecycle()
     val totalRevenue by viewModel.totalRevenue.collectAsStateWithLifecycle()
     val salesPaging = viewModel.sales.collectAsLazyPagingItems()
     val context = LocalContext.current
@@ -118,11 +120,18 @@ fun SalesHistoryScreen(
                     )
                 }
             }
-            Text(
-                "${context.getString(R.string.revenue)} ${RupiahFormatter.format(totalRevenue)}",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
+            SearchField(
+                value = search,
+                onValueChange = viewModel::onSearchChange,
+                placeholder = context.getString(R.string.sales_history_search_hint),
             )
+            if (search.isBlank()) {
+                Text(
+                    "${context.getString(R.string.revenue)} ${RupiahFormatter.format(totalRevenue)}",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             when (val refresh = salesPaging.loadState.refresh) {
                 is LoadState.Loading -> {
                     KalkulasaSkeletonList(modifier = Modifier.fillMaxSize())

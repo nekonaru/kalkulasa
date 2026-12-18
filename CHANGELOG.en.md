@@ -1,5 +1,17 @@
 # Changelog
 
+## v9.7.0
+
+Kalkulasa history search refinement.
+
+### New features
+
+- **Search in Sales History.** The search field filters history by transaction ID or payment method directly in the database through Paging 3, debounced by 150ms. The period revenue total hides while a search is active so it does not mislead.
+
+### Improvements
+
+- **Paged search query in the DAO**, so thousands of transactions still load in pages of 30 instead of all at once.
+
 ## v9.6.0
 
 Kalkulasa interaction and composition performance refinement.

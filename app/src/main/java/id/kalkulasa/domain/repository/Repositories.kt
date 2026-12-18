@@ -272,6 +272,7 @@ interface SaleRepository {
     suspend fun cancelSale(saleId: String): Result<Unit>
     suspend fun salesBetween(from: Long, to: Long): List<Sale>
     fun salesPaging(from: Long, to: Long, pageSize: Int = 30): Flow<PagingData<Sale>>
+    fun salesSearchPaging(query: String, pageSize: Int = 30): Flow<PagingData<Sale>>
     suspend fun searchSales(query: String, limit: Int = 20): List<Sale>
     suspend fun revenueBetween(from: Long, to: Long): Long
     suspend fun cogsBetween(from: Long, to: Long): Long

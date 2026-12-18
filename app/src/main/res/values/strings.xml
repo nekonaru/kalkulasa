@@ -668,6 +668,7 @@
     <string name="reports_trend">Tren omzet</string>
     <string name="reports_trend_content">Grafik tren omzet periode ini, total %1$s</string>
     <string name="cashier_review_payment">Tinjau pembayaran</string>
+    <string name="sales_history_search_hint">Cari ID transaksi atau metode bayar</string>
     <plurals name="cashier_items">
         <item quantity="one">%1$d item di keranjang</item>
         <item quantity="other">%1$d item di keranjang</item>

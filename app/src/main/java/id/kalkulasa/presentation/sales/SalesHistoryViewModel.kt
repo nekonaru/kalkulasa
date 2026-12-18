@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -46,6 +48,11 @@ class SalesHistoryViewModel @Inject constructor(
 
     private val _refreshTick = MutableStateFlow(0)
 
+    private val _search = MutableStateFlow("")
+    val search: StateFlow<String> = _search.asStateFlow()
+
+    fun onSearchChange(value: String) { _search.value = value }
+
     private val _totalRevenue = MutableStateFlow(0L)
     val totalRevenue: StateFlow<Long> = _totalRevenue.asStateFlow()
 
@@ -57,12 +64,19 @@ class SalesHistoryViewModel @Inject constructor(
      * refresh tick recreates the pager, so only one page is in memory at once
      * even for a 90-day history with thousands of rows.
      */
-    val sales: StateFlow<PagingData<Sale>> = combine(_period, _refreshTick) { period, _ ->
-        period
-    }.flatMapLatest { period ->
-        val from = DateFormatter.startOfDayDaysAgo(daysAgo(period))
-        saleRepository.salesPaging(from, System.currentTimeMillis())
-    }.cachedIn(viewModelScope)
+    val sales: StateFlow<PagingData<Sale>> = combine(
+        _period,
+        _search.debounce(150).distinctUntilChanged(),
+        _refreshTick,
+    ) { period, query, _ -> period to query }
+        .flatMapLatest { (period, query) ->
+            if (query.isBlank()) {
+                val from = DateFormatter.startOfDayDaysAgo(daysAgo(period))
+                saleRepository.salesPaging(from, System.currentTimeMillis())
+            } else {
+                saleRepository.salesSearchPaging(query)
+            }
+        }.cachedIn(viewModelScope)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PagingData.empty())
 
     init {

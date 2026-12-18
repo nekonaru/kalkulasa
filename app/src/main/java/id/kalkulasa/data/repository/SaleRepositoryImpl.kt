@@ -357,6 +357,17 @@ class SaleRepositoryImpl @Inject constructor(
     override suspend fun searchSales(query: String, limit: Int): List<Sale> =
         db.saleDao().searchSales(query.trim(), limit).map { it.toDomain() }
 
+    override fun salesSearchPaging(query: String, pageSize: Int): Flow<androidx.paging.PagingData<Sale>> =
+        Pager(
+            config = PagingConfig(
+                pageSize = pageSize,
+                initialLoadSize = pageSize,
+                enablePlaceholders = false,
+            ),
+        ) {
+            db.saleDao().pagingSearch(query.trim())
+        }.flow.map { pagingData -> pagingData.map { it.toDomain() } }
+
     override suspend fun revenueBetween(from: Long, to: Long): Long =
         db.saleDao().sumRevenueBetween(from, to)
 

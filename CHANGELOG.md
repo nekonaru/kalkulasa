@@ -1,5 +1,17 @@
 # Changelog
 
+## v9.7.0
+
+Penyempurnaan pencarian riwayat Kalkulasa.
+
+### Fitur baru
+
+- **Pencarian di Riwayat Penjualan.** Kolom cari menyaring riwayat berdasarkan ID transaksi atau metode bayar langsung di database lewat Paging 3, dengan debounce 150ms. Total omzet periode disembunyikan saat pencarian aktif agar tidak menyesatkan.
+
+### Peningkatan
+
+- **Query paging pencarian di DAO** sehingga ribuan transaksi tetap dimuat per halaman 30, bukan sekaligus.
+
 ## v9.6.0
 
 Penyempurnaan interaksi dan performa komposisi Kalkulasa.
