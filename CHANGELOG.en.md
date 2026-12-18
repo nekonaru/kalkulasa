@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.5.0
+
+Second closing phase of Kalkulasa Alive and Smooth: live badges and localization.
+
+### New features
+
+- **Receivable and payable badges in the Finance hub.** The Receivables and Payables menu cards show the unpaid total in rupiah when it is above zero, straight from the existing DAO flows.
+
+### Improvements
+
+- **The barcode label is now a resource**, consistent with the rest of the app strings.
+- **Baseline Profile regenerated through a Gradle Managed Device** with the hardened generator: 2,473 KB, shipping in the release APK.
+
 ## v9.4.0
 
 Closing phase of Kalkulasa Alive and Smooth: accessibility audit.

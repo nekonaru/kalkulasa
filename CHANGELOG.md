@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.5.0
+
+Fase penutup kedua Kalkulasa Hidup dan Halus: badge data langsung dan lokalisasi.
+
+### Fitur baru
+
+- **Badge piutang dan hutang di hub Keuangan.** Kartu menu Piutang dan Hutang menampilkan total belum lunas dalam rupiah bila lebih dari nol, langsung dari flow DAO yang sudah ada.
+
+### Peningkatan
+
+- **Label barcode menjadi resource** sehingga konsisten dengan string lain di aplikasi.
+- **Baseline Profile digenerate ulang lewat Gradle Managed Device** dengan generator yang diperkuat: 2.473 KB, terpasang di APK release.
+
 ## v9.4.0
 
 Fase penutup Kalkulasa Hidup dan Halus: audit aksesibilitas.

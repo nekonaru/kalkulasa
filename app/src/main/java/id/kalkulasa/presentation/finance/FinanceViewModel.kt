@@ -37,6 +37,8 @@ sealed interface FinanceEvent {
 class FinanceViewModel @Inject constructor(
     private val financeRepository: FinanceRepository,
     private val categoryRepository: CategoryRepository,
+    private val receivableRepository: id.kalkulasa.domain.repository.ReceivableRepository,
+    private val payableRepository: id.kalkulasa.domain.repository.PayableRepository,
 ) : ViewModel() {
 
     private val _cashBalance = MutableStateFlow(0L)
@@ -56,6 +58,13 @@ class FinanceViewModel @Inject constructor(
             purchases.map { FinanceItem.Purchase(it) })
             .sortedByDescending { it.waktu }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Unpaid totals shown as live badges on the Piutang and Hutang menu tiles. */
+    val piutangOutstanding: StateFlow<Long> = receivableRepository.observeOutstanding()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
+
+    val payableOutstanding: StateFlow<Long> = payableRepository.observeOutstanding()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
 
     private val _events = Channel<FinanceEvent>(Channel.BUFFERED)
     val events: Flow<FinanceEvent> = _events.receiveAsFlow()

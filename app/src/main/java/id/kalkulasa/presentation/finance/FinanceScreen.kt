@@ -124,6 +124,8 @@ fun FinanceScreen(
     viewModel: FinanceViewModel = hiltViewModel(),
 ) {
     val balance by viewModel.cashBalance.collectAsStateWithLifecycle()
+    val piutangOutstanding by viewModel.piutangOutstanding.collectAsStateWithLifecycle()
+    val payableOutstanding by viewModel.payableOutstanding.collectAsStateWithLifecycle()
     val items by viewModel.items.collectAsStateWithLifecycle()
     val categories by viewModel.expenseCategories.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -254,7 +256,12 @@ fun FinanceScreen(
                         groupEntries,
                         key = { it.labelRes },
                     ) { entry ->
-                        FinanceMenuTile(entry)
+                        val badge = when (entry.labelRes) {
+                            R.string.piutang_open -> piutangOutstanding.takeIf { it > 0L }
+                            R.string.payable_open -> payableOutstanding.takeIf { it > 0L }
+                            else -> null
+                        }?.let { RupiahFormatter.format(it) }
+                        FinanceMenuTile(entry, badge)
                     }
                 }
             }
@@ -326,7 +333,7 @@ private data class FinanceMenuEntry(
 )
 
 @Composable
-private fun FinanceMenuTile(entry: FinanceMenuEntry) {
+private fun FinanceMenuTile(entry: FinanceMenuEntry, badge: String? = null) {
     KalkulasaCard(
         onClick = entry.onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -341,6 +348,14 @@ private fun FinanceMenuTile(entry: FinanceMenuEntry) {
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 2,
             )
+            badge?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }

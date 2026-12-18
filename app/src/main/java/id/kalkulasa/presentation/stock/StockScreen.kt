@@ -393,7 +393,7 @@ private fun ProductDetailContent(
             )
         }
         product.barcode?.let { barcode ->
-            LabeledValueRow("Barcode", barcode)
+            LabeledValueRow(context.getString(R.string.barcode_label), barcode)
         }
         Button(onClick = onEdit, modifier = Modifier.fillMaxWidth()) {
             Text(context.getString(R.string.edit_product))
