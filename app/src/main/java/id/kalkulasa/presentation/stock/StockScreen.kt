@@ -264,6 +264,7 @@ private fun ProductsTab(
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(filteredProducts, key = { it.id }) { product ->
+                    androidx.compose.foundation.layout.Box(modifier = Modifier.animateItem()) {
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable { detailProduct = product },
                         colors = CardDefaults.cardColors(
@@ -297,6 +298,7 @@ private fun ProductsTab(
                                 )
                             }
                         }
+                    }
                     }
                 }
             }

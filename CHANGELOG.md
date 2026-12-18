@@ -1,5 +1,16 @@
 # Changelog
 
+## v9.8.0
+
+Penyempurnaan cakupan test dan kerapian tampilan Kalkulasa.
+
+### Peningkatan
+
+- **Unit test untuk enam use case yang tersisa.** Deposit (sisa terbatas nol, total, validasi penarikan), Member (tier, diskon per tier, subtotal tidak positif), Poin Loyaltias (pembulatan ke bawah per seribu, total negatif), Keuangan Lanjutan (persentase budget terbatas 100, selisih kas, status), Promosi Lanjutan (voucher nominal/persen dengan batas, harga grosir, PPN 11 persen, validasi voucher), dan Struk (header, item, desimal qty, baris diskon, label metode bayar).
+- **Test duplikat lama digabung.** `V3PromosiUseCaseTest` dihapus karena isinya tercakup penuh oleh tiga test baru yang lebih menyeluruh.
+- **Empty state lebih rapi.** Teks isi tidak lagi dirender saat kosong.
+- **Daftar Stok beranimasi.** Baris produk menganimasikan penempatan saat filter atau data berubah, konsisten dengan daftar lain.
+
 ## v9.7.0
 
 Penyempurnaan pencarian riwayat Kalkulasa.

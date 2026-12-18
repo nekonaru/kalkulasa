@@ -1,5 +1,16 @@
 # Changelog
 
+## v9.8.0
+
+Kalkulasa test coverage and display tidiness refinement.
+
+### Improvements
+
+- **Unit tests for the six remaining use cases.** Deposit (clamped remainder, totals, withdrawal validation), Member (tiers, per-tier discount, non-positive subtotal), Loyalty points (floor per thousand, negative total), Advanced finance (budget percentage capped at 100, cash difference, status), Advanced promotion (nominal/percent vouchers with caps, wholesale price, 11 percent VAT, voucher validation), and Receipt (header, items, decimal quantity, discount line, payment labels).
+- **Old duplicate tests merged.** `V3PromosiUseCaseTest` is removed because its content is fully covered by the three more thorough new tests.
+- **Tidier empty state.** The body text is no longer rendered when empty.
+- **Animated Stock list.** Product rows animate placement when the filter or data changes, consistent with other lists.
+
 ## v9.7.0
 
 Kalkulasa history search refinement.
