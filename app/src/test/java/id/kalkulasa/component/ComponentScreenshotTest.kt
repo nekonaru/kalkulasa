@@ -144,6 +144,28 @@ class ComponentScreenshotTest {
     }
 
     @Test
+    fun statCard_largeFont() {
+        composeRule.setContent {
+            val base = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides
+                    androidx.compose.ui.unit.Density(base.density, fontScale = 1.3f),
+            ) {
+                KalkulasaTheme(darkTheme = false) {
+                    Surface {
+                        StatCard(
+                            label = "Omzet hari ini",
+                            value = "Rp1.250.000",
+                            modifier = Modifier.width(320.dp).padding(16.dp),
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onRoot().captureRoboImage()
+    }
+
+    @Test
     fun errorAndEmpty_light() {
         composeRule.setContent {
             KalkulasaTheme(darkTheme = false) {

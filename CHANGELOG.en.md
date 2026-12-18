@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.3.0
+
+Adaptive phase of Kalkulasa Alive and Smooth.
+
+### New features
+
+- **Stock master-detail on wide screens.** At 840dp and above, the product list sits on the left and the selected product detail is always visible on the right; phones keep the bottom sheet. The detail body is reused by both.
+- **Large-font screenshot.** StatCard is captured at font scale 1.3x as evidence that text is not clipped when the user enlarges fonts.
+
+### Improvements
+
+- **Adaptive Finance grid.** Columns now follow screen width with a minimum of 160dp per card, so tablets show more than two columns while phones stay at two.
+
 ## v9.2.0
 
 Closing phase of Kalkulasa Alive and Smooth: onboarding, screenshot tests, and profile.

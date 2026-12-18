@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -212,6 +214,8 @@ private fun ProductsTab(
     val context = LocalContext.current
     var detailProduct by remember { mutableStateOf<Product?>(null) }
     var stockFilter by remember { mutableStateOf(0) }
+    // Expanded widths (tablets, unfolded foldables) get list and detail side by side.
+    val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 840
     val filteredProducts = remember(products, stockFilter) {
         when (stockFilter) {
             1 -> products.filter { it.isLowStock && !it.diarsipkan }
@@ -219,7 +223,14 @@ private fun ProductsTab(
             else -> products
         }
     }
-    Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier = Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier
+            .weight(if (wide) 1.1f else 1f)
+            .fillMaxSize()
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         SearchField(
             value = query,
             onValueChange = onQueryChange,
@@ -291,74 +302,112 @@ private fun ProductsTab(
             }
         }
     }
+    if (wide) {
+        Column(modifier = Modifier.weight(1f).fillMaxSize().padding(12.dp)) {
+            val product = detailProduct
+            if (product == null) {
+                KalkulasaEmptyState(
+                    title = context.getString(R.string.product_detail_hint),
+                    body = "",
+                    icon = Icons.Rounded.Inventory2,
+                )
+            } else {
+                ProductDetailContent(
+                    product = product,
+                    onEdit = { onEdit(product) },
+                    onOpenStockEntry = onOpenStockEntry,
+                    onToggleArchive = { onToggleArchive(product) },
+                )
+            }
+        }
+    }
+    }
 
-    detailProduct?.let { product ->
-        ModalBottomSheet(
-            onDismissRequest = { detailProduct = null },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+    if (!wide) {
+        detailProduct?.let { product ->
+            ModalBottomSheet(
+                onDismissRequest = { detailProduct = null },
+                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             ) {
-                Text(product.nama, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                if (product.diarsipkan) {
-                    Text(context.getString(R.string.product_archived), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
-                }
-                LabeledValueRow(
-                    context.getString(R.string.product_stock_label),
-                    "${DateFormatter.formatQty(product.stok)} ${product.satuan}",
-                )
-                LabeledValueRow(
-                    context.getString(R.string.product_min_stock_label),
-                    "${DateFormatter.formatQty(product.stokMinimum)} ${product.satuan}",
-                )
-                LabeledValueRow(
-                    context.getString(R.string.product_buy_price),
-                    RupiahFormatter.format(product.hargaBeliRata2),
-                )
-                LabeledValueRow(
-                    context.getString(R.string.product_sell_price),
-                    RupiahFormatter.format(product.hargaJual),
-                )
-                if (product.hargaGrosir > 0L) {
-                    LabeledValueRow(
-                        context.getString(R.string.product_wholesale_price),
-                        RupiahFormatter.format(product.hargaGrosir),
-                    )
-                }
-                product.barcode?.let { barcode ->
-                    LabeledValueRow("Barcode", barcode)
-                }
-                Button(
-                    onClick = {
+                ProductDetailContent(
+                    product = product,
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = 28.dp),
+                    onEdit = {
                         detailProduct = null
                         onEdit(product)
                     },
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(context.getString(R.string.edit_product)) }
-                if (!product.diarsipkan) {
-                    OutlinedButton(
-                        onClick = {
-                            detailProduct = null
-                            onOpenStockEntry()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text(context.getString(R.string.stock_in_title)) }
-                }
-                TextButton(
-                    onClick = {
+                    onOpenStockEntry = {
+                        detailProduct = null
+                        onOpenStockEntry()
+                    },
+                    onToggleArchive = {
                         detailProduct = null
                         onToggleArchive(product)
                     },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        context.getString(if (product.diarsipkan) R.string.unarchive else R.string.archive),
-                        color = if (product.diarsipkan) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                    )
-                }
+                )
             }
+        }
+    }
+}
+
+/** Detail body shared by the phone bottom sheet and the wide right pane. */
+@Composable
+private fun ProductDetailContent(
+    product: Product,
+    modifier: Modifier = Modifier,
+    onEdit: () -> Unit,
+    onOpenStockEntry: () -> Unit,
+    onToggleArchive: () -> Unit,
+) {
+    val context = LocalContext.current
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(product.nama, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+        if (product.diarsipkan) {
+            Text(context.getString(R.string.product_archived), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
+        }
+        LabeledValueRow(
+            context.getString(R.string.product_stock_label),
+            "${DateFormatter.formatQty(product.stok)} ${product.satuan}",
+        )
+        LabeledValueRow(
+            context.getString(R.string.product_min_stock_label),
+            "${DateFormatter.formatQty(product.stokMinimum)} ${product.satuan}",
+        )
+        LabeledValueRow(
+            context.getString(R.string.product_buy_price),
+            RupiahFormatter.format(product.hargaBeliRata2),
+        )
+        LabeledValueRow(
+            context.getString(R.string.product_sell_price),
+            RupiahFormatter.format(product.hargaJual),
+        )
+        if (product.hargaGrosir > 0L) {
+            LabeledValueRow(
+                context.getString(R.string.product_wholesale_price),
+                RupiahFormatter.format(product.hargaGrosir),
+            )
+        }
+        product.barcode?.let { barcode ->
+            LabeledValueRow("Barcode", barcode)
+        }
+        Button(onClick = onEdit, modifier = Modifier.fillMaxWidth()) {
+            Text(context.getString(R.string.edit_product))
+        }
+        if (!product.diarsipkan) {
+            OutlinedButton(onClick = onOpenStockEntry, modifier = Modifier.fillMaxWidth()) {
+                Text(context.getString(R.string.stock_in_title))
+            }
+        }
+        TextButton(onClick = onToggleArchive, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                context.getString(if (product.diarsipkan) R.string.unarchive else R.string.archive),
+                color = if (product.diarsipkan) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            )
         }
     }
 }

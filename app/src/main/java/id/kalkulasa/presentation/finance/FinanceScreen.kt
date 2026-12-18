@@ -193,7 +193,8 @@ fun FinanceScreen(
     ) { padding ->
         LazyVerticalGrid(
             state = gridState,
-            columns = GridCells.Fixed(2),
+            // Two columns on phones, more on tablets, so tiles keep a sane width.
+            columns = GridCells.Adaptive(minSize = 160.dp),
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),

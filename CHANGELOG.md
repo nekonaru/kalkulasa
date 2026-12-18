@@ -1,5 +1,18 @@
 # Changelog
 
+## v9.3.0
+
+Fase adaptif Kalkulasa Hidup dan Halus.
+
+### Fitur baru
+
+- **Master-detail Stok di layar lebar.** Pada lebar 840dp ke atas, daftar produk tampil di kiri dan detail produk terpilih tampil permanen di kanan; ponsel tetap memakai bottom sheet. Isi detail dipakai ulang oleh kedua tampilan.
+- **Screenshot skala font besar.** StatCard direkam pada font scale 1.3x sebagai bukti tidak ada teks terpotong saat pengguna memperbesar huruf.
+
+### Peningkatan
+
+- **Grid Keuangan adaptif.** Kolom kini mengikuti lebar layar minimal 160dp per kartu, sehingga tablet menampilkan lebih dari dua kolom dan ponsel tetap dua.
+
 ## v9.2.0
 
 Fase penutup Kalkulasa Hidup dan Halus: onboarding, screenshot test, dan profil.
