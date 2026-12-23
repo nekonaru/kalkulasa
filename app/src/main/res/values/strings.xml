@@ -10,6 +10,7 @@
     <string name="button_close">Tutup</string>
     <string name="button_confirm">Ya, lanjutkan</string>
     <string name="button_back">Kembali</string>
+    <string name="button_clear">Hapus</string>
     <string name="search">Cari…</string>
     <string name="loading">Memuat…</string>
     <string name="error_generic">Terjadi kesalahan. Coba lagi.</string>
@@ -33,6 +34,7 @@
     <string name="onboarding_benefit_stock">Stok masuk tercatat dengan modal per barang otomatis</string>
     <string name="onboarding_benefit_report">Laporan untung bersih dan saldo kas selalu tersedia</string>
     <string name="onboarding_subtitle">Kalkulasi dan kasa, dua hal yang bikin usaha tertib. Isi data usaha kamu dulu, cuma sebentar.</string>
+    <string name="onboarding_local_note">Data usaha tersimpan di perangkat ini dan bisa di-backup dari Pengaturan.</string>
     <string name="label_business_name">Nama usaha</string>
     <string name="hint_business_name">Contoh: Warung Bu Ratna</string>
     <string name="label_business_type">Jenis usaha</string>

@@ -10,6 +10,7 @@
     <string name="button_close">Close</string>
     <string name="button_confirm">Yes, continue</string>
     <string name="button_back">Back</string>
+    <string name="button_clear">Clear</string>
     <string name="search">Search…</string>
     <string name="loading">Loading…</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
@@ -33,6 +34,7 @@
     <string name="onboarding_benefit_stock">Stock-in records with automatic per-item cost</string>
     <string name="onboarding_benefit_report">Net profit and cash balance reports always available</string>
     <string name="onboarding_subtitle">Calculation and cash drawer, the two things that keep a business tidy. Fill in your business profile first, it only takes a minute.</string>
+    <string name="onboarding_local_note">Your business data stays on this device and can be backed up from Settings.</string>
     <string name="label_business_name">Business name</string>
     <string name="hint_business_name">Example: Bu Ratna Grocery</string>
     <string name="label_business_type">Business type</string>

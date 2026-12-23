@@ -4,7 +4,10 @@
 )
 package id.kalkulasa.presentation.finance
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -63,6 +67,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -73,6 +78,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -86,10 +95,14 @@ import id.kalkulasa.domain.model.CapitalEntryType
 import id.kalkulasa.domain.model.Category
 import id.kalkulasa.presentation.component.AmountField
 import id.kalkulasa.presentation.component.KalkulasaCard
+import id.kalkulasa.presentation.component.KalkulasaIconMedallion
+import id.kalkulasa.presentation.component.KalkulasaPill
 import id.kalkulasa.presentation.component.SearchField
 import id.kalkulasa.presentation.component.KalkulasaEmptyState
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
+import id.kalkulasa.presentation.theme.HeroBrush
+import id.kalkulasa.presentation.theme.OnHero
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
 import kotlinx.coroutines.flow.collectLatest
@@ -206,28 +219,78 @@ fun FinanceScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-            // Balance card
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
-            ) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        context.getString(R.string.cash_balance),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
-                    )
-                    Text(
-                        RupiahFormatter.format(balance),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { sheet = SheetMode.CAPITAL }) { Text(context.getString(R.string.add_capital)) }
-                        TextButton(onClick = { sheet = SheetMode.PRIVATE_DRAW }) { Text(context.getString(R.string.add_private_draw)) }
+                // Balance hero: cash on the gradient surface, open receivables
+                // and payables as quiet chips, capital actions below.
+                val heroGlow = id.kalkulasa.presentation.theme.AmberCuan
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(HeroBrush),
+                ) {
+                    Canvas(modifier = Modifier.matchParentSize()) {
+                        val glowRadius = size.width * 0.75f
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(
+                                    heroGlow.copy(alpha = 0.34f),
+                                    Color.Transparent,
+                                ),
+                                center = Offset(size.width * 0.92f, size.height * 0.02f),
+                                radius = glowRadius,
+                            ),
+                            radius = glowRadius,
+                            center = Offset(size.width * 0.92f, size.height * 0.02f),
+                        )
+                        drawCircle(
+                            color = Color.White.copy(alpha = 0.05f),
+                            radius = size.width * 0.5f,
+                            center = Offset(size.width * 0.02f, size.height * 1.04f),
+                        )
+                    }
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            context.getString(R.string.cash_balance),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = OnHero.copy(alpha = 0.82f),
+                        )
+                        Text(
+                            RupiahFormatter.format(balance),
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = OnHero,
+                            maxLines = 1,
+                        )
+                        if (piutangOutstanding > 0L || payableOutstanding > 0L) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (piutangOutstanding > 0L) {
+                                    HeroChip(
+                                        label = context.getString(R.string.piutang_open),
+                                        amount = RupiahFormatter.format(piutangOutstanding),
+                                    )
+                                }
+                                if (payableOutstanding > 0L) {
+                                    HeroChip(
+                                        label = context.getString(R.string.payable_open),
+                                        amount = RupiahFormatter.format(payableOutstanding),
+                                    )
+                                }
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            TextButton(
+                                onClick = { sheet = SheetMode.CAPITAL },
+                                colors = ButtonDefaults.textButtonColors(contentColor = OnHero),
+                            ) { Text(context.getString(R.string.add_capital)) }
+                            TextButton(
+                                onClick = { sheet = SheetMode.PRIVATE_DRAW },
+                                colors = ButtonDefaults.textButtonColors(contentColor = OnHero),
+                            ) { Text(context.getString(R.string.add_private_draw)) }
+                        }
                     }
                 }
-            }
             }
 
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -238,6 +301,7 @@ fun FinanceScreen(
                     value = menuQuery,
                     onValueChange = { menuQuery = it },
                     placeholder = context.getString(R.string.finance_menu_search_hint),
+                    onClear = { menuQuery = "" },
                 )
             }
             listOf(
@@ -338,29 +402,59 @@ private data class FinanceMenuEntry(
 )
 
 @Composable
+private fun HeroChip(label: String, amount: String) {
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(OnHero.copy(alpha = 0.12f))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = OnHero.copy(alpha = 0.78f),
+            maxLines = 1,
+        )
+        Text(
+            amount,
+            style = MaterialTheme.typography.labelLarge,
+            color = OnHero,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
 private fun FinanceMenuTile(entry: FinanceMenuEntry, badge: String? = null) {
     KalkulasaCard(
         onClick = entry.onClick,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Icon(entry.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                KalkulasaIconMedallion(icon = entry.icon, size = 38.dp, iconSize = 20.dp)
+                badge?.let {
+                    KalkulasaPill(
+                        text = it,
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    )
+                }
+            }
             Text(
                 stringResource(entry.labelRes),
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 2,
+                minLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
-            badge?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.error,
-                    maxLines = 1,
-                )
-            }
         }
     }
 }
@@ -389,33 +483,38 @@ private fun FinanceRow(item: FinanceItem) {
             Triple("${context.getString(R.string.entry_purchase)}: $pemasok", item.purchase.total, false)
         }
     }
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    val tone = if (isIncome) Sukses else Rugi
+    KalkulasaCard(modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(
-                if (isIncome) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
-                contentDescription = null,
-                tint = if (isIncome) Sukses else Rugi,
+            KalkulasaIconMedallion(
+                icon = if (isIncome) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                size = 40.dp,
+                iconSize = 20.dp,
+                containerColor = tone.copy(alpha = 0.14f),
+                contentColor = tone,
             )
             Column(modifier = Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.bodyLarge)
+                Text(label, style = MaterialTheme.typography.bodyLarge, maxLines = 2)
                 Text(
                     DateFormatter.formatDateTime(item.waktu) + (when (item) {
                         is FinanceItem.Capital -> item.entry.catatan
                         is FinanceItem.ExpenseItem -> item.expense.catatan
                         is FinanceItem.Purchase -> item.purchase.catatan
                     }?.let { " · $it" } ?: ""),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Text(
                 (if (isIncome) "+" else "-") + RupiahFormatter.format(signedNominal),
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (isIncome) Sukses else Rugi,
+                style = MaterialTheme.typography.titleSmall,
+                color = tone,
             )
         }
     }

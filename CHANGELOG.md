@@ -1,5 +1,23 @@
 # Changelog
 
+## v9.9.0
+
+Wajah baru Kalkulasa: sistem desain, navigasi dan layar utama yang lebih segar.
+
+### Fitur baru
+
+- **Sistem desain Lumbung yang diperbarui.** Palet teal, krem dan amber dikalibrasi ulang untuk mode terang dan gelap, dengan skala tipografi yang lebih ekspresif, angka tabular, radius kartu yang lebih lembut dan token gerak berbasis spring.
+- **Dock navigasi mengambang.** Lima tab hidup dalam dock kapsul dengan indikator seleksi beranimasi, ikon yang membesar halus, haptic tick, semantik tab untuk TalkBack, dan rail khusus tablet tetap tersedia.
+- **Beranda bento baru.** Hero omzet bergradasi dengan sparkline tujuh hari dan pill laba bersih, kartu statistik, aksi cepat ringkas, target dengan progress bar bergradasi, cincin skor kesehatan usaha, ringkasan piutang, chart tren dengan garis laba dan produk terlaris berperingkat.
+- **Keuangan dan Laporan lebih hidup.** Saldo kas tampil di hero bergradasi bersama chip piutang dan hutang, menu keuangan memakai medali ikon dan badge, laporan untung rugi menonjolkan laba bersih dan margin, dan halaman laporan kini bisa digulir.
+- **Onboarding dan layar kunci baru.** Mark merek digambar sebagai vektor Compose, animasi masuk bertahap, catatan privasi data lokal, serta getaran halus saat PIN salah.
+- **Bar kasir ringkas bergradasi** dengan total besar dan tombol bayar yang kontras.
+
+### Peningkatan
+
+- **Komponen bersama didesain ulang.** Kartu, baris daftar, chip, skeleton shimmer, empty state, error state, bar chart dan donut chart kini memakai aksen amber, border halus dan animasi yang menghormati pengaturan kurangi gerak.
+- **Golden screenshot komponen diperbarui** agar tetap menjadi referensi visual yang akurat.
+
 ## v9.8.0
 
 Penyempurnaan cakupan test dan kerapian tampilan Kalkulasa.

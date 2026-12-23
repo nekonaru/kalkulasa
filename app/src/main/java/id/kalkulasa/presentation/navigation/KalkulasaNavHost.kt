@@ -2,44 +2,67 @@
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.Assessment
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.PointOfSale
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountBalanceWallet
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.PointOfSale
-import androidx.compose.material.icons.rounded.Inventory2
-import androidx.compose.material.icons.rounded.Assessment
-import androidx.compose.material.icons.rounded.Settings
 import id.kalkulasa.R
 import id.kalkulasa.presentation.categories.CategoriesScreen
+import id.kalkulasa.presentation.component.KalkulasaMark
 import id.kalkulasa.presentation.employee.EmployeeScreen
 import id.kalkulasa.presentation.payable.PayableScreen
 import id.kalkulasa.presentation.statements.StatementsScreen
@@ -82,6 +105,9 @@ import id.kalkulasa.presentation.onboarding.OnboardingScreen
 import id.kalkulasa.presentation.reports.ReportsScreen
 import id.kalkulasa.presentation.settings.SettingsScreen
 import id.kalkulasa.presentation.stock.StockScreen
+import id.kalkulasa.presentation.theme.KalkulasaMotion
+import id.kalkulasa.presentation.theme.LocalDarkTheme
+import id.kalkulasa.presentation.theme.rememberReducedMotion
 
 private data class TabItem(
     val routeName: String,
@@ -128,11 +154,11 @@ private val tabs = listOf(
     },
 )
 
-/** Tab position for transition direction. Onboarding sits before every tab. */
-private fun routeOrder(route: String?): Int {
-    val index = tabs.indexOfFirst { it.routeName == route }
-    return if (index >= 0) index else -1
-}
+/** Tab position for transition direction. Detail routes sit outside the tabs. */
+private fun routeOrder(route: String?): Int =
+    tabs.indexOfFirst { it.routeName == route }
+
+private fun isTab(route: String?): Boolean = routeOrder(route) >= 0
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -141,8 +167,9 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
     val showChrome = currentRoute in tabs.map { it.routeName }
-    // Medium and expanded widths get a rail on the left; compact keeps the bar.
+    // Medium and expanded widths get a rail on the left; compact keeps the dock.
     val useRail = LocalConfiguration.current.screenWidthDp >= 600
+    val animate = !rememberReducedMotion()
 
     // Open the requested tab when the app is launched from a shortcut, widget
     // action or external kalkulasa:// link. Runs after unlock too, because the
@@ -159,127 +186,231 @@ fun KalkulasaNavHost(needsOnboarding: Boolean, deepLink: String? = null, deepLin
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             if (showChrome) {
-                TopAppBar(
-                    title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge) },
-                    actions = {
-                        IconButton(onClick = { navController.navigate(SettingsRoute) }) {
-                            Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.nav_settings))
-                        }
-                    },
-                )
+                KalkulasaTopBar(onSettings = { navController.navigate(SettingsRoute) })
             }
         },
         bottomBar = {
             if (showChrome && !useRail) {
-                NavigationBar {
-                    tabs.forEach { tab ->
-                        NavigationBarItem(
-                            selected = currentRoute == tab.routeName,
-                            onClick = { tab.select(navController) },
-                            icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(stringResource(tab.labelRes)) },
-                        )
-                    }
-                }
+                KalkulasaDock(
+                    currentRoute = currentRoute,
+                    onSelect = { it.select(navController) },
+                )
             }
         },
     ) { padding ->
-        val animate = !id.kalkulasa.presentation.theme.rememberReducedMotion()
         Row(modifier = Modifier.padding(padding)) {
             if (showChrome && useRail) {
-                NavigationRail {
+                NavigationRail(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    header = {
+                        KalkulasaMark(size = 38.dp, modifier = Modifier.padding(vertical = 12.dp))
+                    },
+                ) {
                     tabs.forEach { tab ->
+                        val selected = currentRoute == tab.routeName
                         NavigationRailItem(
-                            selected = currentRoute == tab.routeName,
+                            selected = selected,
                             onClick = { tab.select(navController) },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(stringResource(tab.labelRes)) },
+                            colors = NavigationRailItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
                         )
                     }
                 }
             }
-        if (needsOnboarding) {
             NavHost(
                 navController = navController,
-                startDestination = OnboardingRoute,
+                startDestination = if (needsOnboarding) OnboardingRoute else HomeRoute,
                 modifier = Modifier.weight(1f),
                 enterTransition = {
-                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
-                if (!animate) EnterTransition.None else
-                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
-                        slideInHorizontally(
-                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
-                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
-                        )
-            },
+                    when {
+                        !animate -> EnterTransition.None
+                        isTab(initialState.destination.route) && isTab(targetState.destination.route) ->
+                            fadeIn(tween(KalkulasaMotion.medium))
+                        else -> fadeIn(tween(KalkulasaMotion.medium)) +
+                            slideInHorizontally(
+                                animationSpec = tween(KalkulasaMotion.medium, easing = KalkulasaMotion.enter),
+                                initialOffsetX = { it / 8 },
+                            )
+                    }
+                },
                 exitTransition = {
-                if (!animate) ExitTransition.None else
-                    fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short))
-            },
+                    if (!animate) {
+                        ExitTransition.None
+                    } else if (isTab(initialState.destination.route) && isTab(targetState.destination.route)) {
+                        fadeOut(tween(KalkulasaMotion.short))
+                    } else {
+                        fadeOut(tween(KalkulasaMotion.short)) +
+                            slideOutHorizontally(
+                                animationSpec = tween(KalkulasaMotion.short, easing = KalkulasaMotion.exit),
+                                targetOffsetX = { -it / 16 },
+                            )
+                    }
+                },
                 popEnterTransition = {
-                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
-                if (!animate) EnterTransition.None else
-                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
-                        slideInHorizontally(
-                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
-                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
-                        )
-            },
+                    when {
+                        !animate -> EnterTransition.None
+                        isTab(initialState.destination.route) && isTab(targetState.destination.route) ->
+                            fadeIn(tween(KalkulasaMotion.medium))
+                        else -> fadeIn(tween(KalkulasaMotion.medium)) +
+                            slideInHorizontally(
+                                animationSpec = tween(KalkulasaMotion.medium, easing = KalkulasaMotion.enter),
+                                initialOffsetX = { -it / 8 },
+                            )
+                    }
+                },
                 popExitTransition = {
-                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
-                if (!animate) ExitTransition.None else
-                    fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short)) +
-                        slideOutHorizontally(
-                            targetOffsetX = { if (forward) -it / 16 else it / 16 },
-                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short),
-                        )
-            },
-        ) {
-                kalkulasaDestinations(navController)
-            }
-        } else {
-            NavHost(
-                navController = navController,
-                startDestination = HomeRoute,
-                modifier = Modifier.weight(1f),
-                enterTransition = {
-                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
-                if (!animate) EnterTransition.None else
-                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
-                        slideInHorizontally(
-                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
-                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
-                        )
-            },
-                exitTransition = {
-                if (!animate) ExitTransition.None else
-                    fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short))
-            },
-                popEnterTransition = {
-                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
-                if (!animate) EnterTransition.None else
-                    fadeIn(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium)) +
-                        slideInHorizontally(
-                            initialOffsetX = { if (forward) it / 16 else -it / 16 },
-                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.medium),
-                        )
-            },
-                popExitTransition = {
-                val forward = routeOrder(targetState.destination.route) >= routeOrder(initialState.destination.route)
-                if (!animate) ExitTransition.None else
-                    fadeOut(tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short)) +
-                        slideOutHorizontally(
-                            targetOffsetX = { if (forward) -it / 16 else it / 16 },
-                            animationSpec = tween(id.kalkulasa.presentation.theme.KalkulasaMotion.short),
-                        )
-            },
-        ) {
+                    if (!animate) {
+                        ExitTransition.None
+                    } else if (isTab(initialState.destination.route) && isTab(targetState.destination.route)) {
+                        fadeOut(tween(KalkulasaMotion.short))
+                    } else {
+                        fadeOut(tween(KalkulasaMotion.short)) +
+                            slideOutHorizontally(
+                                animationSpec = tween(KalkulasaMotion.short, easing = KalkulasaMotion.exit),
+                                targetOffsetX = { it / 8 },
+                            )
+                    }
+                },
+            ) {
                 kalkulasaDestinations(navController)
             }
         }
+    }
+}
 
+@Composable
+private fun KalkulasaTopBar(onSettings: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        KalkulasaMark(size = 30.dp)
+        Spacer(modifier = Modifier.width(10.dp))
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Spacer(modifier = Modifier.weight(1f))
+        FilledTonalIconButton(
+            onClick = onSettings,
+            shape = CircleShape,
+            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+        ) {
+            Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.nav_settings))
+        }
+    }
+}
+
+/**
+ * Floating bottom dock. The selected tab gets a soft tonal capsule and a
+ * spring-scaled icon; labels stay visible so every destination is readable at
+ * a glance. A haptic tick confirms the switch on devices that support it.
+ */
+@Composable
+private fun KalkulasaDock(currentRoute: String?, onSelect: (TabItem) -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            shadowElevation = if (LocalDarkTheme.current) 0.dp else 10.dp,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 62.dp)
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                tabs.forEach { tab ->
+                    val selected = currentRoute == tab.routeName
+                    val container by androidx.compose.animation.animateColorAsState(
+                        targetValue = if (selected) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent,
+                        animationSpec = tween(KalkulasaMotion.medium),
+                        label = "dockContainer",
+                    )
+                    val content by androidx.compose.animation.animateColorAsState(
+                        targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        animationSpec = tween(KalkulasaMotion.medium),
+                        label = "dockContent",
+                    )
+                    val iconScale by animateFloatAsState(
+                        targetValue = if (selected) 1.08f else 1f,
+                        animationSpec = KalkulasaMotion.snappySpring,
+                        label = "dockIconScale",
+                    )
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(18.dp))
+                            .selectable(
+                                selected = selected,
+                                role = androidx.compose.ui.semantics.Role.Tab,
+                                onClick = {
+                                    if (!selected) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onSelect(tab)
+                                    }
+                                },
+                            )
+                            .padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(width = 44.dp, height = 26.dp)
+                                .clip(CircleShape)
+                                .background(container),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = tab.icon,
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    },
+                                tint = content,
+                            )
+                        }
+                        Text(
+                            text = stringResource(tab.labelRes),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = content,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -442,4 +573,5 @@ private fun NavGraphBuilder.kalkulasaDestinations(navController: NavHostControll
             composable<ReportsRoute> { ReportsScreen() }
             composable<SettingsRoute> {
                 SettingsScreen(onBack = { navController.popBackStack() })
-            }}
+            }
+}

@@ -1,5 +1,23 @@
 # Changelog
 
+## v9.9.0
+
+A fresh face for Kalkulasa: design system, navigation and main screens renewed.
+
+### New features
+
+- **Updated Lumbung design system.** The teal, cream and amber palette is recalibrated for light and dark mode, with a more expressive type scale, tabular figures, softer card radii and spring-based motion tokens.
+- **Floating navigation dock.** Five tabs live in a capsule dock with an animated selection indicator, gently scaling icons, a haptic tick, tab semantics for TalkBack, and the tablet rail kept intact.
+- **New bento Home.** A gradient revenue hero with a seven-day sparkline and net profit pill, stat cards, compact quick actions, targets with gradient progress bars, a business health score ring, receivables summary, trend chart with a profit line and ranked best sellers.
+- **Livelier Finance and Reports.** Cash balance sits on a gradient hero with receivable and payable chips, the finance menu uses icon medallions and badges, the profit and loss report highlights net profit and margin, and the reports page now scrolls.
+- **New onboarding and lock screen.** The brand mark is drawn as a Compose vector, entrance animations are staggered, a local data privacy note is shown, and a subtle shake marks a wrong PIN.
+- **Gradient cashier summary bar** with a large total and a contrasting pay button.
+
+### Improvements
+
+- **Shared components redesigned.** Cards, list rows, chips, shimmer skeletons, empty states, error states, bar charts and donut charts now use amber accents, hairline borders and motion that respects reduced motion.
+- **Component screenshot goldens updated** so they stay an accurate visual reference.
+
 ## v9.8.0
 
 Kalkulasa test coverage and display tidiness refinement.

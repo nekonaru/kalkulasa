@@ -47,6 +47,8 @@ import id.kalkulasa.R
 import id.kalkulasa.core.datastore.ThemeMode
 import id.kalkulasa.presentation.component.OnLifecycleResume
 import id.kalkulasa.presentation.component.SectionHeader
+import id.kalkulasa.presentation.component.KalkulasaCard
+import id.kalkulasa.presentation.component.KalkulasaFilterChip
 import kotlinx.coroutines.flow.collectLatest
 import id.kalkulasa.presentation.component.KalkulasaBackButton
 
@@ -119,25 +121,34 @@ fun SettingsScreen(
         ) {
             // Business profile
             SectionHeader(context.getString(R.string.settings_business))
-            OutlinedTextField(
-                value = state.namaUsaha,
-                onValueChange = viewModel::onNama,
-                label = { Text(context.getString(R.string.label_business_name)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            OutlinedTextField(
-                value = state.jenisUsaha,
-                onValueChange = viewModel::onJenis,
-                label = { Text(context.getString(R.string.label_business_type)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Button(onClick = viewModel::saveProfile, modifier = Modifier.fillMaxWidth()) {
-                Text(context.getString(R.string.button_save))
+            KalkulasaCard {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    OutlinedTextField(
+                        value = state.namaUsaha,
+                        onValueChange = viewModel::onNama,
+                        label = { Text(context.getString(R.string.label_business_name)) },
+                        singleLine = true,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    OutlinedTextField(
+                        value = state.jenisUsaha,
+                        onValueChange = viewModel::onJenis,
+                        label = { Text(context.getString(R.string.label_business_type)) },
+                        singleLine = true,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Button(onClick = viewModel::saveProfile, modifier = Modifier.fillMaxWidth()) {
+                        Text(context.getString(R.string.button_save))
+                    }
+                }
             }
 
-            HorizontalDivider()
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
             // Appearance
             SectionHeader(context.getString(R.string.settings_appearance))
@@ -147,10 +158,10 @@ fun SettingsScreen(
                     ThemeMode.LIGHT to R.string.theme_light,
                     ThemeMode.DARK to R.string.theme_dark,
                 ).forEach { (mode, label) ->
-                    FilterChip(
+                    KalkulasaFilterChip(
+                        label = context.getString(label),
                         selected = themeMode == mode,
                         onClick = { viewModel.setThemeMode(mode) },
-                        label = { Text(context.getString(label)) },
                     )
                 }
             }
@@ -162,10 +173,10 @@ fun SettingsScreen(
                     false to R.string.mode_pro,
                     true to R.string.mode_warung,
                 ).forEach { (warung, label) ->
-                    FilterChip(
+                    KalkulasaFilterChip(
+                        label = context.getString(label),
                         selected = warungMode == warung,
                         onClick = { viewModel.setWarungMode(warung) },
-                        label = { Text(context.getString(label)) },
                     )
                 }
             }
@@ -177,18 +188,18 @@ fun SettingsScreen(
                     id.kalkulasa.core.localization.LanguagePreference.INDONESIAN to R.string.language_indonesian,
                     id.kalkulasa.core.localization.LanguagePreference.ENGLISH to R.string.language_english,
                 ).forEach { (lang, label) ->
-                    FilterChip(
+                    KalkulasaFilterChip(
+                        label = context.getString(label),
                         selected = language == lang,
                         onClick = {
                             viewModel.setLanguage(lang)
                             (context as? android.app.Activity)?.recreate()
                         },
-                        label = { Text(context.getString(label)) },
                     )
                 }
             }
 
-            HorizontalDivider()
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
             // Security
             SectionHeader(context.getString(R.string.settings_security))
@@ -225,7 +236,7 @@ fun SettingsScreen(
                 }
             }
 
-            HorizontalDivider()
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
             // Data
             SectionHeader(context.getString(R.string.settings_data))
