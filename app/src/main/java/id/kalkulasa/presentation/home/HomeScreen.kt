@@ -39,8 +39,6 @@ import androidx.compose.material.icons.rounded.Payments
 import androidx.compose.material.icons.rounded.PointOfSale
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.automirrored.rounded.TrendingDown
-import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -104,6 +102,7 @@ import id.kalkulasa.presentation.theme.KalkulasaMotion
 import id.kalkulasa.presentation.theme.OnHero
 import id.kalkulasa.presentation.theme.Rugi
 import id.kalkulasa.presentation.theme.Sukses
+import id.kalkulasa.presentation.theme.kalkulasaEnter
 import id.kalkulasa.presentation.theme.pressScale
 import id.kalkulasa.presentation.theme.rememberReducedMotion
 import kotlin.math.max
@@ -189,14 +188,18 @@ fun HomeScreen(
                     }
                 }
                 item {
-                    HomeGreeting(
-                        name = state.namaUsaha,
-                        fallback = context.getString(R.string.home_greeting_line),
-                    )
+                    Box(modifier = Modifier.kalkulasaEnter(0)) {
+                        HomeGreeting(
+                            name = state.namaUsaha,
+                            fallback = context.getString(R.string.home_greeting_line),
+                        )
+                    }
                 }
                 if (state.namaUsaha.isNotBlank() && needsBackup) {
                     item {
-                        BackupBanner(days = backupDays, onOpenSettings = onOpenSettings)
+                        Box(modifier = Modifier.kalkulasaEnter(55)) {
+                            BackupBanner(days = backupDays, onOpenSettings = onOpenSettings)
+                        }
                     }
                 }
                 item {
@@ -218,15 +221,17 @@ fun HomeScreen(
                 }
                 if ("stats" in activeWidgets) {
                     item {
-                        HeroSummary(
-                            omzet = state.omzetToday,
-                            profit = state.netProfitToday,
-                            trend = state.trend,
-                        )
+                        Box(modifier = Modifier.kalkulasaEnter(90)) {
+                            HeroSummary(
+                                omzet = state.omzetToday,
+                                profit = state.netProfitToday,
+                                trend = state.trend,
+                            )
+                        }
                     }
                     item {
                         Row(
-                            modifier = Modifier.height(IntrinsicSize.Min),
+                            modifier = Modifier.height(IntrinsicSize.Min).kalkulasaEnter(150),
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             StatCard(
@@ -247,15 +252,21 @@ fun HomeScreen(
                 }
                 if (!warungMode) {
                     item {
-                        QuickActions(
-                            onOpenCashier = onOpenCashier,
-                            onOpenStock = onOpenStock,
-                            onOpenFinance = onOpenFinance,
-                        )
+                        Box(modifier = Modifier.kalkulasaEnter(210)) {
+                            QuickActions(
+                                onOpenCashier = onOpenCashier,
+                                onOpenStock = onOpenStock,
+                                onOpenFinance = onOpenFinance,
+                            )
+                        }
                     }
                 }
                 if ("target" in activeWidgets && (state.targetHarian > 0 || state.targetBulanan > 0)) {
-                    item { TargetCard(state) }
+                    item {
+                        Box(modifier = Modifier.kalkulasaEnter(240)) {
+                            TargetCard(state)
+                        }
+                    }
                 }
                 if (warungMode) {
                     item {
@@ -275,16 +286,25 @@ fun HomeScreen(
                 }
                 if (!warungMode) {
                     if ("health" in activeWidgets) {
-                        item { HealthScoreCard(health = state.health) }
+                        item {
+                            Box(modifier = Modifier.kalkulasaEnter(270)) {
+                                HealthScoreCard(health = state.health)
+                            }
+                        }
                     }
                     if (state.piutangOutstanding > 0) {
                         item {
-                            PiutangCard(outstanding = state.piutangOutstanding, onOpenPiutang = onOpenPiutang)
+                            Box(modifier = Modifier.kalkulasaEnter(300)) {
+                                PiutangCard(outstanding = state.piutangOutstanding, onOpenPiutang = onOpenPiutang)
+                            }
                         }
                     }
                     if ("trend" in activeWidgets) {
                         item {
-                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.kalkulasaEnter(330),
+                            ) {
                                 SectionHeader(context.getString(R.string.trend_7_days))
                                 KalkulasaCard {
                                     TrendChart(
@@ -396,10 +416,27 @@ private fun HeroSummary(omzet: Long, profit: Long, trend: List<DailyPoint>) {
     val brush = HeroBrush
     val onHero = OnHero
     val glow = HeroGlow
+    val reduced = rememberReducedMotion()
+    val animatedOmzet by animateFloatAsState(
+        targetValue = omzet.toFloat(),
+        animationSpec = if (reduced) {
+            androidx.compose.animation.core.snap()
+        } else {
+            tween(900, easing = KalkulasaMotion.enter)
+        },
+        label = "heroOmzet",
+    )
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(
+                RoundedCornerShape(
+                    topStart = 32.dp,
+                    topEnd = 32.dp,
+                    bottomEnd = 32.dp,
+                    bottomStart = 20.dp,
+                ),
+            )
             .background(brush),
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {
@@ -418,19 +455,45 @@ private fun HeroSummary(omzet: Long, profit: Long, trend: List<DailyPoint>) {
                 radius = size.width * 0.5f,
                 center = Offset(size.width * 0.02f, size.height * 1.04f),
             )
+            // Concentric lumbung rings spilling from the top right corner.
+            val ringCenter = Offset(size.width * 1.04f, size.height * -0.18f)
+            listOf(0.52f, 0.40f, 0.28f).forEachIndexed { index, fraction ->
+                drawCircle(
+                    color = glow.copy(alpha = 0.38f - index * 0.09f),
+                    radius = size.width * fraction,
+                    center = ringCenter,
+                    style = Stroke(width = 5f),
+                )
+            }
+            drawCircle(
+                color = glow.copy(alpha = 0.85f),
+                radius = 6f,
+                center = Offset(size.width * 0.82f, size.height * 0.30f),
+            )
         }
         Column(
-            modifier = Modifier.padding(20.dp),
+            modifier = Modifier.padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(glow),
+                )
+                Text(
+                    text = stringResource(R.string.omzet_today),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = onHero.copy(alpha = 0.85f),
+                )
+            }
             Text(
-                text = stringResource(R.string.omzet_today),
-                style = MaterialTheme.typography.labelMedium,
-                color = onHero.copy(alpha = 0.82f),
-            )
-            Text(
-                text = RupiahFormatter.format(omzet),
-                style = MaterialTheme.typography.headlineLarge,
+                text = RupiahFormatter.format(animatedOmzet.toLong()),
+                style = MaterialTheme.typography.displaySmall,
                 color = onHero,
                 maxLines = 1,
             )

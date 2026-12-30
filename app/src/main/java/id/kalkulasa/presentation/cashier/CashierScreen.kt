@@ -197,21 +197,46 @@ fun CashierScreen(
                 // height and payment lives in a bottom sheet on compact widths.
                 val summaryBrush = HeroBrush
                 val onHero = OnHero
+                val cartPulse = remember { androidx.compose.animation.core.Animatable(1f) }
+                LaunchedEffect(cart.size) {
+                    if (cart.isNotEmpty()) {
+                        cartPulse.snapTo(1.18f)
+                        cartPulse.animateTo(
+                            1f,
+                            androidx.compose.animation.core.spring(
+                                stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow,
+                            ),
+                        )
+                    }
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(12.dp)
-                        .clip(RoundedCornerShape(24.dp))
+                        .clip(
+                            RoundedCornerShape(
+                                topStart = 28.dp,
+                                topEnd = 28.dp,
+                                bottomEnd = 28.dp,
+                                bottomStart = 18.dp,
+                            ),
+                        )
                         .background(summaryBrush)
                         .clickable(enabled = cart.isNotEmpty()) { showCartSheet = true }
-                        .padding(16.dp),
+                        .padding(horizontal = 18.dp, vertical = 16.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Column {
+                        Column(
+                            modifier = Modifier.graphicsLayer {
+                                scaleX = cartPulse.value
+                                scaleY = cartPulse.value
+                                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                            },
+                        ) {
                             Text(
                                 context.resources.getQuantityString(R.plurals.cashier_items, cart.size, cart.size),
                                 style = MaterialTheme.typography.bodySmall,

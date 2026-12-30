@@ -5,14 +5,21 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 /**
- * Shape scale with generous radii. Cards use large, chips use small and
- * bottom sheets use extraLarge. Every shape stays a rounded rectangle so the
- * app reads as soft but still structured.
+ * Expressive Senja scale. Cards use [KalkulasaCardShape] with one softer
+ * bottom corner, chips and fields use small or medium, sheets extraLarge.
  */
 val KalkulasaShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(32.dp),
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(28.dp),
+    extraLarge = RoundedCornerShape(36.dp),
+)
+
+/** Asymmetric card corner: generous on three sides, calmer at bottom start. */
+val KalkulasaCardShape = RoundedCornerShape(
+    topStart = 28.dp,
+    topEnd = 28.dp,
+    bottomEnd = 28.dp,
+    bottomStart = 18.dp,
 )

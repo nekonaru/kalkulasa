@@ -7,21 +7,24 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-// Brand palette "Lumbung": deep teal ink, warm paper and an amber highlight.
+// Brand palette "Senja Lumbung": burnt coral carries actions and the cashier,
+// deep teal ink carries heroes and the mark, warm paper stays the canvas.
 // Raw values only build the color schemes; screens read Material roles or the
 // semantic getters at the bottom of this file.
-val TealLumbung = Color(0xFF0C4553)
-val TealLumbungDark = Color(0xFF062E39)
-val TealLumbungLight = Color(0xFF1E6F80)
-val TealMist = Color(0xFFD6EAE7)
-val TintaMalam = Color(0xFF082A32)
-val KremKasa = Color(0xFFFAF4E7)
-val KremKasaDark = Color(0xFF0A171C)
-val KremSurface = Color(0xFFFFFCF4)
+val TealLumbung = Color(0xFF0B4F4A)
+val TealLumbungDark = Color(0xFF083B3E)
+val TealLumbungLight = Color(0xFF0F766E)
+val TealMist = Color(0xFFCCE7DF)
+val TintaMalam = Color(0xFF2B1A12)
+val KremKasa = Color(0xFFFAF1E2)
+val KremKasaDark = Color(0xFF17100C)
+val KremSurface = Color(0xFFFFFBF4)
+val KoralSenja = Color(0xFFB93A0E)
+val KoralSenjaLight = Color(0xFFFFB59A)
 
 internal val AmberCuanRaw = Color(0xFFE8A317)
 internal val AmberCuanDarkRaw = Color(0xFF8F5200)
-internal val SuksesRaw = Color(0xFF2E7D4F)
+internal val SuksesRaw = Color(0xFF1E7A4C)
 internal val RugiRaw = Color(0xFFB3261E)
 internal val InfoRaw = Color(0xFF2F6F8F)
 
@@ -37,6 +40,7 @@ data class ExtendedColors(
     val warningStrong: Color,
     val info: Color,
     val heroStart: Color,
+    val heroMid: Color,
     val heroEnd: Color,
     val heroGlow: Color,
     val onHero: Color,
@@ -49,18 +53,19 @@ internal val LightExtendedColors = ExtendedColors(
     warning = AmberCuanRaw,
     warningStrong = AmberCuanDarkRaw,
     info = InfoRaw,
-    heroStart = TealLumbung,
-    heroEnd = TealLumbungDark,
-    heroGlow = AmberCuanRaw,
-    onHero = KremKasa,
+    heroStart = TealLumbungDark,
+    heroMid = Color(0xFF0B5C56),
+    heroEnd = Color(0xFF123B4F),
+    heroGlow = Color(0xFFFF8A5C),
+    onHero = Color(0xFFFFF7E8),
     chart = listOf(
-        Color(0xFF0F5A6B),
+        Color(0xFFB93A0E),
+        Color(0xFF0F766E),
         Color(0xFFE8A317),
-        Color(0xFFB4552D),
-        Color(0xFF2E7D4F),
-        Color(0xFF3B6FA0),
-        Color(0xFF8A4E7D),
-        Color(0xFFB24C63),
+        Color(0xFF6B3A5B),
+        Color(0xFF1E7A4C),
+        Color(0xFF2F6F8F),
+        Color(0xFFC2543A),
         Color(0xFF5C6B70),
     ),
 )
@@ -71,18 +76,19 @@ internal val DarkExtendedColors = ExtendedColors(
     warning = Color(0xFFF7C65D),
     warningStrong = Color(0xFFFFD98A),
     info = Color(0xFF8FC7E8),
-    heroStart = Color(0xFF15505C),
-    heroEnd = Color(0xFF0A2A32),
-    heroGlow = Color(0xFFF7C65D),
+    heroStart = Color(0xFF0A3D42),
+    heroMid = Color(0xFF0E5A52),
+    heroEnd = Color(0xFF0D2E44),
+    heroGlow = Color(0xFFFFB59A),
     onHero = Color(0xFFFFF7E8),
     chart = listOf(
-        Color(0xFF6FB3C4),
+        Color(0xFFFFB59A),
+        Color(0xFF7AD1C3),
         Color(0xFFF5C563),
-        Color(0xFFE8946F),
+        Color(0xFFE3B7D4),
         Color(0xFF7FD6A2),
-        Color(0xFF8FB8E0),
-        Color(0xFFC99ABE),
-        Color(0xFFE79AAE),
+        Color(0xFF8FC7E8),
+        Color(0xFFF2A18A),
         Color(0xFF9FB0B6),
     ),
 )
@@ -113,8 +119,16 @@ val Info: Color
 val HeroBrush: Brush
     @Composable @ReadOnlyComposable
     get() = Brush.linearGradient(
-        colors = listOf(LocalExtendedColors.current.heroStart, LocalExtendedColors.current.heroEnd),
+        colors = listOf(
+            LocalExtendedColors.current.heroStart,
+            LocalExtendedColors.current.heroMid,
+            LocalExtendedColors.current.heroEnd,
+        ),
     )
+
+/** Solid deep teal ink of the hero, used for the brand mark tile. */
+val HeroInk: Color
+    @Composable @ReadOnlyComposable get() = LocalExtendedColors.current.heroStart
 
 /** Warm glow drawn over the hero gradient, behind the content. */
 val HeroGlow: Color

@@ -151,6 +151,7 @@
 | Feature | Description |
 |---------|-------------|
 | **Theme** | Light, dark or follow the system |
+| **Senja Lumbung look** | The v10 visual identity: burnt coral for actions and the cashier, deep teal ink for heroes, a floating dark navigation dock, asymmetric card corners, and staggered entrance motion that respects reduced motion |
 | **Warung / Pro mode** | Warung mode for a simplified view, Pro mode for the full feature set |
 | **App language** | Bahasa Indonesia (default) or English, switch in Settings and it applies instantly |
 | **PIN lock** | Optional 6-digit PIN to protect the app |
@@ -187,7 +188,7 @@
 ### Option A: Download the APK (easiest)
 
 1. Open the [Releases](https://github.com/nekonaru/kalkulasa/releases) page
-2. Download `kalkulasa-v9.8.0.apk`
+2. Download `kalkulasa-v10.0.0.apk`
 3. Open it on your phone and allow installs from unknown sources if asked
 4. Open the app and fill in your business profile
 

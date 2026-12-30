@@ -1,5 +1,25 @@
 # Changelog
 
+## v10.0.0
+
+Senja Lumbung: a new visual identity for Kalkulasa with burnt coral as the action color, deep teal ink for heroes, and livelier motion.
+
+### New features
+
+- **Senja Lumbung palette.** Burnt coral replaces teal as the primary color for buttons and the cashier, deep teal becomes the secondary color and hero surface, warm paper stays the canvas, and dark mode uses warm brown with a bright coral accent. Main text contrast is verified above 4.5:1 in light and dark mode.
+- **Floating dark navigation dock.** Five tabs now live in a dark ink capsule; the active tab gets a filled coral capsule with bright icon and label, and scales up with an expressive spring, with the haptic tick kept from before.
+- **Home hero with lumbung rings.** The hero surface uses a three-stop gradient from teal ink to deep blue, concentric coral rings in the top right corner, a sunset marker dot, asymmetric corners, revenue counting up with animation, and the net profit pill kept readable as text.
+- **Staggered entrance on Home.** Greeting, backup banner, hero, stats, quick actions, target, health score, receivables, and trend enter in turn with fade, an 18dp rise, and scale from 0.97, then stop completely under reduced motion.
+- **Pulsing cashier bar.** The cashier bar total briefly scales up with a spring each time an item is added, with the same asymmetric corners as other cards.
+- **Sunset home screen widget.** The widget card uses a warm paper background with a stroke, a coral Cashier button with bright text, and a sand Stock button with ink text.
+
+### Improvements
+
+- **Expressive shapes across the app.** Card radii grow to 28dp with a calmer bottom start corner, the search field becomes a 20dp squircle, icon medallions become 35 percent squircles, and the settings button follows the same profile.
+- **Shared components refreshed.** StatCard gains a coral, amber, and teal gradient accent at the top; section headers use a vertical gradient bar; cards use the brightest surface with a softer border; selected filter chips follow coral; bar charts use 14dp corners and the donut uses a 30px stroke.
+- **Bar chart color roles swap.** Unselected bars use coral and the selected bar uses teal, still with the selected day summary as text for TalkBack.
+- **Component screenshot goldens updated** so they stay an accurate visual reference.
+
 ## v9.9.0
 
 A fresh face for Kalkulasa: design system, navigation and main screens renewed.

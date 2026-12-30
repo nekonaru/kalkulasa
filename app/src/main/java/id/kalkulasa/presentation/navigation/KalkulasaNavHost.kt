@@ -53,6 +53,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -297,17 +298,18 @@ private fun KalkulasaTopBar(onSettings: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        KalkulasaMark(size = 30.dp)
+        KalkulasaMark(size = 34.dp)
         Spacer(modifier = Modifier.width(10.dp))
         Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(modifier = Modifier.weight(1f))
         FilledTonalIconButton(
             onClick = onSettings,
-            shape = CircleShape,
+            shape = RoundedCornerShape(14.dp),
             colors = IconButtonDefaults.filledTonalIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 contentColor = MaterialTheme.colorScheme.onSurface,
@@ -319,13 +321,24 @@ private fun KalkulasaTopBar(onSettings: () -> Unit) {
 }
 
 /**
- * Floating bottom dock. The selected tab gets a soft tonal capsule and a
+ * Floating dark bottom dock. The selected tab gets a coral capsule and a
  * spring-scaled icon; labels stay visible so every destination is readable at
  * a glance. A haptic tick confirms the switch on devices that support it.
  */
 @Composable
 private fun KalkulasaDock(currentRoute: String?, onSelect: (TabItem) -> Unit) {
     val haptic = LocalHapticFeedback.current
+    val dark = LocalDarkTheme.current
+    val dockColor = if (dark) {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    } else {
+        MaterialTheme.colorScheme.inverseSurface
+    }
+    val unselectedDock = if (dark) {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    } else {
+        MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.72f)
+    }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -334,10 +347,17 @@ private fun KalkulasaDock(currentRoute: String?, onSelect: (TabItem) -> Unit) {
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-            shadowElevation = if (LocalDarkTheme.current) 0.dp else 10.dp,
+            shape = RoundedCornerShape(34.dp),
+            color = dockColor,
+            border = BorderStroke(
+                1.dp,
+                if (dark) {
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                } else {
+                    MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.14f)
+                },
+            ),
+            shadowElevation = if (dark) 0.dp else 14.dp,
         ) {
             Row(
                 modifier = Modifier
@@ -350,18 +370,18 @@ private fun KalkulasaDock(currentRoute: String?, onSelect: (TabItem) -> Unit) {
                 tabs.forEach { tab ->
                     val selected = currentRoute == tab.routeName
                     val container by androidx.compose.animation.animateColorAsState(
-                        targetValue = if (selected) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent,
-                        animationSpec = tween(KalkulasaMotion.medium),
+                        targetValue = if (selected) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent,
+                        animationSpec = tween(KalkulasaMotion.medium, easing = KalkulasaMotion.enter),
                         label = "dockContainer",
                     )
                     val content by androidx.compose.animation.animateColorAsState(
-                        targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        targetValue = if (selected) MaterialTheme.colorScheme.onPrimary else unselectedDock,
                         animationSpec = tween(KalkulasaMotion.medium),
                         label = "dockContent",
                     )
                     val iconScale by animateFloatAsState(
-                        targetValue = if (selected) 1.08f else 1f,
-                        animationSpec = KalkulasaMotion.snappySpring,
+                        targetValue = if (selected) 1.12f else 1f,
+                        animationSpec = KalkulasaMotion.expressiveSpring,
                         label = "dockIconScale",
                     )
                     Column(
@@ -404,6 +424,7 @@ private fun KalkulasaDock(currentRoute: String?, onSelect: (TabItem) -> Unit) {
                         Text(
                             text = stringResource(tab.labelRes),
                             style = MaterialTheme.typography.labelSmall,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                             color = content,
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,

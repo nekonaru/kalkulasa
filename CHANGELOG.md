@@ -1,5 +1,25 @@
 # Changelog
 
+## v10.0.0
+
+Senja Lumbung: identitas visual baru Kalkulasa dengan koral senja sebagai warna aksi, tinta teal dalam untuk hero, dan gerakan yang lebih hidup.
+
+### Fitur baru
+
+- **Palet Senja Lumbung.** Koral senja menggantikan teal sebagai warna primer untuk tombol dan kasir, teal dalam menjadi warna sekunder dan permukaan hero, kertas hangat tetap menjadi kanvas, dan mode gelap memakai cokelat hangat dengan aksen koral terang. Kontras teks utama terverifikasi di atas 4.5:1 pada mode terang dan gelap.
+- **Dock navigasi gelap mengambang.** Lima tab kini berada di dalam kapsul tinta gelap; tab aktif ditandai kapsul koral berisi dengan ikon dan label terang, dipilih, dan membesar dengan spring ekspresif, disertai haptic tick seperti sebelumnya.
+- **Hero Beranda bercincin lumbung.** Permukaan hero memakai gradasi tiga warna dari tinta teal ke biru dalam, cincin konsentris koral di sudut kanan atas, titik penanda senja, sudut asimetris, angka omzet yang naik dengan animasi hitung, dan pill laba bersih tetap terbaca sebagai teks.
+- **Animasi masuk bertahap di Beranda.** Sapaan, banner backup, hero, statistik, aksi cepat, target, skor kesehatan, piutang, dan tren masuk bergantian dengan fade, kenaikan 18dp, dan skala dari 0.97, lalu berhenti total saat kurangi gerak aktif.
+- **Bar kasir berdenyut.** Total pada bar kasir membesar sesaat dengan spring setiap item ditambahkan, dengan sudut asimetris yang sama seperti kartu lain.
+- **Widget layar utama bergaya senja.** Kartu widget memakai latar kertas hangat ber-stroke, tombol Kasir koral dengan teks terang, dan tombol Stok pasir dengan teks tinta.
+
+### Peningkatan
+
+- **Bentuk ekspresif di seluruh aplikasi.** Radius kartu naik menjadi 28dp dengan sudut bawah mulai yang lebih tenang, field pencarian menjadi squircle 20dp, medali ikon menjadi squircle 35 persen, dan tombol pengaturan berprofil sama.
+- **Komponen bersama diperbarui.** StatCard mendapat aksen gradasi koral, amber, dan teal di bagian atas; header seksi memakai garis gradasi vertikal; kartu memakai permukaan paling terang dengan border lebih halus; filter chip terpilih mengikuti koral; grafik batang memakai sudut 14dp dan donut memakai goresan 30px.
+- **Bar chart kini bertukar peran warna.** Batang tidak terpilih memakai koral dan batang terpilih memakai teal, tetap disertai ringkasan teks hari terpilih untuk TalkBack.
+- **Golden screenshot komponen diperbarui** agar tetap menjadi referensi visual yang akurat.
+
 ## v9.9.0
 
 Wajah baru Kalkulasa: sistem desain, navigasi dan layar utama yang lebih segar.

@@ -151,6 +151,7 @@
 | Fitur | Deskripsi |
 |---------|-------------|
 | **Tema** | Terang, gelap atau ikut sistem |
+| **Tampilan Senja Lumbung** | Identitas visual v10: koral senja untuk aksi dan kasir, tinta teal dalam untuk hero, dock navigasi gelap mengambang, kartu bersudut asimetris, dan animasi masuk bertahap yang menghormati kurangi gerak |
 | **Mode Warung / Pro** | Mode Warung untuk tampilan sederhana, Mode Pro untuk fitur lengkap |
 | **Bahasa aplikasi** | Bahasa Indonesia (default) atau English, ganti di Pengaturan dan langsung berlaku |
 | **Kunci PIN** | PIN 6 digit opsional untuk mengunci aplikasi |
@@ -187,7 +188,7 @@
 ### Opsi A: Unduh APK (paling mudah)
 
 1. Buka halaman [Releases](https://github.com/nekonaru/kalkulasa/releases)
-2. Unduh `kalkulasa-v9.8.0.apk`
+2. Unduh `kalkulasa-v10.0.0.apk`
 3. Buka di ponsel kamu dan izinkan instalasi dari sumber tidak dikenal jika diminta
 4. Buka aplikasi dan isi profil usaha kamu
 

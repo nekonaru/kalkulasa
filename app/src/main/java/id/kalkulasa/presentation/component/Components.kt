@@ -88,8 +88,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.kalkulasa.R
 import id.kalkulasa.core.util.RupiahFormatter
+import androidx.compose.foundation.shape.RoundedCornerShape
 import id.kalkulasa.presentation.theme.AmberCuan
+import id.kalkulasa.presentation.theme.HeroInk
+import id.kalkulasa.presentation.theme.KalkulasaCardShape
 import id.kalkulasa.presentation.theme.KalkulasaMotion
+import id.kalkulasa.presentation.theme.OnHero
 import id.kalkulasa.presentation.theme.KalkulasaSpacing
 import id.kalkulasa.presentation.theme.LocalDarkTheme
 import id.kalkulasa.presentation.theme.pressScale
@@ -105,8 +109,8 @@ import kotlin.math.min
 fun KalkulasaMark(
     modifier: Modifier = Modifier,
     size: Dp = 36.dp,
-    containerColor: Color = MaterialTheme.colorScheme.primary,
-    contentColor: Color = MaterialTheme.colorScheme.onPrimary,
+    containerColor: Color = HeroInk,
+    contentColor: Color = OnHero,
     accentColor: Color = AmberCuan,
 ) {
     Canvas(modifier = modifier.size(size)) {
@@ -184,7 +188,7 @@ fun KalkulasaIconMedallion(
     Box(
         modifier = modifier
             .size(size)
-            .clip(if (size <= 36.dp) MaterialTheme.shapes.small else CircleShape)
+            .clip(RoundedCornerShape(percent = 35))
             .background(containerColor),
         contentAlignment = Alignment.Center,
     ) {
@@ -302,8 +306,8 @@ fun StatCard(
     Card(
         // One TalkBack stop per card: label and value are read together.
         modifier = modifier.semantics(mergeDescendants = true) {},
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = KalkulasaCardShape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
         elevation = CardDefaults.cardElevation(defaultElevation = if (LocalDarkTheme.current) 0.dp else 1.dp),
         border = border,
     ) {
@@ -311,6 +315,21 @@ fun StatCard(
             modifier = Modifier.padding(KalkulasaSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(KalkulasaSpacing.sm),
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(5.dp)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                MaterialTheme.colorScheme.primary,
+                                AmberCuan,
+                                MaterialTheme.colorScheme.secondary,
+                            ),
+                        ),
+                    ),
+            )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(KalkulasaSpacing.sm),
@@ -375,9 +394,16 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, trailing: (@Comp
         ) {
             Box(
                 modifier = Modifier
-                    .size(width = 4.dp, height = 18.dp)
+                    .size(width = 10.dp, height = 22.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.secondary),
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                MaterialTheme.colorScheme.primary,
+                                MaterialTheme.colorScheme.secondary,
+                            ),
+                        ),
+                    ),
             )
             Text(
                 title,
@@ -424,17 +450,17 @@ fun LabeledValueRow(
 fun KalkulasaCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLowest,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
     val elevation = CardDefaults.cardElevation(defaultElevation = if (LocalDarkTheme.current) 0.dp else 1.dp)
     if (onClick != null) {
         val interaction = remember { MutableInteractionSource() }
         Card(
             onClick = onClick,
             modifier = modifier.pressScale(interaction),
-            shape = MaterialTheme.shapes.large,
+            shape = KalkulasaCardShape,
             colors = CardDefaults.cardColors(containerColor = containerColor),
             elevation = elevation,
             border = border,
@@ -444,7 +470,7 @@ fun KalkulasaCard(
     } else {
         Card(
             modifier = modifier,
-            shape = MaterialTheme.shapes.large,
+            shape = KalkulasaCardShape,
             colors = CardDefaults.cardColors(containerColor = containerColor),
             elevation = elevation,
             border = border,
@@ -568,7 +594,7 @@ fun SearchField(
             null
         },
         singleLine = true,
-        shape = CircleShape,
+        shape = RoundedCornerShape(20.dp),
         textStyle = MaterialTheme.typography.bodyLarge,
         colors = TextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -792,7 +818,7 @@ fun KalkulasaBarsChart(
                     ),
                     topLeft = Offset(left, baseline - barHeight),
                     size = Size(barWidth, barHeight),
-                    cornerRadius = CornerRadius(min(barWidth / 2f, 10f)),
+                    cornerRadius = CornerRadius(min(barWidth / 2f, 14f)),
                 )
                 if (index % labelStep == 0 || index == points.lastIndex) {
                     val measured = textMeasurer.measure(label, labelStyle)
@@ -859,7 +885,7 @@ fun KalkulasaDonutChart(
                 .size(124.dp)
                 .semantics { this.contentDescription = contentDescription },
         ) {
-            val stroke = 26f
+            val stroke = 30f
             val inset = stroke / 2f
             drawArc(
                 color = track,
@@ -927,7 +953,7 @@ fun KalkulasaErrorState(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        shape = KalkulasaCardShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f)),
     ) {

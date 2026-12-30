@@ -15,7 +15,7 @@ private fun tabular(style: TextStyle) = style.copy(fontFeatureSettings = "tnum")
 val KalkulasaTypography = Typography(
     displayLarge = tabular(TextStyle(fontSize = 48.sp, fontWeight = FontWeight.Black, lineHeight = 54.sp, letterSpacing = (-1.5).sp)),
     displayMedium = tabular(TextStyle(fontSize = 40.sp, fontWeight = FontWeight.Black, lineHeight = 46.sp, letterSpacing = (-1.2).sp)),
-    displaySmall = tabular(TextStyle(fontSize = 34.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 40.sp, letterSpacing = (-0.8).sp)),
+    displaySmall = tabular(TextStyle(fontSize = 36.sp, fontWeight = FontWeight.Black, lineHeight = 42.sp, letterSpacing = (-1.0).sp)),
     headlineLarge = tabular(TextStyle(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp, letterSpacing = (-0.6).sp)),
     headlineMedium = tabular(TextStyle(fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 32.sp, letterSpacing = (-0.4).sp)),
     headlineSmall = tabular(TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 28.sp, letterSpacing = (-0.2).sp)),
